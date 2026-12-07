@@ -1,17 +1,15 @@
 import type { OperatorDefinition } from '../types';
 import { PRECEDENCE } from '../types';
 import type { OperationEvaluator } from '../types';
-import { box, unbox } from '../interpreter/boxing';
+import { box } from '../interpreter/boxing';
+import { booleanOperand } from './boolean-operand';
 
 export const evaluate: OperationEvaluator = async (input, context, left, right) => {
   // Three-valued logic implementation
   
-  // Get values safely
-  const leftBoxed = left.length > 0 ? left[0] : null;
-  const rightBoxed = right.length > 0 ? right[0] : null;
-  
-  const leftValue = leftBoxed ? unbox(leftBoxed) : null;
-  const rightValue = rightBoxed ? unbox(rightBoxed) : null;
+  // One item that is not a Boolean evaluates to true (singleton evaluation of collections)
+  const leftValue = booleanOperand(left);
+  const rightValue = booleanOperand(right);
   
   // If either operand is true, result is true
   if (leftValue === true || rightValue === true) {
@@ -23,7 +21,7 @@ export const evaluate: OperationEvaluator = async (input, context, left, right) 
     return { value: [box(false, { type: 'Boolean', singleton: true })], context };
   }
   
-  // Otherwise (empty or non-boolean), result is empty
+  // Otherwise (an empty operand, or several items whose first one is not a Boolean), result is empty
   return { value: [], context };
 };
 
@@ -38,8 +36,9 @@ export const orOperator: OperatorDefinition & { evaluate: OperationEvaluator } =
   examples: ['true or false', 'Patient.active or Patient.gender = "female"'],
   signatures: [{
     name: 'or',
-    left: { type: 'Boolean', singleton: true },
-    right: { type: 'Boolean', singleton: true },
+    // Any, as in 'and': one item of any type is a valid Boolean operand (it evaluates to true)
+    left: { type: 'Any', singleton: true },
+    right: { type: 'Any', singleton: true },
     result: { type: 'Boolean', singleton: true },
   }],
   evaluate

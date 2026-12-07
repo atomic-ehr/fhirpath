@@ -1974,18 +1974,6 @@
     "file": "test-cases/operations/utility/highBoundary.json"
   },
   {
-    "group": "from-Zulip",
-    "test": "from-zulip-1",
-    "expression": "(true and 'foo').empty()",
-    "xmlExpected": [
-      "false"
-    ],
-    "ourExpected": [
-      true
-    ],
-    "file": "test-cases/misc/from-zulip-xml.json"
-  },
-  {
     "group": "polymorphics",
     "test": "testPolymorphicsB",
     "expression": "Observation.valueQuantity.exists()",

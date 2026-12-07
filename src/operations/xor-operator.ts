@@ -1,19 +1,17 @@
 import type { OperatorDefinition } from '../types';
 import { PRECEDENCE } from '../types';
 import type { OperationEvaluator } from '../types';
-import { box, unbox } from '../interpreter/boxing';
+import { box } from '../interpreter/boxing';
+import { booleanOperand } from './boolean-operand';
 
 export const evaluate: OperationEvaluator = async (input, context, left, right) => {
   // Three-valued logic for XOR
   if (left.length === 0 || right.length === 0) {
     return { value: [], context };
   }
-  const boxedl = left[0];
-  if (!boxedl) return { value: [], context };
-  const l = unbox(boxedl);
-  const boxedr = right[0];
-  if (!boxedr) return { value: [], context };
-  const r = unbox(boxedr);
+  // One item that is not a Boolean evaluates to true (singleton evaluation of collections)
+  const l = booleanOperand(left);
+  const r = booleanOperand(right);
   if (typeof l === 'boolean' && typeof r === 'boolean') {
     return { value: [box(l !== r, { type: 'Boolean', singleton: true })], context };
   }
@@ -30,8 +28,9 @@ export const xorOperator: OperatorDefinition & { evaluate: OperationEvaluator } 
   examples: ['true xor false', 'Patient.active xor Patient.deceased.exists()'],
   signatures: [{
     name: 'xor',
-    left: { type: 'Boolean', singleton: true },
-    right: { type: 'Boolean', singleton: true },
+    // Any, as in 'and': one item of any type is a valid Boolean operand (it evaluates to true)
+    left: { type: 'Any', singleton: true },
+    right: { type: 'Any', singleton: true },
     result: { type: 'Boolean', singleton: true },
   }],
   evaluate

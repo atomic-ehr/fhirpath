@@ -1,0 +1,3952 @@
+{
+  "name": "Singleton Evaluation of Boolean Operands",
+  "description": "and / or / xor / implies with an operand that is ONE item which is not a Boolean. FHIRPath, Singleton Evaluation of Collections: 'IF the collection contains a single node AND the expected input type is Boolean THEN The collection evaluates to true'. An empty operand stays empty (three-valued logic), real Booleans are unchanged.",
+  "tests": [
+    {
+      "name": "or - single Reference left, empty right: ref or missing",
+      "expression": "ref or missing",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        true
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "or",
+        "operator:or",
+        "singleton-evaluation",
+        "complex"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "or - empty left, single Reference right: missing or ref",
+      "expression": "missing or ref",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        true
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "or",
+        "operator:or",
+        "singleton-evaluation",
+        "complex"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "or - single Reference on both sides: ref or ref2",
+      "expression": "ref or ref2",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        true
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "or",
+        "operator:or",
+        "singleton-evaluation",
+        "complex"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "or - single Reference left, false right: ref or f",
+      "expression": "ref or f",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        true
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "or",
+        "operator:or",
+        "singleton-evaluation",
+        "complex"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "or - false left, single Reference right: f or ref",
+      "expression": "f or ref",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        true
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "or",
+        "operator:or",
+        "singleton-evaluation",
+        "complex"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "or - single Reference left, true right: ref or t",
+      "expression": "ref or t",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        true
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "or",
+        "operator:or",
+        "singleton-evaluation",
+        "complex"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "or - true left, single Reference right: t or ref",
+      "expression": "t or ref",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        true
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "or",
+        "operator:or",
+        "singleton-evaluation",
+        "complex"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "or - single string left, false right: str or f",
+      "expression": "str or f",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        true
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "or",
+        "operator:or",
+        "singleton-evaluation",
+        "primitive"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "or - true left, single string right: t or str",
+      "expression": "t or str",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        true
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "or",
+        "operator:or",
+        "singleton-evaluation",
+        "primitive"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "or - single string left, empty right: str or missing",
+      "expression": "str or missing",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        true
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "or",
+        "operator:or",
+        "singleton-evaluation",
+        "primitive"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "or - single number left, false right: num or f",
+      "expression": "num or f",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        true
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "or",
+        "operator:or",
+        "singleton-evaluation",
+        "primitive"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "or - true left, single number right: t or num",
+      "expression": "t or num",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        true
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "or",
+        "operator:or",
+        "singleton-evaluation",
+        "primitive"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "or - single number left, empty right: num or missing",
+      "expression": "num or missing",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        true
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "or",
+        "operator:or",
+        "singleton-evaluation",
+        "primitive"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "or - string literal left, false right: 'abc' or f",
+      "expression": "'abc' or f",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        true
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "or",
+        "operator:or",
+        "singleton-evaluation",
+        "primitive"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "or - true left, string literal right: t or 'abc'",
+      "expression": "t or 'abc'",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        true
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "or",
+        "operator:or",
+        "singleton-evaluation",
+        "primitive"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "or - string literal left, empty right: 'abc' or missing",
+      "expression": "'abc' or missing",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        true
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "or",
+        "operator:or",
+        "singleton-evaluation",
+        "primitive"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "or - integer literal left, false right: 42 or f",
+      "expression": "42 or f",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        true
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "or",
+        "operator:or",
+        "singleton-evaluation",
+        "primitive"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "or - true left, integer literal right: t or 42",
+      "expression": "t or 42",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        true
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "or",
+        "operator:or",
+        "singleton-evaluation",
+        "primitive"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "or - integer literal left, empty right: 42 or missing",
+      "expression": "42 or missing",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        true
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "or",
+        "operator:or",
+        "singleton-evaluation",
+        "primitive"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "or - single string left, single number right: str or num",
+      "expression": "str or num",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        true
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "or",
+        "operator:or",
+        "singleton-evaluation",
+        "primitive"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "or - single 0 left, false right: zero or f",
+      "expression": "zero or f",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        true
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "or",
+        "operator:or",
+        "singleton-evaluation",
+        "primitive",
+        "edge"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "or - single string 'false' left, false right: falseString or f",
+      "expression": "falseString or f",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        true
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "or",
+        "operator:or",
+        "singleton-evaluation",
+        "primitive",
+        "edge"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "or - Boolean elements: t or t",
+      "expression": "t or t",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        true
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "or",
+        "operator:or",
+        "singleton-evaluation",
+        "boolean",
+        "regression"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "or - Boolean elements: t or f",
+      "expression": "t or f",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        true
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "or",
+        "operator:or",
+        "singleton-evaluation",
+        "boolean",
+        "regression"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "or - Boolean elements: t or missing",
+      "expression": "t or missing",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        true
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "or",
+        "operator:or",
+        "singleton-evaluation",
+        "boolean",
+        "regression"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "or - Boolean elements: f or t",
+      "expression": "f or t",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        true
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "or",
+        "operator:or",
+        "singleton-evaluation",
+        "boolean",
+        "regression"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "or - Boolean elements: f or f",
+      "expression": "f or f",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        false
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "or",
+        "operator:or",
+        "singleton-evaluation",
+        "boolean",
+        "regression"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "or - Boolean elements: f or missing",
+      "expression": "f or missing",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [],
+      "tags": [
+        "operator",
+        "logical",
+        "or",
+        "operator:or",
+        "singleton-evaluation",
+        "boolean",
+        "regression"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "or - Boolean elements: missing or t",
+      "expression": "missing or t",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        true
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "or",
+        "operator:or",
+        "singleton-evaluation",
+        "boolean",
+        "regression"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "or - Boolean elements: missing or f",
+      "expression": "missing or f",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [],
+      "tags": [
+        "operator",
+        "logical",
+        "or",
+        "operator:or",
+        "singleton-evaluation",
+        "boolean",
+        "regression"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "or - Boolean elements: missing or missing",
+      "expression": "missing or missing",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [],
+      "tags": [
+        "operator",
+        "logical",
+        "or",
+        "operator:or",
+        "singleton-evaluation",
+        "boolean",
+        "regression"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "and - single Reference left, empty right: ref and missing",
+      "expression": "ref and missing",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [],
+      "tags": [
+        "operator",
+        "logical",
+        "and",
+        "operator:and",
+        "singleton-evaluation",
+        "complex"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "and - empty left, single Reference right: missing and ref",
+      "expression": "missing and ref",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [],
+      "tags": [
+        "operator",
+        "logical",
+        "and",
+        "operator:and",
+        "singleton-evaluation",
+        "complex"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "and - single Reference on both sides: ref and ref2",
+      "expression": "ref and ref2",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        true
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "and",
+        "operator:and",
+        "singleton-evaluation",
+        "complex"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "and - single Reference left, false right: ref and f",
+      "expression": "ref and f",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        false
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "and",
+        "operator:and",
+        "singleton-evaluation",
+        "complex"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "and - false left, single Reference right: f and ref",
+      "expression": "f and ref",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        false
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "and",
+        "operator:and",
+        "singleton-evaluation",
+        "complex"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "and - single Reference left, true right: ref and t",
+      "expression": "ref and t",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        true
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "and",
+        "operator:and",
+        "singleton-evaluation",
+        "complex"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "and - true left, single Reference right: t and ref",
+      "expression": "t and ref",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        true
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "and",
+        "operator:and",
+        "singleton-evaluation",
+        "complex"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "and - single string left, false right: str and f",
+      "expression": "str and f",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        false
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "and",
+        "operator:and",
+        "singleton-evaluation",
+        "primitive"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "and - true left, single string right: t and str",
+      "expression": "t and str",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        true
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "and",
+        "operator:and",
+        "singleton-evaluation",
+        "primitive"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "and - single string left, empty right: str and missing",
+      "expression": "str and missing",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [],
+      "tags": [
+        "operator",
+        "logical",
+        "and",
+        "operator:and",
+        "singleton-evaluation",
+        "primitive"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "and - single number left, false right: num and f",
+      "expression": "num and f",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        false
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "and",
+        "operator:and",
+        "singleton-evaluation",
+        "primitive"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "and - true left, single number right: t and num",
+      "expression": "t and num",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        true
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "and",
+        "operator:and",
+        "singleton-evaluation",
+        "primitive"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "and - single number left, empty right: num and missing",
+      "expression": "num and missing",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [],
+      "tags": [
+        "operator",
+        "logical",
+        "and",
+        "operator:and",
+        "singleton-evaluation",
+        "primitive"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "and - string literal left, false right: 'abc' and f",
+      "expression": "'abc' and f",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        false
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "and",
+        "operator:and",
+        "singleton-evaluation",
+        "primitive"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "and - true left, string literal right: t and 'abc'",
+      "expression": "t and 'abc'",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        true
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "and",
+        "operator:and",
+        "singleton-evaluation",
+        "primitive"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "and - string literal left, empty right: 'abc' and missing",
+      "expression": "'abc' and missing",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [],
+      "tags": [
+        "operator",
+        "logical",
+        "and",
+        "operator:and",
+        "singleton-evaluation",
+        "primitive"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "and - integer literal left, false right: 42 and f",
+      "expression": "42 and f",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        false
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "and",
+        "operator:and",
+        "singleton-evaluation",
+        "primitive"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "and - true left, integer literal right: t and 42",
+      "expression": "t and 42",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        true
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "and",
+        "operator:and",
+        "singleton-evaluation",
+        "primitive"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "and - integer literal left, empty right: 42 and missing",
+      "expression": "42 and missing",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [],
+      "tags": [
+        "operator",
+        "logical",
+        "and",
+        "operator:and",
+        "singleton-evaluation",
+        "primitive"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "and - single string left, single number right: str and num",
+      "expression": "str and num",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        true
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "and",
+        "operator:and",
+        "singleton-evaluation",
+        "primitive"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "and - single 0 left, false right: zero and f",
+      "expression": "zero and f",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        false
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "and",
+        "operator:and",
+        "singleton-evaluation",
+        "primitive",
+        "edge"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "and - single string 'false' left, false right: falseString and f",
+      "expression": "falseString and f",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        false
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "and",
+        "operator:and",
+        "singleton-evaluation",
+        "primitive",
+        "edge"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "and - Boolean elements: t and t",
+      "expression": "t and t",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        true
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "and",
+        "operator:and",
+        "singleton-evaluation",
+        "boolean",
+        "regression"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "and - Boolean elements: t and f",
+      "expression": "t and f",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        false
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "and",
+        "operator:and",
+        "singleton-evaluation",
+        "boolean",
+        "regression"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "and - Boolean elements: t and missing",
+      "expression": "t and missing",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [],
+      "tags": [
+        "operator",
+        "logical",
+        "and",
+        "operator:and",
+        "singleton-evaluation",
+        "boolean",
+        "regression"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "and - Boolean elements: f and t",
+      "expression": "f and t",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        false
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "and",
+        "operator:and",
+        "singleton-evaluation",
+        "boolean",
+        "regression"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "and - Boolean elements: f and f",
+      "expression": "f and f",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        false
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "and",
+        "operator:and",
+        "singleton-evaluation",
+        "boolean",
+        "regression"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "and - Boolean elements: f and missing",
+      "expression": "f and missing",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        false
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "and",
+        "operator:and",
+        "singleton-evaluation",
+        "boolean",
+        "regression"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "and - Boolean elements: missing and t",
+      "expression": "missing and t",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [],
+      "tags": [
+        "operator",
+        "logical",
+        "and",
+        "operator:and",
+        "singleton-evaluation",
+        "boolean",
+        "regression"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "and - Boolean elements: missing and f",
+      "expression": "missing and f",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        false
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "and",
+        "operator:and",
+        "singleton-evaluation",
+        "boolean",
+        "regression"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "and - Boolean elements: missing and missing",
+      "expression": "missing and missing",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [],
+      "tags": [
+        "operator",
+        "logical",
+        "and",
+        "operator:and",
+        "singleton-evaluation",
+        "boolean",
+        "regression"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "xor - single Reference left, empty right: ref xor missing",
+      "expression": "ref xor missing",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [],
+      "tags": [
+        "operator",
+        "logical",
+        "xor",
+        "operator:xor",
+        "singleton-evaluation",
+        "complex"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "xor - empty left, single Reference right: missing xor ref",
+      "expression": "missing xor ref",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [],
+      "tags": [
+        "operator",
+        "logical",
+        "xor",
+        "operator:xor",
+        "singleton-evaluation",
+        "complex"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "xor - single Reference on both sides: ref xor ref2",
+      "expression": "ref xor ref2",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        false
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "xor",
+        "operator:xor",
+        "singleton-evaluation",
+        "complex"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "xor - single Reference left, false right: ref xor f",
+      "expression": "ref xor f",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        true
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "xor",
+        "operator:xor",
+        "singleton-evaluation",
+        "complex"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "xor - false left, single Reference right: f xor ref",
+      "expression": "f xor ref",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        true
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "xor",
+        "operator:xor",
+        "singleton-evaluation",
+        "complex"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "xor - single Reference left, true right: ref xor t",
+      "expression": "ref xor t",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        false
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "xor",
+        "operator:xor",
+        "singleton-evaluation",
+        "complex"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "xor - true left, single Reference right: t xor ref",
+      "expression": "t xor ref",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        false
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "xor",
+        "operator:xor",
+        "singleton-evaluation",
+        "complex"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "xor - single string left, false right: str xor f",
+      "expression": "str xor f",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        true
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "xor",
+        "operator:xor",
+        "singleton-evaluation",
+        "primitive"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "xor - true left, single string right: t xor str",
+      "expression": "t xor str",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        false
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "xor",
+        "operator:xor",
+        "singleton-evaluation",
+        "primitive"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "xor - single string left, empty right: str xor missing",
+      "expression": "str xor missing",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [],
+      "tags": [
+        "operator",
+        "logical",
+        "xor",
+        "operator:xor",
+        "singleton-evaluation",
+        "primitive"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "xor - single number left, false right: num xor f",
+      "expression": "num xor f",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        true
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "xor",
+        "operator:xor",
+        "singleton-evaluation",
+        "primitive"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "xor - true left, single number right: t xor num",
+      "expression": "t xor num",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        false
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "xor",
+        "operator:xor",
+        "singleton-evaluation",
+        "primitive"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "xor - single number left, empty right: num xor missing",
+      "expression": "num xor missing",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [],
+      "tags": [
+        "operator",
+        "logical",
+        "xor",
+        "operator:xor",
+        "singleton-evaluation",
+        "primitive"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "xor - string literal left, false right: 'abc' xor f",
+      "expression": "'abc' xor f",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        true
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "xor",
+        "operator:xor",
+        "singleton-evaluation",
+        "primitive"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "xor - true left, string literal right: t xor 'abc'",
+      "expression": "t xor 'abc'",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        false
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "xor",
+        "operator:xor",
+        "singleton-evaluation",
+        "primitive"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "xor - string literal left, empty right: 'abc' xor missing",
+      "expression": "'abc' xor missing",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [],
+      "tags": [
+        "operator",
+        "logical",
+        "xor",
+        "operator:xor",
+        "singleton-evaluation",
+        "primitive"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "xor - integer literal left, false right: 42 xor f",
+      "expression": "42 xor f",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        true
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "xor",
+        "operator:xor",
+        "singleton-evaluation",
+        "primitive"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "xor - true left, integer literal right: t xor 42",
+      "expression": "t xor 42",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        false
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "xor",
+        "operator:xor",
+        "singleton-evaluation",
+        "primitive"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "xor - integer literal left, empty right: 42 xor missing",
+      "expression": "42 xor missing",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [],
+      "tags": [
+        "operator",
+        "logical",
+        "xor",
+        "operator:xor",
+        "singleton-evaluation",
+        "primitive"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "xor - single string left, single number right: str xor num",
+      "expression": "str xor num",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        false
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "xor",
+        "operator:xor",
+        "singleton-evaluation",
+        "primitive"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "xor - single 0 left, false right: zero xor f",
+      "expression": "zero xor f",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        true
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "xor",
+        "operator:xor",
+        "singleton-evaluation",
+        "primitive",
+        "edge"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "xor - single string 'false' left, false right: falseString xor f",
+      "expression": "falseString xor f",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        true
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "xor",
+        "operator:xor",
+        "singleton-evaluation",
+        "primitive",
+        "edge"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "xor - Boolean elements: t xor t",
+      "expression": "t xor t",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        false
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "xor",
+        "operator:xor",
+        "singleton-evaluation",
+        "boolean",
+        "regression"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "xor - Boolean elements: t xor f",
+      "expression": "t xor f",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        true
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "xor",
+        "operator:xor",
+        "singleton-evaluation",
+        "boolean",
+        "regression"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "xor - Boolean elements: t xor missing",
+      "expression": "t xor missing",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [],
+      "tags": [
+        "operator",
+        "logical",
+        "xor",
+        "operator:xor",
+        "singleton-evaluation",
+        "boolean",
+        "regression"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "xor - Boolean elements: f xor t",
+      "expression": "f xor t",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        true
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "xor",
+        "operator:xor",
+        "singleton-evaluation",
+        "boolean",
+        "regression"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "xor - Boolean elements: f xor f",
+      "expression": "f xor f",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        false
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "xor",
+        "operator:xor",
+        "singleton-evaluation",
+        "boolean",
+        "regression"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "xor - Boolean elements: f xor missing",
+      "expression": "f xor missing",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [],
+      "tags": [
+        "operator",
+        "logical",
+        "xor",
+        "operator:xor",
+        "singleton-evaluation",
+        "boolean",
+        "regression"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "xor - Boolean elements: missing xor t",
+      "expression": "missing xor t",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [],
+      "tags": [
+        "operator",
+        "logical",
+        "xor",
+        "operator:xor",
+        "singleton-evaluation",
+        "boolean",
+        "regression"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "xor - Boolean elements: missing xor f",
+      "expression": "missing xor f",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [],
+      "tags": [
+        "operator",
+        "logical",
+        "xor",
+        "operator:xor",
+        "singleton-evaluation",
+        "boolean",
+        "regression"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "xor - Boolean elements: missing xor missing",
+      "expression": "missing xor missing",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [],
+      "tags": [
+        "operator",
+        "logical",
+        "xor",
+        "operator:xor",
+        "singleton-evaluation",
+        "boolean",
+        "regression"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "implies - single Reference left, empty right: ref implies missing",
+      "expression": "ref implies missing",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [],
+      "tags": [
+        "operator",
+        "logical",
+        "implies",
+        "operator:implies",
+        "singleton-evaluation",
+        "complex"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "implies - empty left, single Reference right: missing implies ref",
+      "expression": "missing implies ref",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        true
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "implies",
+        "operator:implies",
+        "singleton-evaluation",
+        "complex"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "implies - single Reference on both sides: ref implies ref2",
+      "expression": "ref implies ref2",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        true
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "implies",
+        "operator:implies",
+        "singleton-evaluation",
+        "complex"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "implies - single Reference left, false right: ref implies f",
+      "expression": "ref implies f",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        false
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "implies",
+        "operator:implies",
+        "singleton-evaluation",
+        "complex"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "implies - false left, single Reference right: f implies ref",
+      "expression": "f implies ref",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        true
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "implies",
+        "operator:implies",
+        "singleton-evaluation",
+        "complex"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "implies - single Reference left, true right: ref implies t",
+      "expression": "ref implies t",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        true
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "implies",
+        "operator:implies",
+        "singleton-evaluation",
+        "complex"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "implies - true left, single Reference right: t implies ref",
+      "expression": "t implies ref",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        true
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "implies",
+        "operator:implies",
+        "singleton-evaluation",
+        "complex"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "implies - single string left, false right: str implies f",
+      "expression": "str implies f",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        false
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "implies",
+        "operator:implies",
+        "singleton-evaluation",
+        "primitive"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "implies - true left, single string right: t implies str",
+      "expression": "t implies str",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        true
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "implies",
+        "operator:implies",
+        "singleton-evaluation",
+        "primitive"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "implies - single string left, empty right: str implies missing",
+      "expression": "str implies missing",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [],
+      "tags": [
+        "operator",
+        "logical",
+        "implies",
+        "operator:implies",
+        "singleton-evaluation",
+        "primitive"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "implies - single number left, false right: num implies f",
+      "expression": "num implies f",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        false
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "implies",
+        "operator:implies",
+        "singleton-evaluation",
+        "primitive"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "implies - true left, single number right: t implies num",
+      "expression": "t implies num",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        true
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "implies",
+        "operator:implies",
+        "singleton-evaluation",
+        "primitive"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "implies - single number left, empty right: num implies missing",
+      "expression": "num implies missing",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [],
+      "tags": [
+        "operator",
+        "logical",
+        "implies",
+        "operator:implies",
+        "singleton-evaluation",
+        "primitive"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "implies - string literal left, false right: 'abc' implies f",
+      "expression": "'abc' implies f",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        false
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "implies",
+        "operator:implies",
+        "singleton-evaluation",
+        "primitive"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "implies - true left, string literal right: t implies 'abc'",
+      "expression": "t implies 'abc'",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        true
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "implies",
+        "operator:implies",
+        "singleton-evaluation",
+        "primitive"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "implies - string literal left, empty right: 'abc' implies missing",
+      "expression": "'abc' implies missing",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [],
+      "tags": [
+        "operator",
+        "logical",
+        "implies",
+        "operator:implies",
+        "singleton-evaluation",
+        "primitive"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "implies - integer literal left, false right: 42 implies f",
+      "expression": "42 implies f",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        false
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "implies",
+        "operator:implies",
+        "singleton-evaluation",
+        "primitive"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "implies - true left, integer literal right: t implies 42",
+      "expression": "t implies 42",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        true
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "implies",
+        "operator:implies",
+        "singleton-evaluation",
+        "primitive"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "implies - integer literal left, empty right: 42 implies missing",
+      "expression": "42 implies missing",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [],
+      "tags": [
+        "operator",
+        "logical",
+        "implies",
+        "operator:implies",
+        "singleton-evaluation",
+        "primitive"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "implies - single string left, single number right: str implies num",
+      "expression": "str implies num",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        true
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "implies",
+        "operator:implies",
+        "singleton-evaluation",
+        "primitive"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "implies - single 0 left, false right: zero implies f",
+      "expression": "zero implies f",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        false
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "implies",
+        "operator:implies",
+        "singleton-evaluation",
+        "primitive",
+        "edge"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "implies - single string 'false' left, false right: falseString implies f",
+      "expression": "falseString implies f",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        false
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "implies",
+        "operator:implies",
+        "singleton-evaluation",
+        "primitive",
+        "edge"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "implies - Boolean elements: t implies t",
+      "expression": "t implies t",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        true
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "implies",
+        "operator:implies",
+        "singleton-evaluation",
+        "boolean",
+        "regression"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "implies - Boolean elements: t implies f",
+      "expression": "t implies f",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        false
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "implies",
+        "operator:implies",
+        "singleton-evaluation",
+        "boolean",
+        "regression"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "implies - Boolean elements: t implies missing",
+      "expression": "t implies missing",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [],
+      "tags": [
+        "operator",
+        "logical",
+        "implies",
+        "operator:implies",
+        "singleton-evaluation",
+        "boolean",
+        "regression"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "implies - Boolean elements: f implies t",
+      "expression": "f implies t",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        true
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "implies",
+        "operator:implies",
+        "singleton-evaluation",
+        "boolean",
+        "regression"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "implies - Boolean elements: f implies f",
+      "expression": "f implies f",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        true
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "implies",
+        "operator:implies",
+        "singleton-evaluation",
+        "boolean",
+        "regression"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "implies - Boolean elements: f implies missing",
+      "expression": "f implies missing",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        true
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "implies",
+        "operator:implies",
+        "singleton-evaluation",
+        "boolean",
+        "regression"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "implies - Boolean elements: missing implies t",
+      "expression": "missing implies t",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [
+        true
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "implies",
+        "operator:implies",
+        "singleton-evaluation",
+        "boolean",
+        "regression"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "implies - Boolean elements: missing implies f",
+      "expression": "missing implies f",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [],
+      "tags": [
+        "operator",
+        "logical",
+        "implies",
+        "operator:implies",
+        "singleton-evaluation",
+        "boolean",
+        "regression"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "implies - Boolean elements: missing implies missing",
+      "expression": "missing implies missing",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false
+      },
+      "expected": [],
+      "tags": [
+        "operator",
+        "logical",
+        "implies",
+        "operator:implies",
+        "singleton-evaluation",
+        "boolean",
+        "regression"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "us-core-13 - only practitioner present",
+      "expression": "practitioner or organization or healthcareService or location",
+      "input": {
+        "resourceType": "PractitionerRole",
+        "id": "pr1",
+        "practitioner": {
+          "reference": "Practitioner/1"
+        }
+      },
+      "expected": [
+        true
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "or",
+        "operator:or",
+        "singleton-evaluation",
+        "fhir",
+        "us-core"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "us-core-13 - only organization present",
+      "expression": "practitioner or organization or healthcareService or location",
+      "input": {
+        "resourceType": "PractitionerRole",
+        "id": "pr1",
+        "organization": {
+          "reference": "Organization/1"
+        }
+      },
+      "expected": [
+        true
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "or",
+        "operator:or",
+        "singleton-evaluation",
+        "fhir",
+        "us-core"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "us-core-13 - only one location present",
+      "expression": "practitioner or organization or healthcareService or location",
+      "input": {
+        "resourceType": "PractitionerRole",
+        "id": "pr1",
+        "location": [
+          {
+            "reference": "Location/1"
+          }
+        ]
+      },
+      "expected": [
+        true
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "or",
+        "operator:or",
+        "singleton-evaluation",
+        "fhir",
+        "us-core"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "us-core-13 - nothing present",
+      "expression": "practitioner or organization or healthcareService or location",
+      "input": {
+        "resourceType": "PractitionerRole",
+        "id": "pr1",
+        "active": true
+      },
+      "expected": [],
+      "tags": [
+        "operator",
+        "logical",
+        "or",
+        "operator:or",
+        "singleton-evaluation",
+        "fhir",
+        "us-core"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "typed path - Reference or Reference",
+      "expression": "PractitionerRole.practitioner or PractitionerRole.organization",
+      "input": {
+        "resourceType": "PractitionerRole",
+        "id": "pr1",
+        "practitioner": {
+          "reference": "Practitioner/1"
+        }
+      },
+      "expected": [
+        true
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "or",
+        "operator:or",
+        "singleton-evaluation",
+        "fhir",
+        "us-core"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "typed path - Reference and Reference",
+      "expression": "PractitionerRole.practitioner and PractitionerRole.organization",
+      "input": {
+        "resourceType": "PractitionerRole",
+        "id": "pr1",
+        "practitioner": {
+          "reference": "Practitioner/1"
+        },
+        "organization": {
+          "reference": "Organization/1"
+        }
+      },
+      "expected": [
+        true
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "or",
+        "operator:or",
+        "singleton-evaluation",
+        "fhir",
+        "us-core"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "typed path - Reference and missing Reference",
+      "expression": "PractitionerRole.practitioner and PractitionerRole.organization",
+      "input": {
+        "resourceType": "PractitionerRole",
+        "id": "pr1",
+        "practitioner": {
+          "reference": "Practitioner/1"
+        }
+      },
+      "expected": [],
+      "tags": [
+        "operator",
+        "logical",
+        "or",
+        "operator:or",
+        "singleton-evaluation",
+        "fhir",
+        "us-core"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "typed path - Reference xor Reference",
+      "expression": "PractitionerRole.practitioner xor PractitionerRole.organization",
+      "input": {
+        "resourceType": "PractitionerRole",
+        "id": "pr1",
+        "practitioner": {
+          "reference": "Practitioner/1"
+        },
+        "organization": {
+          "reference": "Organization/1"
+        }
+      },
+      "expected": [
+        false
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "or",
+        "operator:or",
+        "singleton-evaluation",
+        "fhir",
+        "us-core"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "typed path - Boolean implies Reference",
+      "expression": "PractitionerRole.active implies PractitionerRole.practitioner",
+      "input": {
+        "resourceType": "PractitionerRole",
+        "id": "pr1",
+        "active": true,
+        "practitioner": {
+          "reference": "Practitioner/1"
+        }
+      },
+      "expected": [
+        true
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "or",
+        "operator:or",
+        "singleton-evaluation",
+        "fhir",
+        "us-core"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    },
+    {
+      "name": "typed path - Reference implies false Boolean",
+      "expression": "PractitionerRole.practitioner implies PractitionerRole.active",
+      "input": {
+        "resourceType": "PractitionerRole",
+        "id": "pr1",
+        "active": false,
+        "practitioner": {
+          "reference": "Practitioner/1"
+        }
+      },
+      "expected": [
+        false
+      ],
+      "tags": [
+        "operator",
+        "logical",
+        "or",
+        "operator:or",
+        "singleton-evaluation",
+        "fhir",
+        "us-core"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)"
+    }
+  ]
+}

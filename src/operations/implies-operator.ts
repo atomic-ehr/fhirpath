@@ -2,6 +2,7 @@ import type { OperatorDefinition } from '../types';
 import { PRECEDENCE } from '../types';
 import type { OperationEvaluator } from '../types';
 import { box, unbox } from '../interpreter/boxing';
+import { booleanOperand } from './boolean-operand';
 
 export const evaluate: OperationEvaluator = async (input, context, left, right) => {
   // Three-valued logic for implies per spec truth table
@@ -11,19 +12,14 @@ export const evaluate: OperationEvaluator = async (input, context, left, right) 
     if (right.length === 0) {
       return { value: [], context };  // empty implies empty = empty
     }
-    const boxedRight = right[0];
-    if (boxedRight && unbox(boxedRight) === false) {
+    if (booleanOperand(right) === false) {
       return { value: [], context };  // empty implies false = empty
     }
     return { value: [box(true, { type: 'Boolean', singleton: true })], context }; // empty implies true = true
   }
   
-  const boxedLeft = left[0];
-  if (!boxedLeft) {
-    return { value: [], context };
-  }
-  
-  const leftValue = unbox(boxedLeft);
+  // One item that is not a Boolean evaluates to true (singleton evaluation of collections)
+  const leftValue = booleanOperand(left);
   
   // Handle false left operand
   if (leftValue === false) {
@@ -36,11 +32,15 @@ export const evaluate: OperationEvaluator = async (input, context, left, right) 
       return { value: [], context }; // true implies empty = empty
     }
     
-    // true implies y = y (pass through the boxed right value)
+    // true implies y = y: a Boolean is passed through as it is (boxed);
+    // one item that is not a Boolean is true
+    if (right.length === 1 && typeof unbox(right[0]!) !== 'boolean') {
+      return { value: [box(true, { type: 'Boolean', singleton: true })], context };
+    }
     return { value: [right[0]!], context };
   }
   
-  // Non-boolean left value returns empty
+  // Left operand of several items whose first item is not a Boolean: empty, as before
   return { value: [], context };
 };
 
@@ -59,8 +59,9 @@ export const impliesOperator: OperatorDefinition & { evaluate: OperationEvaluato
   ],
   signatures: [{
     name: 'implies',
-    left: { type: 'Boolean', singleton: true },
-    right: { type: 'Boolean', singleton: true },
+    // Any, as in 'and': one item of any type is a valid Boolean operand (it evaluates to true)
+    left: { type: 'Any', singleton: true },
+    right: { type: 'Any', singleton: true },
     result: { type: 'Boolean', singleton: true },
   }],
   evaluate

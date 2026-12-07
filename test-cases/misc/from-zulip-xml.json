@@ -5,7 +5,7 @@
     {
       "name": "from-zulip-1: true and string empty",
       "expression": "(true and 'foo').empty()",
-      "expected": [true],
+      "expected": [false],
       "fromXML": "from-zulip-1",
       "tags": ["logical", "and", "empty", "edge-case"]
     },
