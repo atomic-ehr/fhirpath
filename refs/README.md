@@ -51,3 +51,10 @@ that point, so restore with `git checkout refs` and fix the path in the script.
 `./spec` holds an older copy that the repository tools read (`tools/spec.ts` searches
 `spec/sections`, `tools/compare-xml-expectations.ts` reads `spec/fhirpathlab-tests`). It is not
 updated by this script. When the two disagree, `refs` is the newer one.
+
+## Running the suite on the engine
+
+`bun tools/official-tests.ts` runs `fhirpath-tests/r5/tests-fhir-r5.xml` directly on the engine (inputs converted from
+FHIR XML with the R5 type model) and writes a report per test to `test-official/`. The committed reports are the
+baseline to compare an engine change with: `bun tools/official-tests.ts --out tmp/official --compare test-official/r5.r5.json`.
+How tests are run and judged: `test-official/README.md`. After `./scripts/update-refs.sh`, regenerate the baseline.
