@@ -1,0 +1,9 @@
+{
+  "title": "all(criteria : ($this, $index) => Boolean) : Boolean",
+  "file": "§1.5.1.3-all-criteria-this-index-boolean-boolean.md",
+  "keywords": [
+    "all",
+    "boolean",
+    "criteria"
+  ]
+}

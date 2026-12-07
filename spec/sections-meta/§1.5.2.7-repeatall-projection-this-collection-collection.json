@@ -1,0 +1,9 @@
+{
+  "title": "repeatAll(projection: ($this) => collection) : collection",
+  "file": "§1.5.2.7-repeatall-projection-this-collection-collection.md",
+  "keywords": [
+    "repeatall",
+    "projection",
+    "recursive"
+  ]
+}

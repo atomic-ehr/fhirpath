@@ -1,0 +1,9 @@
+{
+  "title": "convertsToDateTime([format : string]) : Boolean",
+  "file": "§1.5.5.5.2-convertstodatetime-format-string-boolean.md",
+  "keywords": [
+    "convertstodatetime",
+    "datetime",
+    "format"
+  ]
+}

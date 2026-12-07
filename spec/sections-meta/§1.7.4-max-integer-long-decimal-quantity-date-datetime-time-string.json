@@ -1,0 +1,9 @@
+{
+  "title": "max() : Integer | Long | Decimal | Quantity | Date | DateTime | Time | String",
+  "file": "§1.7.4-max-integer-long-decimal-quantity-date-datetime-time-string.md",
+  "keywords": [
+    "max",
+    "aggregate",
+    "maximum"
+  ]
+}

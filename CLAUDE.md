@@ -157,9 +157,9 @@ const completions = await provideCompletions('Patient.na', 10, { modelProvider }
 // Returns completion items for properties starting with 'na'
 ```
 
-* ./spec is official spec of FHIRPath
-* ./spec/FHIRPath.g4 - official FHIRPath grammar
-* ./refs is a fresh copy of the upstream specification source (HL7/FHIRPath) and of the official test suite (FHIR/fhir-test-cases); read ./refs/README.md. Update it with `./scripts/update-refs.sh`, never edit by hand. ./spec is an older copy used by the tools.
+* ./refs is a fresh copy of the upstream specification source (HL7/FHIRPath) and of the official test suite (FHIR/fhir-test-cases); read ./refs/README.md. Update it with `./scripts/update-refs.sh`, never edit by hand.
+* ./spec/sections - the specification (refs/fhirpath-spec/index.md) cut into one file per heading, `§<numbers>-<title>.md`; ./spec/sections-meta - title and keywords per section, searched by `bun tools/spec.ts`. Generated: `bun scripts/build-spec-sections.ts` (run by update-refs.sh), never edit the section files by hand. Section numbers and file names change when upstream adds or renames headings, so cite a section by its title, not only its number.
+* ./spec/FHIRPath.g4 - FHIRPath grammar (older copy; the current one is refs/fhirpath-spec/fhirpath.g4)
 * ./adr is a folder for Architecture Decision Records. (read ./adr/README.md for more details)
 * ./concepts is a wiki like knowledge base for the project.
 * ./tasks is a folder for task management (read ./tasks/README.md for more details)
@@ -413,15 +413,13 @@ Use the TypeScript MCP tools for TypeScript-specific operations like finding sym
   - `bun tools/spec.ts "+" -c` - Search for plus operator with content
   - `bun tools/spec.ts "defineVariable" -c` - Get full specification for defineVariable
 
-* **Build Spec Index** (`./scripts/build-spec-index.ts`) - Build cached index for faster spec searches
+* **Build Spec Sections** (`./scripts/build-spec-sections.ts`) - Regenerate `spec/sections`, `spec/sections-meta` and the index from `refs/fhirpath-spec/index.md`
   ```bash
-  bun scripts/build-spec-index.ts
+  bun scripts/build-spec-sections.ts
   ```
-  This script:
-  - Reads all metadata files from `spec/sections-meta/`
-  - Creates a single `.index.json` file containing all metadata
-  - Improves spec.ts search performance by ~15%
-  - Should be run after updating section metadata files
+  - No network, no API keys; idempotent; removes sections that no longer exist
+  - Keeps existing keywords (by file name, then by unique title); new sections get keywords from `scripts/extract-keywords.ts` and are listed for review
+  - After editing a meta file by hand, `bun scripts/build-spec-index.ts` rebuilds only `.index.json`
 
 * **Research Tool** (`./tools/research.ts`) - Query multiple AI models and collect responses for research purposes
   ```bash

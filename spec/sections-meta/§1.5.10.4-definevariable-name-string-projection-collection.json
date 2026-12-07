@@ -1,0 +1,9 @@
+{
+  "title": "defineVariable(name: String [, projection: collection])",
+  "file": "§1.5.10.4-definevariable-name-string-projection-collection.md",
+  "keywords": [
+    "definevariable",
+    "variable",
+    "projection"
+  ]
+}

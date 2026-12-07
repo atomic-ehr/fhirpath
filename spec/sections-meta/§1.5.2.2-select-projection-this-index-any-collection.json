@@ -1,0 +1,9 @@
+{
+  "title": "select(projection: ($this, $index) => any) : collection",
+  "file": "§1.5.2.2-select-projection-this-index-any-collection.md",
+  "keywords": [
+    "select",
+    "projection",
+    "flatten"
+  ]
+}

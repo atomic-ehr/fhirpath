@@ -1,5 +1,5 @@
 {
-  "title": "as(type : _type specifier_)",
+  "title": "as(type : type specifier)",
   "file": "§1.6.3.4-as-type-type-specifier.md",
   "keywords": [
     "as",

@@ -1,5 +1,5 @@
 {
-  "title": "is(type : _type specifier_)",
+  "title": "is(type : type specifier)",
   "file": "§1.6.3.2-is-type-type-specifier.md",
   "keywords": [
     "is",

@@ -28,8 +28,8 @@ Do not edit these files. They are replaced as a whole by `scripts/update-refs.sh
 
 ```bash
 ./scripts/update-refs.sh                         # latest master of both repositories
-git status --short refs && git diff --stat refs  # see what moved
-git add refs && git commit -m "refs: update FHIRPath spec and tests"
+git status --short refs spec && git diff --stat refs spec  # see what moved
+git add refs spec && git commit -m "refs: update FHIRPath spec and tests"
 ```
 
 A published version instead of the editors' draft — any tag, branch or commit works:
@@ -48,6 +48,21 @@ that point, so restore with `git checkout refs` and fix the path in the script.
 
 ## Relation to ./spec
 
-`./spec` holds an older copy that the repository tools read (`tools/spec.ts` searches
-`spec/sections`, `tools/compare-xml-expectations.ts` reads `spec/fhirpathlab-tests`). It is not
-updated by this script. When the two disagree, `refs` is the newer one.
+`spec/sections` (one file per heading of `fhirpath-spec/index.md`), `spec/sections-meta` (title,
+file and three keywords per section) and `spec/sections-meta/.index.json` (what `tools/spec.ts`
+searches) are generated from `fhirpath-spec/index.md` by
+
+```bash
+bun scripts/build-spec-sections.ts
+```
+
+`update-refs.sh` runs it at the end, so after an update the sections already match the new text;
+run it alone after changing the split or keyword scripts. It needs no network and no API keys.
+A section keeps the keywords it had (matched by file name, then by unique title); only new or
+renamed sections get keywords from `scripts/extract-keywords.ts`, and the script lists them — review
+those and edit `spec/sections-meta/<file>.json` by hand if they are poor (a hand edit survives the
+next run while the heading stays the same). Running it twice gives identical files.
+
+The rest of `./spec` is not generated from here: `spec/FHIRPath.g4` and `spec/fhirpathlab-tests`
+(read by `tools/compare-xml-expectations.ts`) are older copies kept by hand. When they disagree
+with `refs`, `refs` is the newer one.

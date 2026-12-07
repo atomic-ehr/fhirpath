@@ -7,7 +7,8 @@
 #
 # Everything under refs/fhirpath-spec and refs/fhirpath-tests is replaced, refs/SOURCES.md is rewritten
 # with the commits that were copied. refs/README.md is written by hand and is not touched.
-# Review the result with `git diff --stat refs` and commit it.
+# Then spec/sections and spec/sections-meta are rebuilt from the new index.md (scripts/build-spec-sections.ts).
+# Review the result with `git diff --stat refs spec` and commit it.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -103,4 +104,7 @@ EOF
 
 echo
 cat "$REFS/SOURCES.md"
-echo "Done. Review with: git status --short refs && git diff --stat refs"
+
+echo
+bun "$ROOT/scripts/build-spec-sections.ts"
+echo "Done. Review with: git status --short refs spec && git diff --stat refs spec"

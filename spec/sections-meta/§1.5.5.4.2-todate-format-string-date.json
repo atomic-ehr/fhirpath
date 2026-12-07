@@ -1,0 +1,9 @@
+{
+  "title": "toDate([format : string]) : Date",
+  "file": "§1.5.5.4.2-todate-format-string-date.md",
+  "keywords": [
+    "todate",
+    "date",
+    "format"
+  ]
+}

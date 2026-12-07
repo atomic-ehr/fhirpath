@@ -1,0 +1,9 @@
+{
+  "title": "ofType(type : type specifier) : collection",
+  "file": "§1.5.2.8-oftype-type-type-specifier-collection.md",
+  "keywords": [
+    "oftype",
+    "collection",
+    "fhirpath"
+  ]
+}
