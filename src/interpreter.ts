@@ -197,6 +197,10 @@ export class Interpreter {
     if (values.length === 0) {
       return 'empty';
     }
+    // Several items never short-circuit: the operator ends the evaluation with an error
+    if (values.length > 1) {
+      return 'other';
+    }
     const v = unbox(values[0]!);
     if (v === true) {
       return 'true';

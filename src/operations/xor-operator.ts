@@ -5,22 +5,22 @@ import { box } from '../interpreter/boxing';
 import { booleanOperand } from './boolean-operand';
 
 export const evaluate: OperationEvaluator = async (input, context, left, right) => {
-  // Three-valued logic for XOR
-  if (left.length === 0 || right.length === 0) {
+  // One item that is not a Boolean evaluates to true, several items are an error
+  // (singleton evaluation of collections)
+  const l = booleanOperand(left, "left operand of 'xor'");
+  const r = booleanOperand(right, "right operand of 'xor'");
+  // Three-valued logic for XOR: an empty operand gives empty
+  if (l === undefined || r === undefined) {
     return { value: [], context };
   }
-  // One item that is not a Boolean evaluates to true (singleton evaluation of collections)
-  const l = booleanOperand(left);
-  const r = booleanOperand(right);
-  if (typeof l === 'boolean' && typeof r === 'boolean') {
-    return { value: [box(l !== r, { type: 'Boolean', singleton: true })], context };
-  }
-  return { value: [], context };
+  return { value: [box(l !== r, { type: 'Boolean', singleton: true })], context };
 };
 
 export const xorOperator: OperatorDefinition & { evaluate: OperationEvaluator } = {
   symbol: 'xor',
   name: 'xor',
+  checksSingletonAtRuntime: true,
+  doesNotPropagateEmpty: true,  // an empty operand gives empty, but the other operand is still checked
   category: ['logical'],
   precedence: PRECEDENCE.XOR,
   associativity: 'left',

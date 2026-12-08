@@ -1,46 +1,33 @@
 import type { OperatorDefinition } from '../types';
 import { PRECEDENCE } from '../types';
 import type { OperationEvaluator } from '../types';
-import { box, unbox } from '../interpreter/boxing';
+import { box } from '../interpreter/boxing';
 import { booleanOperand } from './boolean-operand';
 
 export const evaluate: OperationEvaluator = async (input, context, left, right) => {
-  // Three-valued logic for implies per spec truth table
-  
-  // Handle empty left operand
-  if (left.length === 0) {
-    if (right.length === 0) {
-      return { value: [], context };  // empty implies empty = empty
-    }
-    if (booleanOperand(right) === false) {
-      return { value: [], context };  // empty implies false = empty
-    }
-    return { value: [box(true, { type: 'Boolean', singleton: true })], context }; // empty implies true = true
-  }
-  
-  // One item that is not a Boolean evaluates to true (singleton evaluation of collections)
-  const leftValue = booleanOperand(left);
-  
-  // Handle false left operand
+  // One item that is not a Boolean evaluates to true, several items are an error
+  // (singleton evaluation of collections)
+  const leftValue = booleanOperand(left, "left operand of 'implies'");
+
+  // false implies anything = true; the right operand is not looked at
   if (leftValue === false) {
-    return { value: [box(true, { type: 'Boolean', singleton: true })], context }; // false implies anything = true
+    return { value: [box(true, { type: 'Boolean', singleton: true })], context };
   }
-  
-  // Handle true left operand
+
+  const rightValue = booleanOperand(right, "right operand of 'implies'");
+
+  // true implies y = the Boolean evaluation of y; an empty y stays empty
   if (leftValue === true) {
-    if (right.length === 0) {
-      return { value: [], context }; // true implies empty = empty
+    if (rightValue === undefined) {
+      return { value: [], context };
     }
-    
-    // true implies y = y: a Boolean is passed through as it is (boxed);
-    // one item that is not a Boolean is true
-    if (right.length === 1 && typeof unbox(right[0]!) !== 'boolean') {
-      return { value: [box(true, { type: 'Boolean', singleton: true })], context };
-    }
-    return { value: [right[0]!], context };
+    return { value: [box(rightValue, { type: 'Boolean', singleton: true })], context };
   }
-  
-  // Left operand of several items whose first item is not a Boolean: empty, as before
+
+  // empty implies true = true; empty implies false = empty; empty implies empty = empty
+  if (rightValue === true) {
+    return { value: [box(true, { type: 'Boolean', singleton: true })], context };
+  }
   return { value: [], context };
 };
 
@@ -50,6 +37,7 @@ export const impliesOperator: OperatorDefinition & { evaluate: OperationEvaluato
   category: ['logical'],
   precedence: PRECEDENCE.IMPLIES,
   associativity: 'right',
+  checksSingletonAtRuntime: true,
   doesNotPropagateEmpty: true,  // Implies has special empty handling rules
   description: 'If the left operand evaluates to true, returns the boolean evaluation of the right operand. If the left operand evaluates to false, returns true. Otherwise, returns true if the right operand evaluates to true, and empty ({ }) otherwise',
   examples: [

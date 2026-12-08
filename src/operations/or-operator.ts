@@ -7,12 +7,19 @@ import { booleanOperand } from './boolean-operand';
 export const evaluate: OperationEvaluator = async (input, context, left, right) => {
   // Three-valued logic implementation
   
-  // One item that is not a Boolean evaluates to true (singleton evaluation of collections)
-  const leftValue = booleanOperand(left);
-  const rightValue = booleanOperand(right);
+  // One item that is not a Boolean evaluates to true, several items are an error
+  // (singleton evaluation of collections)
+  const leftValue = booleanOperand(left, "left operand of 'or'");
+
+  // true or anything = true; the right operand is not looked at (the interpreter short-circuits the same way)
+  if (leftValue === true) {
+    return { value: [box(true, { type: 'Boolean', singleton: true })], context };
+  }
+
+  const rightValue = booleanOperand(right, "right operand of 'or'");
   
   // If either operand is true, result is true
-  if (leftValue === true || rightValue === true) {
+  if (rightValue === true) {
     return { value: [box(true, { type: 'Boolean', singleton: true })], context };
   }
   
@@ -21,13 +28,14 @@ export const evaluate: OperationEvaluator = async (input, context, left, right) 
     return { value: [box(false, { type: 'Boolean', singleton: true })], context };
   }
   
-  // Otherwise (an empty operand, or several items whose first one is not a Boolean), result is empty
+  // Otherwise (an empty operand), result is empty
   return { value: [], context };
 };
 
 export const orOperator: OperatorDefinition & { evaluate: OperationEvaluator } = {
   symbol: 'or',
   name: 'or',
+  checksSingletonAtRuntime: true,
   doesNotPropagateEmpty: true,  // Three-valued logic: true or empty = true
   category: ['logical'],
   precedence: PRECEDENCE.OR,

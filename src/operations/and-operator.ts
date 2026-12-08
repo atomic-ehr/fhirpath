@@ -7,12 +7,19 @@ import { booleanOperand } from './boolean-operand';
 export const evaluate: OperationEvaluator = async (input, context, left, right) => {
   // Three-valued logic implementation
   
-  // One item that is not a Boolean evaluates to true (singleton evaluation of collections)
-  const leftValue = booleanOperand(left);
-  const rightValue = booleanOperand(right);
+  // One item that is not a Boolean evaluates to true, several items are an error
+  // (singleton evaluation of collections)
+  const leftValue = booleanOperand(left, "left operand of 'and'");
+
+  // false and anything = false; the right operand is not looked at (the interpreter short-circuits the same way)
+  if (leftValue === false) {
+    return { value: [box(false, { type: 'Boolean', singleton: true })], context };
+  }
+
+  const rightValue = booleanOperand(right, "right operand of 'and'");
   
   // If either operand is false, result is false
-  if (leftValue === false || rightValue === false) {
+  if (rightValue === false) {
     return { value: [box(false, { type: 'Boolean', singleton: true })], context };
   }
   
@@ -21,13 +28,14 @@ export const evaluate: OperationEvaluator = async (input, context, left, right) 
     return { value: [box(true, { type: 'Boolean', singleton: true })], context };
   }
   
-  // Otherwise (an empty operand, or several items whose first one is not a Boolean), result is empty
+  // Otherwise (an empty operand), result is empty
   return { value: [], context };
 };
 
 export const andOperator: OperatorDefinition & { evaluate: OperationEvaluator } = {
   symbol: 'and',
   name: 'and',
+  checksSingletonAtRuntime: true,
   doesNotPropagateEmpty: true,  // Three-valued logic: false and empty = false
   category: ['logical'],
   precedence: PRECEDENCE.AND,

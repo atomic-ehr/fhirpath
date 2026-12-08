@@ -83,6 +83,12 @@ export interface OperatorDefinition {
   symbol: string;
   name: string;
   doesNotPropagateEmpty?: boolean;
+  /**
+   * The operator itself ends the evaluation with an error when an operand that must be a single item
+   * has several. The analyzer then only WARNS about an operand typed as a collection (0..*) instead of
+   * rejecting the expression: such an operand is valid whenever it holds one item.
+   */
+  checksSingletonAtRuntime?: boolean;
   category: string[];
   precedence: PRECEDENCE;
   associativity: 'left' | 'right';

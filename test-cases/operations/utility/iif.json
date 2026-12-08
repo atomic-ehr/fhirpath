@@ -149,10 +149,12 @@
       "fromXML": "testIif5"
     },
     {
-      "name": "iif - non-boolean criteria returns empty",
+      "name": "iif - non-boolean criteria is true",
       "expression": "iif('non boolean criteria', 'true-result', 'false-result')",
       "input": [],
-      "expected": [],
+      "expected": [
+        "true-result"
+      ],
       "tags": [
         "function",
         "conditional",
@@ -160,7 +162,8 @@
         "non-boolean",
         "spec",
         "function:iif"
-      ]
+      ],
+      "note": "Singleton evaluation of collections applies to the criterion (FHIRPath 3.0.0+): one item that is not a Boolean is true. Was [] before."
     },
     {
       "name": "iif - empty input context preservation",
@@ -443,7 +446,9 @@
     {
       "name": "testIif6",
       "expression": "iif('non boolean criteria', 'true-result', 'true-result')",
-      "expected": [],
+      "expected": [
+        "true-result"
+      ],
       "tags": [
         "iif",
         "conditional",
@@ -452,7 +457,7 @@
       ],
       "fromXML": "testIif6",
       "inputFile": "../../patient-example.json",
-      "note": "Non-boolean condition returns empty"
+      "note": "One item that is not a Boolean is true (singleton evaluation of collections). The official suite expects 'true-result' and marks the test invalid=\"semantic\" in strict mode only. Was [] before."
     }
   ]
 }

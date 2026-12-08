@@ -1,0 +1,3945 @@
+{
+  "name": "Several Items as a Boolean Operand",
+  "description": "and / or / xor / implies with an operand of SEVERAL items. FHIRPath, Singleton Evaluation of Collections: a collection that is neither a single item nor empty - 'The evaluation will end and signal an error to the calling environment'. The right operand is not looked at when the left one already decides the result (true or X, false and X, false implies X), as in the HL7 Java and .NET engines.",
+  "tests": [
+    {
+      "name": "or - two References on the left: refs or t",
+      "expression": "refs or t",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "operator",
+        "logical",
+        "or",
+        "operator:or",
+        "singleton-evaluation",
+        "multiple-items"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)",
+      "error": {
+        "code": "FP2003",
+        "message": "requires a single item, but collection has 2 items"
+      }
+    },
+    {
+      "name": "or - two References on the right: t or refs",
+      "expression": "t or refs",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "operator",
+        "logical",
+        "or",
+        "operator:or",
+        "singleton-evaluation",
+        "multiple-items"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)",
+      "expected": [
+        true
+      ]
+    },
+    {
+      "name": "or - two References on the left: refs or f",
+      "expression": "refs or f",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "operator",
+        "logical",
+        "or",
+        "operator:or",
+        "singleton-evaluation",
+        "multiple-items"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)",
+      "error": {
+        "code": "FP2003",
+        "message": "requires a single item, but collection has 2 items"
+      }
+    },
+    {
+      "name": "or - two References on the right: f or refs",
+      "expression": "f or refs",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "operator",
+        "logical",
+        "or",
+        "operator:or",
+        "singleton-evaluation",
+        "multiple-items"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)",
+      "error": {
+        "code": "FP2003",
+        "message": "requires a single item, but collection has 2 items"
+      }
+    },
+    {
+      "name": "or - two References on the left: refs or missing",
+      "expression": "refs or missing",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "operator",
+        "logical",
+        "or",
+        "operator:or",
+        "singleton-evaluation",
+        "multiple-items"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)",
+      "error": {
+        "code": "FP2003",
+        "message": "requires a single item, but collection has 2 items"
+      }
+    },
+    {
+      "name": "or - two References on the right: missing or refs",
+      "expression": "missing or refs",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "operator",
+        "logical",
+        "or",
+        "operator:or",
+        "singleton-evaluation",
+        "multiple-items"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)",
+      "error": {
+        "code": "FP2003",
+        "message": "requires a single item, but collection has 2 items"
+      }
+    },
+    {
+      "name": "or - two numbers on the left: nums or t",
+      "expression": "nums or t",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "operator",
+        "logical",
+        "or",
+        "operator:or",
+        "singleton-evaluation",
+        "multiple-items"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)",
+      "error": {
+        "code": "FP2003",
+        "message": "requires a single item, but collection has 2 items"
+      }
+    },
+    {
+      "name": "or - two numbers on the right: t or nums",
+      "expression": "t or nums",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "operator",
+        "logical",
+        "or",
+        "operator:or",
+        "singleton-evaluation",
+        "multiple-items"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)",
+      "expected": [
+        true
+      ]
+    },
+    {
+      "name": "or - two numbers on the left: nums or f",
+      "expression": "nums or f",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "operator",
+        "logical",
+        "or",
+        "operator:or",
+        "singleton-evaluation",
+        "multiple-items"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)",
+      "error": {
+        "code": "FP2003",
+        "message": "requires a single item, but collection has 2 items"
+      }
+    },
+    {
+      "name": "or - two numbers on the right: f or nums",
+      "expression": "f or nums",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "operator",
+        "logical",
+        "or",
+        "operator:or",
+        "singleton-evaluation",
+        "multiple-items"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)",
+      "error": {
+        "code": "FP2003",
+        "message": "requires a single item, but collection has 2 items"
+      }
+    },
+    {
+      "name": "or - two numbers on the left: nums or missing",
+      "expression": "nums or missing",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "operator",
+        "logical",
+        "or",
+        "operator:or",
+        "singleton-evaluation",
+        "multiple-items"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)",
+      "error": {
+        "code": "FP2003",
+        "message": "requires a single item, but collection has 2 items"
+      }
+    },
+    {
+      "name": "or - two numbers on the right: missing or nums",
+      "expression": "missing or nums",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "operator",
+        "logical",
+        "or",
+        "operator:or",
+        "singleton-evaluation",
+        "multiple-items"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)",
+      "error": {
+        "code": "FP2003",
+        "message": "requires a single item, but collection has 2 items"
+      }
+    },
+    {
+      "name": "or - two Booleans on the left: bools or t",
+      "expression": "bools or t",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "operator",
+        "logical",
+        "or",
+        "operator:or",
+        "singleton-evaluation",
+        "multiple-items"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)",
+      "error": {
+        "code": "FP2003",
+        "message": "requires a single item, but collection has 2 items"
+      }
+    },
+    {
+      "name": "or - two Booleans on the right: t or bools",
+      "expression": "t or bools",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "operator",
+        "logical",
+        "or",
+        "operator:or",
+        "singleton-evaluation",
+        "multiple-items"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)",
+      "expected": [
+        true
+      ]
+    },
+    {
+      "name": "or - two Booleans on the left: bools or f",
+      "expression": "bools or f",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "operator",
+        "logical",
+        "or",
+        "operator:or",
+        "singleton-evaluation",
+        "multiple-items"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)",
+      "error": {
+        "code": "FP2003",
+        "message": "requires a single item, but collection has 2 items"
+      }
+    },
+    {
+      "name": "or - two Booleans on the right: f or bools",
+      "expression": "f or bools",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "operator",
+        "logical",
+        "or",
+        "operator:or",
+        "singleton-evaluation",
+        "multiple-items"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)",
+      "error": {
+        "code": "FP2003",
+        "message": "requires a single item, but collection has 2 items"
+      }
+    },
+    {
+      "name": "or - two Booleans on the left: bools or missing",
+      "expression": "bools or missing",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "operator",
+        "logical",
+        "or",
+        "operator:or",
+        "singleton-evaluation",
+        "multiple-items"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)",
+      "error": {
+        "code": "FP2003",
+        "message": "requires a single item, but collection has 2 items"
+      }
+    },
+    {
+      "name": "or - two Booleans on the right: missing or bools",
+      "expression": "missing or bools",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "operator",
+        "logical",
+        "or",
+        "operator:or",
+        "singleton-evaluation",
+        "multiple-items"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)",
+      "error": {
+        "code": "FP2003",
+        "message": "requires a single item, but collection has 2 items"
+      }
+    },
+    {
+      "name": "or - several items on both sides: refs or nums",
+      "expression": "refs or nums",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "operator",
+        "logical",
+        "or",
+        "operator:or",
+        "singleton-evaluation",
+        "multiple-items"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)",
+      "error": {
+        "code": "FP2003",
+        "message": "requires a single item, but collection has 2 items"
+      }
+    },
+    {
+      "name": "or - literal collection on the left: (1 | 2) or true",
+      "expression": "(1 | 2) or true",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "operator",
+        "logical",
+        "or",
+        "operator:or",
+        "singleton-evaluation",
+        "multiple-items"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)",
+      "error": {
+        "code": "FP2003",
+        "message": "requires a single item, but collection has 2 items"
+      }
+    },
+    {
+      "name": "or - empty left, literal collection on the right: {} or (1 | 2)",
+      "expression": "{} or (1 | 2)",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "operator",
+        "logical",
+        "or",
+        "operator:or",
+        "singleton-evaluation",
+        "multiple-items"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)",
+      "error": {
+        "code": "FP2003",
+        "message": "requires a single item, but collection has 2 items"
+      }
+    },
+    {
+      "name": "and - two References on the left: refs and t",
+      "expression": "refs and t",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "operator",
+        "logical",
+        "and",
+        "operator:and",
+        "singleton-evaluation",
+        "multiple-items"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)",
+      "error": {
+        "code": "FP2003",
+        "message": "requires a single item, but collection has 2 items"
+      }
+    },
+    {
+      "name": "and - two References on the right: t and refs",
+      "expression": "t and refs",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "operator",
+        "logical",
+        "and",
+        "operator:and",
+        "singleton-evaluation",
+        "multiple-items"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)",
+      "error": {
+        "code": "FP2003",
+        "message": "requires a single item, but collection has 2 items"
+      }
+    },
+    {
+      "name": "and - two References on the left: refs and f",
+      "expression": "refs and f",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "operator",
+        "logical",
+        "and",
+        "operator:and",
+        "singleton-evaluation",
+        "multiple-items"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)",
+      "error": {
+        "code": "FP2003",
+        "message": "requires a single item, but collection has 2 items"
+      }
+    },
+    {
+      "name": "and - two References on the right: f and refs",
+      "expression": "f and refs",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "operator",
+        "logical",
+        "and",
+        "operator:and",
+        "singleton-evaluation",
+        "multiple-items"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)",
+      "expected": [
+        false
+      ]
+    },
+    {
+      "name": "and - two References on the left: refs and missing",
+      "expression": "refs and missing",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "operator",
+        "logical",
+        "and",
+        "operator:and",
+        "singleton-evaluation",
+        "multiple-items"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)",
+      "error": {
+        "code": "FP2003",
+        "message": "requires a single item, but collection has 2 items"
+      }
+    },
+    {
+      "name": "and - two References on the right: missing and refs",
+      "expression": "missing and refs",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "operator",
+        "logical",
+        "and",
+        "operator:and",
+        "singleton-evaluation",
+        "multiple-items"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)",
+      "error": {
+        "code": "FP2003",
+        "message": "requires a single item, but collection has 2 items"
+      }
+    },
+    {
+      "name": "and - two numbers on the left: nums and t",
+      "expression": "nums and t",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "operator",
+        "logical",
+        "and",
+        "operator:and",
+        "singleton-evaluation",
+        "multiple-items"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)",
+      "error": {
+        "code": "FP2003",
+        "message": "requires a single item, but collection has 2 items"
+      }
+    },
+    {
+      "name": "and - two numbers on the right: t and nums",
+      "expression": "t and nums",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "operator",
+        "logical",
+        "and",
+        "operator:and",
+        "singleton-evaluation",
+        "multiple-items"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)",
+      "error": {
+        "code": "FP2003",
+        "message": "requires a single item, but collection has 2 items"
+      }
+    },
+    {
+      "name": "and - two numbers on the left: nums and f",
+      "expression": "nums and f",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "operator",
+        "logical",
+        "and",
+        "operator:and",
+        "singleton-evaluation",
+        "multiple-items"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)",
+      "error": {
+        "code": "FP2003",
+        "message": "requires a single item, but collection has 2 items"
+      }
+    },
+    {
+      "name": "and - two numbers on the right: f and nums",
+      "expression": "f and nums",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "operator",
+        "logical",
+        "and",
+        "operator:and",
+        "singleton-evaluation",
+        "multiple-items"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)",
+      "expected": [
+        false
+      ]
+    },
+    {
+      "name": "and - two numbers on the left: nums and missing",
+      "expression": "nums and missing",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "operator",
+        "logical",
+        "and",
+        "operator:and",
+        "singleton-evaluation",
+        "multiple-items"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)",
+      "error": {
+        "code": "FP2003",
+        "message": "requires a single item, but collection has 2 items"
+      }
+    },
+    {
+      "name": "and - two numbers on the right: missing and nums",
+      "expression": "missing and nums",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "operator",
+        "logical",
+        "and",
+        "operator:and",
+        "singleton-evaluation",
+        "multiple-items"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)",
+      "error": {
+        "code": "FP2003",
+        "message": "requires a single item, but collection has 2 items"
+      }
+    },
+    {
+      "name": "and - two Booleans on the left: bools and t",
+      "expression": "bools and t",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "operator",
+        "logical",
+        "and",
+        "operator:and",
+        "singleton-evaluation",
+        "multiple-items"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)",
+      "error": {
+        "code": "FP2003",
+        "message": "requires a single item, but collection has 2 items"
+      }
+    },
+    {
+      "name": "and - two Booleans on the right: t and bools",
+      "expression": "t and bools",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "operator",
+        "logical",
+        "and",
+        "operator:and",
+        "singleton-evaluation",
+        "multiple-items"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)",
+      "error": {
+        "code": "FP2003",
+        "message": "requires a single item, but collection has 2 items"
+      }
+    },
+    {
+      "name": "and - two Booleans on the left: bools and f",
+      "expression": "bools and f",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "operator",
+        "logical",
+        "and",
+        "operator:and",
+        "singleton-evaluation",
+        "multiple-items"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)",
+      "error": {
+        "code": "FP2003",
+        "message": "requires a single item, but collection has 2 items"
+      }
+    },
+    {
+      "name": "and - two Booleans on the right: f and bools",
+      "expression": "f and bools",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "operator",
+        "logical",
+        "and",
+        "operator:and",
+        "singleton-evaluation",
+        "multiple-items"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)",
+      "expected": [
+        false
+      ]
+    },
+    {
+      "name": "and - two Booleans on the left: bools and missing",
+      "expression": "bools and missing",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "operator",
+        "logical",
+        "and",
+        "operator:and",
+        "singleton-evaluation",
+        "multiple-items"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)",
+      "error": {
+        "code": "FP2003",
+        "message": "requires a single item, but collection has 2 items"
+      }
+    },
+    {
+      "name": "and - two Booleans on the right: missing and bools",
+      "expression": "missing and bools",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "operator",
+        "logical",
+        "and",
+        "operator:and",
+        "singleton-evaluation",
+        "multiple-items"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)",
+      "error": {
+        "code": "FP2003",
+        "message": "requires a single item, but collection has 2 items"
+      }
+    },
+    {
+      "name": "and - several items on both sides: refs and nums",
+      "expression": "refs and nums",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "operator",
+        "logical",
+        "and",
+        "operator:and",
+        "singleton-evaluation",
+        "multiple-items"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)",
+      "error": {
+        "code": "FP2003",
+        "message": "requires a single item, but collection has 2 items"
+      }
+    },
+    {
+      "name": "and - literal collection on the left: (1 | 2) and true",
+      "expression": "(1 | 2) and true",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "operator",
+        "logical",
+        "and",
+        "operator:and",
+        "singleton-evaluation",
+        "multiple-items"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)",
+      "error": {
+        "code": "FP2003",
+        "message": "requires a single item, but collection has 2 items"
+      }
+    },
+    {
+      "name": "and - empty left, literal collection on the right: {} and (1 | 2)",
+      "expression": "{} and (1 | 2)",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "operator",
+        "logical",
+        "and",
+        "operator:and",
+        "singleton-evaluation",
+        "multiple-items"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)",
+      "error": {
+        "code": "FP2003",
+        "message": "requires a single item, but collection has 2 items"
+      }
+    },
+    {
+      "name": "xor - two References on the left: refs xor t",
+      "expression": "refs xor t",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "operator",
+        "logical",
+        "xor",
+        "operator:xor",
+        "singleton-evaluation",
+        "multiple-items"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)",
+      "error": {
+        "code": "FP2003",
+        "message": "requires a single item, but collection has 2 items"
+      }
+    },
+    {
+      "name": "xor - two References on the right: t xor refs",
+      "expression": "t xor refs",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "operator",
+        "logical",
+        "xor",
+        "operator:xor",
+        "singleton-evaluation",
+        "multiple-items"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)",
+      "error": {
+        "code": "FP2003",
+        "message": "requires a single item, but collection has 2 items"
+      }
+    },
+    {
+      "name": "xor - two References on the left: refs xor f",
+      "expression": "refs xor f",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "operator",
+        "logical",
+        "xor",
+        "operator:xor",
+        "singleton-evaluation",
+        "multiple-items"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)",
+      "error": {
+        "code": "FP2003",
+        "message": "requires a single item, but collection has 2 items"
+      }
+    },
+    {
+      "name": "xor - two References on the right: f xor refs",
+      "expression": "f xor refs",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "operator",
+        "logical",
+        "xor",
+        "operator:xor",
+        "singleton-evaluation",
+        "multiple-items"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)",
+      "error": {
+        "code": "FP2003",
+        "message": "requires a single item, but collection has 2 items"
+      }
+    },
+    {
+      "name": "xor - two References on the left: refs xor missing",
+      "expression": "refs xor missing",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "operator",
+        "logical",
+        "xor",
+        "operator:xor",
+        "singleton-evaluation",
+        "multiple-items"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)",
+      "error": {
+        "code": "FP2003",
+        "message": "requires a single item, but collection has 2 items"
+      }
+    },
+    {
+      "name": "xor - two References on the right: missing xor refs",
+      "expression": "missing xor refs",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "operator",
+        "logical",
+        "xor",
+        "operator:xor",
+        "singleton-evaluation",
+        "multiple-items"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)",
+      "error": {
+        "code": "FP2003",
+        "message": "requires a single item, but collection has 2 items"
+      }
+    },
+    {
+      "name": "xor - two numbers on the left: nums xor t",
+      "expression": "nums xor t",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "operator",
+        "logical",
+        "xor",
+        "operator:xor",
+        "singleton-evaluation",
+        "multiple-items"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)",
+      "error": {
+        "code": "FP2003",
+        "message": "requires a single item, but collection has 2 items"
+      }
+    },
+    {
+      "name": "xor - two numbers on the right: t xor nums",
+      "expression": "t xor nums",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "operator",
+        "logical",
+        "xor",
+        "operator:xor",
+        "singleton-evaluation",
+        "multiple-items"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)",
+      "error": {
+        "code": "FP2003",
+        "message": "requires a single item, but collection has 2 items"
+      }
+    },
+    {
+      "name": "xor - two numbers on the left: nums xor f",
+      "expression": "nums xor f",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "operator",
+        "logical",
+        "xor",
+        "operator:xor",
+        "singleton-evaluation",
+        "multiple-items"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)",
+      "error": {
+        "code": "FP2003",
+        "message": "requires a single item, but collection has 2 items"
+      }
+    },
+    {
+      "name": "xor - two numbers on the right: f xor nums",
+      "expression": "f xor nums",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "operator",
+        "logical",
+        "xor",
+        "operator:xor",
+        "singleton-evaluation",
+        "multiple-items"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)",
+      "error": {
+        "code": "FP2003",
+        "message": "requires a single item, but collection has 2 items"
+      }
+    },
+    {
+      "name": "xor - two numbers on the left: nums xor missing",
+      "expression": "nums xor missing",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "operator",
+        "logical",
+        "xor",
+        "operator:xor",
+        "singleton-evaluation",
+        "multiple-items"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)",
+      "error": {
+        "code": "FP2003",
+        "message": "requires a single item, but collection has 2 items"
+      }
+    },
+    {
+      "name": "xor - two numbers on the right: missing xor nums",
+      "expression": "missing xor nums",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "operator",
+        "logical",
+        "xor",
+        "operator:xor",
+        "singleton-evaluation",
+        "multiple-items"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)",
+      "error": {
+        "code": "FP2003",
+        "message": "requires a single item, but collection has 2 items"
+      }
+    },
+    {
+      "name": "xor - two Booleans on the left: bools xor t",
+      "expression": "bools xor t",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "operator",
+        "logical",
+        "xor",
+        "operator:xor",
+        "singleton-evaluation",
+        "multiple-items"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)",
+      "error": {
+        "code": "FP2003",
+        "message": "requires a single item, but collection has 2 items"
+      }
+    },
+    {
+      "name": "xor - two Booleans on the right: t xor bools",
+      "expression": "t xor bools",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "operator",
+        "logical",
+        "xor",
+        "operator:xor",
+        "singleton-evaluation",
+        "multiple-items"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)",
+      "error": {
+        "code": "FP2003",
+        "message": "requires a single item, but collection has 2 items"
+      }
+    },
+    {
+      "name": "xor - two Booleans on the left: bools xor f",
+      "expression": "bools xor f",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "operator",
+        "logical",
+        "xor",
+        "operator:xor",
+        "singleton-evaluation",
+        "multiple-items"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)",
+      "error": {
+        "code": "FP2003",
+        "message": "requires a single item, but collection has 2 items"
+      }
+    },
+    {
+      "name": "xor - two Booleans on the right: f xor bools",
+      "expression": "f xor bools",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "operator",
+        "logical",
+        "xor",
+        "operator:xor",
+        "singleton-evaluation",
+        "multiple-items"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)",
+      "error": {
+        "code": "FP2003",
+        "message": "requires a single item, but collection has 2 items"
+      }
+    },
+    {
+      "name": "xor - two Booleans on the left: bools xor missing",
+      "expression": "bools xor missing",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "operator",
+        "logical",
+        "xor",
+        "operator:xor",
+        "singleton-evaluation",
+        "multiple-items"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)",
+      "error": {
+        "code": "FP2003",
+        "message": "requires a single item, but collection has 2 items"
+      }
+    },
+    {
+      "name": "xor - two Booleans on the right: missing xor bools",
+      "expression": "missing xor bools",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "operator",
+        "logical",
+        "xor",
+        "operator:xor",
+        "singleton-evaluation",
+        "multiple-items"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)",
+      "error": {
+        "code": "FP2003",
+        "message": "requires a single item, but collection has 2 items"
+      }
+    },
+    {
+      "name": "xor - several items on both sides: refs xor nums",
+      "expression": "refs xor nums",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "operator",
+        "logical",
+        "xor",
+        "operator:xor",
+        "singleton-evaluation",
+        "multiple-items"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)",
+      "error": {
+        "code": "FP2003",
+        "message": "requires a single item, but collection has 2 items"
+      }
+    },
+    {
+      "name": "xor - literal collection on the left: (1 | 2) xor true",
+      "expression": "(1 | 2) xor true",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "operator",
+        "logical",
+        "xor",
+        "operator:xor",
+        "singleton-evaluation",
+        "multiple-items"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)",
+      "error": {
+        "code": "FP2003",
+        "message": "requires a single item, but collection has 2 items"
+      }
+    },
+    {
+      "name": "xor - empty left, literal collection on the right: {} xor (1 | 2)",
+      "expression": "{} xor (1 | 2)",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "operator",
+        "logical",
+        "xor",
+        "operator:xor",
+        "singleton-evaluation",
+        "multiple-items"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)",
+      "error": {
+        "code": "FP2003",
+        "message": "requires a single item, but collection has 2 items"
+      }
+    },
+    {
+      "name": "implies - two References on the left: refs implies t",
+      "expression": "refs implies t",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "operator",
+        "logical",
+        "implies",
+        "operator:implies",
+        "singleton-evaluation",
+        "multiple-items"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)",
+      "error": {
+        "code": "FP2003",
+        "message": "requires a single item, but collection has 2 items"
+      }
+    },
+    {
+      "name": "implies - two References on the right: t implies refs",
+      "expression": "t implies refs",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "operator",
+        "logical",
+        "implies",
+        "operator:implies",
+        "singleton-evaluation",
+        "multiple-items"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)",
+      "error": {
+        "code": "FP2003",
+        "message": "requires a single item, but collection has 2 items"
+      }
+    },
+    {
+      "name": "implies - two References on the left: refs implies f",
+      "expression": "refs implies f",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "operator",
+        "logical",
+        "implies",
+        "operator:implies",
+        "singleton-evaluation",
+        "multiple-items"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)",
+      "error": {
+        "code": "FP2003",
+        "message": "requires a single item, but collection has 2 items"
+      }
+    },
+    {
+      "name": "implies - two References on the right: f implies refs",
+      "expression": "f implies refs",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "operator",
+        "logical",
+        "implies",
+        "operator:implies",
+        "singleton-evaluation",
+        "multiple-items"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)",
+      "expected": [
+        true
+      ]
+    },
+    {
+      "name": "implies - two References on the left: refs implies missing",
+      "expression": "refs implies missing",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "operator",
+        "logical",
+        "implies",
+        "operator:implies",
+        "singleton-evaluation",
+        "multiple-items"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)",
+      "error": {
+        "code": "FP2003",
+        "message": "requires a single item, but collection has 2 items"
+      }
+    },
+    {
+      "name": "implies - two References on the right: missing implies refs",
+      "expression": "missing implies refs",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "operator",
+        "logical",
+        "implies",
+        "operator:implies",
+        "singleton-evaluation",
+        "multiple-items"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)",
+      "error": {
+        "code": "FP2003",
+        "message": "requires a single item, but collection has 2 items"
+      }
+    },
+    {
+      "name": "implies - two numbers on the left: nums implies t",
+      "expression": "nums implies t",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "operator",
+        "logical",
+        "implies",
+        "operator:implies",
+        "singleton-evaluation",
+        "multiple-items"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)",
+      "error": {
+        "code": "FP2003",
+        "message": "requires a single item, but collection has 2 items"
+      }
+    },
+    {
+      "name": "implies - two numbers on the right: t implies nums",
+      "expression": "t implies nums",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "operator",
+        "logical",
+        "implies",
+        "operator:implies",
+        "singleton-evaluation",
+        "multiple-items"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)",
+      "error": {
+        "code": "FP2003",
+        "message": "requires a single item, but collection has 2 items"
+      }
+    },
+    {
+      "name": "implies - two numbers on the left: nums implies f",
+      "expression": "nums implies f",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "operator",
+        "logical",
+        "implies",
+        "operator:implies",
+        "singleton-evaluation",
+        "multiple-items"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)",
+      "error": {
+        "code": "FP2003",
+        "message": "requires a single item, but collection has 2 items"
+      }
+    },
+    {
+      "name": "implies - two numbers on the right: f implies nums",
+      "expression": "f implies nums",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "operator",
+        "logical",
+        "implies",
+        "operator:implies",
+        "singleton-evaluation",
+        "multiple-items"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)",
+      "expected": [
+        true
+      ]
+    },
+    {
+      "name": "implies - two numbers on the left: nums implies missing",
+      "expression": "nums implies missing",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "operator",
+        "logical",
+        "implies",
+        "operator:implies",
+        "singleton-evaluation",
+        "multiple-items"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)",
+      "error": {
+        "code": "FP2003",
+        "message": "requires a single item, but collection has 2 items"
+      }
+    },
+    {
+      "name": "implies - two numbers on the right: missing implies nums",
+      "expression": "missing implies nums",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "operator",
+        "logical",
+        "implies",
+        "operator:implies",
+        "singleton-evaluation",
+        "multiple-items"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)",
+      "error": {
+        "code": "FP2003",
+        "message": "requires a single item, but collection has 2 items"
+      }
+    },
+    {
+      "name": "implies - two Booleans on the left: bools implies t",
+      "expression": "bools implies t",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "operator",
+        "logical",
+        "implies",
+        "operator:implies",
+        "singleton-evaluation",
+        "multiple-items"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)",
+      "error": {
+        "code": "FP2003",
+        "message": "requires a single item, but collection has 2 items"
+      }
+    },
+    {
+      "name": "implies - two Booleans on the right: t implies bools",
+      "expression": "t implies bools",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "operator",
+        "logical",
+        "implies",
+        "operator:implies",
+        "singleton-evaluation",
+        "multiple-items"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)",
+      "error": {
+        "code": "FP2003",
+        "message": "requires a single item, but collection has 2 items"
+      }
+    },
+    {
+      "name": "implies - two Booleans on the left: bools implies f",
+      "expression": "bools implies f",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "operator",
+        "logical",
+        "implies",
+        "operator:implies",
+        "singleton-evaluation",
+        "multiple-items"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)",
+      "error": {
+        "code": "FP2003",
+        "message": "requires a single item, but collection has 2 items"
+      }
+    },
+    {
+      "name": "implies - two Booleans on the right: f implies bools",
+      "expression": "f implies bools",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "operator",
+        "logical",
+        "implies",
+        "operator:implies",
+        "singleton-evaluation",
+        "multiple-items"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)",
+      "expected": [
+        true
+      ]
+    },
+    {
+      "name": "implies - two Booleans on the left: bools implies missing",
+      "expression": "bools implies missing",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "operator",
+        "logical",
+        "implies",
+        "operator:implies",
+        "singleton-evaluation",
+        "multiple-items"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)",
+      "error": {
+        "code": "FP2003",
+        "message": "requires a single item, but collection has 2 items"
+      }
+    },
+    {
+      "name": "implies - two Booleans on the right: missing implies bools",
+      "expression": "missing implies bools",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "operator",
+        "logical",
+        "implies",
+        "operator:implies",
+        "singleton-evaluation",
+        "multiple-items"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)",
+      "error": {
+        "code": "FP2003",
+        "message": "requires a single item, but collection has 2 items"
+      }
+    },
+    {
+      "name": "implies - several items on both sides: refs implies nums",
+      "expression": "refs implies nums",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "operator",
+        "logical",
+        "implies",
+        "operator:implies",
+        "singleton-evaluation",
+        "multiple-items"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)",
+      "error": {
+        "code": "FP2003",
+        "message": "requires a single item, but collection has 2 items"
+      }
+    },
+    {
+      "name": "implies - literal collection on the left: (1 | 2) implies true",
+      "expression": "(1 | 2) implies true",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "operator",
+        "logical",
+        "implies",
+        "operator:implies",
+        "singleton-evaluation",
+        "multiple-items"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)",
+      "error": {
+        "code": "FP2003",
+        "message": "requires a single item, but collection has 2 items"
+      }
+    },
+    {
+      "name": "implies - empty left, literal collection on the right: {} implies (1 | 2)",
+      "expression": "{} implies (1 | 2)",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "operator",
+        "logical",
+        "implies",
+        "operator:implies",
+        "singleton-evaluation",
+        "multiple-items"
+      ],
+      "specRef": "FHIRPath: Singleton Evaluation of Collections (spec/sections/\u00a71.4.5); Boolean logic (spec/sections/\u00a71.6.5)",
+      "error": {
+        "code": "FP2003",
+        "message": "requires a single item, but collection has 2 items"
+      }
+    }
+  ]
+}

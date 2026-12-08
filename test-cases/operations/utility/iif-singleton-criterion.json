@@ -1,0 +1,544 @@
+{
+  "name": "iif() Criterion as a Single Boolean",
+  "description": "The criterion of iif() is evaluated as ONE Boolean by singleton evaluation of collections: one item that is not a Boolean is true (iif(0, 'true', 'false') returns 'true'), empty counts as false, several items are an error.",
+  "tests": [
+    {
+      "name": "iif criterion - spec example: not due to conversion to boolean: iif(1, 'true', 'false')",
+      "expression": "iif(1, 'true', 'false')",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "function",
+        "conditional",
+        "iif",
+        "function:iif",
+        "singleton-evaluation"
+      ],
+      "specRef": "FHIRPath 3.0.0+: iif() - 'Note that singleton evaluation of collections applies to the criterion parameter' (refs/fhirpath-spec/index.md)",
+      "expected": [
+        "true"
+      ]
+    },
+    {
+      "name": "iif criterion - spec example: 0 is a non-empty single item, not a Boolean false: iif(0, 'true', 'false')",
+      "expression": "iif(0, 'true', 'false')",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "function",
+        "conditional",
+        "iif",
+        "function:iif",
+        "singleton-evaluation"
+      ],
+      "specRef": "FHIRPath 3.0.0+: iif() - 'Note that singleton evaluation of collections applies to the criterion parameter' (refs/fhirpath-spec/index.md)",
+      "expected": [
+        "true"
+      ]
+    },
+    {
+      "name": "iif criterion - spec example: iif('hi', 'true', 'false')",
+      "expression": "iif('hi', 'true', 'false')",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "function",
+        "conditional",
+        "iif",
+        "function:iif",
+        "singleton-evaluation"
+      ],
+      "specRef": "FHIRPath 3.0.0+: iif() - 'Note that singleton evaluation of collections applies to the criterion parameter' (refs/fhirpath-spec/index.md)",
+      "expected": [
+        "true"
+      ]
+    },
+    {
+      "name": "iif criterion - a string is not converted to Boolean implicitly: iif('false', 'true', 'false')",
+      "expression": "iif('false', 'true', 'false')",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "function",
+        "conditional",
+        "iif",
+        "function:iif",
+        "singleton-evaluation"
+      ],
+      "specRef": "FHIRPath 3.0.0+: iif() - 'Note that singleton evaluation of collections applies to the criterion parameter' (refs/fhirpath-spec/index.md)",
+      "expected": [
+        "true"
+      ]
+    },
+    {
+      "name": "iif criterion - one complex item: iif(ref, 'true', 'false')",
+      "expression": "iif(ref, 'true', 'false')",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "function",
+        "conditional",
+        "iif",
+        "function:iif",
+        "singleton-evaluation"
+      ],
+      "specRef": "FHIRPath 3.0.0+: iif() - 'Note that singleton evaluation of collections applies to the criterion parameter' (refs/fhirpath-spec/index.md)",
+      "expected": [
+        "true"
+      ]
+    },
+    {
+      "name": "iif criterion - one string, no otherwise-result: iif(str, 1)",
+      "expression": "iif(str, 1)",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "function",
+        "conditional",
+        "iif",
+        "function:iif",
+        "singleton-evaluation"
+      ],
+      "specRef": "FHIRPath 3.0.0+: iif() - 'Note that singleton evaluation of collections applies to the criterion parameter' (refs/fhirpath-spec/index.md)",
+      "expected": [
+        1
+      ]
+    },
+    {
+      "name": "iif criterion - empty criterion counts as false: iif(missing, 'true', 'false')",
+      "expression": "iif(missing, 'true', 'false')",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "function",
+        "conditional",
+        "iif",
+        "function:iif",
+        "singleton-evaluation"
+      ],
+      "specRef": "FHIRPath 3.0.0+: iif() - 'Note that singleton evaluation of collections applies to the criterion parameter' (refs/fhirpath-spec/index.md)",
+      "expected": [
+        "false"
+      ]
+    },
+    {
+      "name": "iif criterion - empty criterion, no otherwise-result: iif(missing, 'true')",
+      "expression": "iif(missing, 'true')",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "function",
+        "conditional",
+        "iif",
+        "function:iif",
+        "singleton-evaluation"
+      ],
+      "specRef": "FHIRPath 3.0.0+: iif() - 'Note that singleton evaluation of collections applies to the criterion parameter' (refs/fhirpath-spec/index.md)",
+      "expected": []
+    },
+    {
+      "name": "iif criterion - a real Boolean true: iif(t, 'true', 'false')",
+      "expression": "iif(t, 'true', 'false')",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "function",
+        "conditional",
+        "iif",
+        "function:iif",
+        "singleton-evaluation"
+      ],
+      "specRef": "FHIRPath 3.0.0+: iif() - 'Note that singleton evaluation of collections applies to the criterion parameter' (refs/fhirpath-spec/index.md)",
+      "expected": [
+        "true"
+      ]
+    },
+    {
+      "name": "iif criterion - a real Boolean false: iif(f, 'true', 'false')",
+      "expression": "iif(f, 'true', 'false')",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "function",
+        "conditional",
+        "iif",
+        "function:iif",
+        "singleton-evaluation"
+      ],
+      "specRef": "FHIRPath 3.0.0+: iif() - 'Note that singleton evaluation of collections applies to the criterion parameter' (refs/fhirpath-spec/index.md)",
+      "expected": [
+        "false"
+      ]
+    },
+    {
+      "name": "iif criterion - several items: iif(refs, 'true', 'false')",
+      "expression": "iif(refs, 'true', 'false')",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "function",
+        "conditional",
+        "iif",
+        "function:iif",
+        "singleton-evaluation"
+      ],
+      "specRef": "FHIRPath 3.0.0+: iif() - 'Note that singleton evaluation of collections applies to the criterion parameter' (refs/fhirpath-spec/index.md)",
+      "error": {
+        "message": "iif condition must be a single boolean value"
+      }
+    },
+    {
+      "name": "iif criterion - several Booleans: iif(bools, 'true', 'false')",
+      "expression": "iif(bools, 'true', 'false')",
+      "input": {
+        "ref": {
+          "reference": "Practitioner/1"
+        },
+        "ref2": {
+          "reference": "Organization/1"
+        },
+        "str": "abc",
+        "num": 42,
+        "zero": 0,
+        "falseString": "false",
+        "t": true,
+        "f": false,
+        "refs": [
+          {
+            "reference": "Practitioner/1"
+          },
+          {
+            "reference": "Organization/1"
+          }
+        ],
+        "nums": [
+          1,
+          2
+        ],
+        "bools": [
+          true,
+          false
+        ]
+      },
+      "tags": [
+        "function",
+        "conditional",
+        "iif",
+        "function:iif",
+        "singleton-evaluation"
+      ],
+      "specRef": "FHIRPath 3.0.0+: iif() - 'Note that singleton evaluation of collections applies to the criterion parameter' (refs/fhirpath-spec/index.md)",
+      "error": {
+        "message": "iif condition must be a single boolean value"
+      }
+    }
+  ]
+}

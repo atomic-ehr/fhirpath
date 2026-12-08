@@ -2,6 +2,7 @@ import type { FunctionDefinition, AnalysisContext, InternalAnalysisResult } from
 import { Errors, ErrorCodes } from '../errors';
 import type { FunctionEvaluator } from '../types';
 import { box, unbox } from '../interpreter/boxing';
+import { booleanOperand } from './boolean-operand';
 import { RuntimeContextManager } from '../interpreter/runtime-context';
 import { NodeType } from '../parser';
 import { DiagnosticSeverity } from '../types';
@@ -37,14 +38,16 @@ export const evaluate: FunctionEvaluator = async (input, context, args, evaluato
   
   const condResult = await evaluator(condExpr, input, evalContext);
   
-  // Check if condition is a singleton boolean
+  // The criterion is evaluated as ONE Boolean (singleton evaluation of collections):
+  // several items are an error, empty counts as false, one item that is not a Boolean is true
+  // - iif(0, 'true', 'false') returns 'true'
   if (condResult.value.length > 1) {
-    // Multiple items in condition - should error per spec
     throw Errors.invalidOperation('iif condition must be a single boolean value');
   }
-  
+  const condition = booleanOperand(condResult.value, 'the criterion of iif()');
+
   // Empty condition is treated as false
-  if (condResult.value.length === 0) {
+  if (condition === undefined) {
     // If no else expression provided, return empty
     if (!elseExpr) {
       return { value: [], context };
@@ -53,19 +56,6 @@ export const evaluate: FunctionEvaluator = async (input, context, args, evaluato
     return await evaluator(elseExpr, input, context);
   }
 
-  const boxedCondition = condResult.value[0];
-  if (!boxedCondition) {
-    return { value: [], context };
-  }
-  
-  const condition = unbox(boxedCondition);
-  
-  // Check if condition is a boolean
-  if (typeof condition !== 'boolean') {
-    // Non-boolean singleton returns empty per FHIRPath spec behavior
-    return { value: [], context };
-  }
-  
   // Evaluate only the needed branch
   if (condition === true) {
     return await evaluator(thenExpr, input, evalContext);

@@ -270,5 +270,6 @@ export enum ErrorCodes {
   
   // Static analysis warnings (7000-7999)
   UNREACHABLE_CODE = 'FP7001',
-  DOUBLE_QUOTED_STRING = 'FP7002'
+  DOUBLE_QUOTED_STRING = 'FP7002',
+  COLLECTION_AS_SINGLETON = 'FP7003'
 }

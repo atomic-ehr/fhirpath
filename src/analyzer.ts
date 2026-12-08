@@ -267,7 +267,28 @@ export class Analyzer {
 
     // Check operator signatures for type compatibility
     if (operatorDef.signatures && operatorDef.signatures.length > 0) {
-      const matchingSignature = matchOperatorSignature(leftResult.type, rightResult.type, operatorDef) || null;
+      let matchingSignature = matchOperatorSignature(leftResult.type, rightResult.type, operatorDef) || null;
+      if (!matchingSignature && operatorDef.checksSingletonAtRuntime
+          && leftResult.type.type !== 'Any' && rightResult.type.type !== 'Any') {
+        // An operand typed as a collection (0..*) where one item is expected is valid whenever it holds
+        // one item, and the operator signals an error itself when it holds several. So: a warning.
+        matchingSignature = matchOperatorSignature(
+          { ...leftResult.type, singleton: true },
+          { ...rightResult.type, singleton: true },
+          operatorDef
+        ) || null;
+        if (matchingSignature) {
+          for (const [side, type] of [['left', leftResult.type], ['right', rightResult.type]] as const) {
+            if (!type.singleton) {
+              diagnostics.push(this.createWarning(
+                node,
+                `The ${side} operand of '${node.operator}' is a collection (${type.type}[]): evaluation ends with an error if it has more than one item`,
+                ErrorCodes.COLLECTION_AS_SINGLETON
+              ));
+            }
+          }
+        }
+      }
       if (!matchingSignature) {
         // No matching signature found - report type error
         // But don't report if either side is Any (could be from an error)

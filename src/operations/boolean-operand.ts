@@ -1,32 +1,33 @@
 import type { FHIRPathValue } from '../interpreter/boxing';
 import { unbox } from '../interpreter/boxing';
+import { Errors } from '../errors';
 
 /**
- * The value of an operand of a logical operator (and / or / xor / implies), after
- * "Singleton Evaluation of Collections" (FHIRPath, https://hl7.org/fhirpath/N1/#singleton-evaluation-of-collections):
+ * A collection evaluated where ONE Boolean is expected: an operand of and / or / xor / implies,
+ * the criterion of iif(). FHIRPath, "Singleton Evaluation of Collections":
  *
- *   IF the collection contains a single node AND the node's value can be converted to the expected input type
- *     THEN The collection evaluates to the value of that single node
- *   ELSE IF the collection contains a single node AND the expected input type is Boolean
- *     THEN The collection evaluates to true
- *   ELSE IF the collection is empty THEN The collection evaluates to an empty collection
- *   ELSE The evaluation will end and signal an error to the calling environment
+ *   IF the collection contains a single node AND the node's value can be implicitly converted to the
+ *   expected input type THEN
+ *     The collection evaluates to the value of that single node
+ *   ELSE IF the collection contains a single node AND the expected input type is Boolean THEN
+ *     The collection evaluates to true
+ *   ELSE IF the collection is empty THEN
+ *     The collection evaluates to an empty collection
+ *   ELSE
+ *     The evaluation will end and signal an error to the calling environment
  *
  * Returns true / false for a Boolean item, true for ONE item of any other type (a Reference, a string,
- * a number - nothing converts to Boolean implicitly), undefined for an empty collection. not() does the same.
- *
- * A collection of SEVERAL items is an error by the specification. That case is deliberately left as it was:
- * the first item is taken as is, so a non-Boolean first item is still returned raw and the operators go on
- * treating it as "not a Boolean".
+ * 0, 'false' - nothing converts to Boolean implicitly), undefined for an empty collection.
+ * Throws FP2003 for a collection of several items; `what` names the place for the message,
+ * e.g. "left operand of 'or'".
  */
-export function booleanOperand(operand: FHIRPathValue[]): unknown {
-  const first = operand[0];
-  if (!first) {
+export function booleanOperand(operand: FHIRPathValue[], what: string): boolean | undefined {
+  if (operand.length === 0) {
     return undefined;
   }
-  const value = unbox(first);
-  if (typeof value === 'boolean') {
-    return value;
+  if (operand.length > 1) {
+    throw Errors.singletonRequired(what, operand.length);
   }
-  return operand.length === 1 ? true : value;
+  const value = unbox(operand[0]!);
+  return typeof value === 'boolean' ? value : true;
 }
