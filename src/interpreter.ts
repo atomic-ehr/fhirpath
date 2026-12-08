@@ -162,6 +162,7 @@ export class Interpreter {
       modelProvider: options.modelProvider ?? this.modelProvider,
       variables: options.variables,
       now: options.now,
+      inputType: options.inputType,
     });
 
     // Evaluate using analyzed AST and BOXED input
