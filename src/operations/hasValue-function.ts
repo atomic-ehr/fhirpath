@@ -22,19 +22,18 @@ export const evaluate: FunctionEvaluator = async (input, context, args, evaluato
     return { value: [], context };
   }
   
-  const value = unbox(input[0]!);
-  
-  // Check if it's a primitive type with an actual value
-  // Primitives in FHIR are: string, boolean, integer, decimal, uri, url, canonical,
-  // base64Binary, instant, date, dateTime, time, code, oid, id, markdown, unsignedInt, positiveInt
-  // In FHIRPath/JS, these map to: string, boolean, number, Date, DateTime, Time
-  
-  // Check for primitive JavaScript types
+  const item = input[0]!;
+  const value = unbox(item);
+
+  // A FHIR primitive present only with id/extensions has no value
+  if ((value === null || value === undefined) && item.primitiveElement) {
+    return { value: [box(false, { type: 'Boolean', singleton: true })], context };
+  }
+
   if (value === null || value === undefined) {
-    // No value present
     return { value: [], context };
   }
-  
+
   // Empty string is considered as having no value in FHIR
   if (value === '') {
     return { value: [], context };
