@@ -56,6 +56,7 @@ export enum Channel {
 }
 
 import type { Position, Range } from './types';
+import { FHIRPathError, ErrorCodes } from './errors';
 
 export interface Token {
   type: TokenType;
@@ -816,14 +817,14 @@ export class Lexer {
     return token;
   }
   
-  private error(message: string): Error {
+  private error(message: string): FHIRPathError {
     if (this.options.trackPosition) {
       const pos = this.offsetToPosition(this.position);
       const line = pos.line + 1; // present as 1-based
       const col = pos.character + 1; // present as 1-based
-      return new Error(`Lexer error at ${line}:${col}: ${message}`);
+      return new FHIRPathError(ErrorCodes.INVALID_SYNTAX, `Lexer error at ${line}:${col}: ${message}`);
     }
-    return new Error(`Lexer error: ${message}`);
+    return new FHIRPathError(ErrorCodes.INVALID_SYNTAX, `Lexer error: ${message}`);
   }
   
   // Public methods for parser use

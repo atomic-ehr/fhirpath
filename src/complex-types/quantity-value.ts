@@ -1,5 +1,6 @@
 import { ucum } from '@atomic-ehr/ucum';
 import type { Quantity } from '@atomic-ehr/ucum';
+import { FHIRPathError, ErrorCodes } from '../errors';
 
 /**
  * Wrapper for FHIRPath quantity values with UCUM integration
@@ -187,12 +188,12 @@ export function multiplyQuantities(left: QuantityValue, right: QuantityValue): Q
   // Check if both are calendar duration units - this is not allowed
   if (CALENDAR_DURATION_UNITS.has(left.unit) && CALENDAR_DURATION_UNITS.has(right.unit)) {
     // Calendar duration units cannot be multiplied together - the result would be meaningless
-    throw new Error(`Cannot multiply calendar duration units: ${left.unit} * ${right.unit}`);
+    throw new FHIRPathError(ErrorCodes.INCOMPATIBLE_UNITS, `Cannot multiply calendar duration units: ${left.unit} * ${right.unit}`);
   }
   
   // Mixed calendar and non-calendar units are not allowed
   if (CALENDAR_DURATION_UNITS.has(left.unit) || CALENDAR_DURATION_UNITS.has(right.unit)) {
-    throw new Error(`Cannot multiply calendar duration with non-calendar units: ${left.unit} * ${right.unit}`);
+    throw new FHIRPathError(ErrorCodes.INCOMPATIBLE_UNITS, `Cannot multiply calendar duration with non-calendar units: ${left.unit} * ${right.unit}`);
   }
   
   const leftUcum = getUcumQuantity(left);
@@ -231,7 +232,7 @@ export function divideQuantities(left: QuantityValue, right: QuantityValue): Qua
   // Division of two calendar durations is not allowed
   if (CALENDAR_DURATION_UNITS.has(left.unit) || CALENDAR_DURATION_UNITS.has(right.unit)) {
     // Calendar duration units cannot be divided except by dimensionless numbers
-    throw new Error(`Cannot divide calendar duration units: ${left.unit} / ${right.unit}`);
+    throw new FHIRPathError(ErrorCodes.INCOMPATIBLE_UNITS, `Cannot divide calendar duration units: ${left.unit} / ${right.unit}`);
   }
   
   const leftUcum = getUcumQuantity(left);

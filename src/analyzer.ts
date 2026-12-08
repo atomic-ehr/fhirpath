@@ -994,7 +994,9 @@ export class Analyzer {
       targetType = targetType.substring(7); // Remove "System." prefix
     }
 
-    if (!context.modelProvider && !primitiveTypes.includes(targetType)) {
+    // resolve() yields resources whose type is known only at run time: 'is' compares resourceType.
+    const isResource = exprResult.type.namespace === 'FHIR' && exprResult.type.name === 'Resource';
+    if (!context.modelProvider && !primitiveTypes.includes(targetType) && !isResource) {
       diagnostics.push(toDiagnostic(Errors.modelProviderRequired('is', node.range)));
     }
 

@@ -11,6 +11,8 @@ export interface BootstrapOptions {
   variables?: Record<string, unknown>;
   now?: Date; // provide deterministic time for tests
   inputType?: import('../types').TypeInfo; // declared type of each input item
+  resolveReference?: import('../operations/resolve-function').ResolveReference;
+  onTrace?: import('../operations/trace-function').TraceSink;
 }
 
 /**
@@ -284,6 +286,12 @@ export class RuntimeContextManager {
     // Attach model provider to context
     if (modelProvider) {
       context.modelProvider = modelProvider;
+    }
+    if (options.resolveReference) {
+      context.resolveReference = options.resolveReference;
+    }
+    if (options.onTrace) {
+      context.onTrace = options.onTrace;
     }
 
     // Add user variables, boxing FHIR resources when modelProvider present

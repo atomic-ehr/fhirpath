@@ -115,11 +115,11 @@ export class FHIRModelProviderBase implements ModelProvider<FHIRModelContext> {
   }
   
   async resolve(_typeName: string): Promise<Resource | null> {
-    throw new Error("Resolve not implemented.")
+    throw new FHIRPathError(ErrorCodes.MODEL_PROVIDER_REQUIRED, "Resolve not implemented.")
   }
 
   async search(_params: {kind: "primitive-type" | "complex-type" | "resource"}): Promise<Resource[]> {
-    throw new Error("Search not implemented.")
+    throw new FHIRPathError(ErrorCodes.MODEL_PROVIDER_REQUIRED, "Search not implemented.")
   }
 
   // Public method to get schema with automatic caching

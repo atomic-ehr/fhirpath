@@ -8,8 +8,31 @@ import type {
 } from '../types';
 import { registry } from '../registry';
 
+// FHIR primitive types convert implicitly to System types when an operator or function requires one
+// (FHIR FHIRPath page, "the following mapping"). url and canonical specialize uri.
+const FHIR_PRIMITIVE_TO_SYSTEM: Record<string, TypeName> = {
+  boolean: 'Boolean',
+  string: 'String', uri: 'String', url: 'String', canonical: 'String', code: 'String', oid: 'String',
+  id: 'String', uuid: 'String', sid: 'String', markdown: 'String', base64Binary: 'String',
+  integer: 'Integer', unsignedInt: 'Integer', positiveInt: 'Integer',
+  integer64: 'Long',
+  decimal: 'Decimal',
+  dateTime: 'DateTime', instant: 'DateTime',
+  date: 'Date',
+  time: 'Time',
+};
+
+function toSystemType(info: TypeInfo): TypeInfo {
+  const raw = info.type as string;
+  const name = raw.startsWith('FHIR.') ? raw.slice(5) : raw.startsWith('System.') ? raw.slice(7) : raw;
+  const mapped = FHIR_PRIMITIVE_TO_SYSTEM[name] ?? (name === 'Quantity' ? 'Quantity' : undefined);
+  if (mapped && mapped !== raw) return { ...info, type: mapped };
+  if (name !== raw) return { ...info, type: name as TypeName };
+  return info;
+}
+
 export function isTypeCompatible(source: TypeInfo, target: TypeInfo): boolean {
-  return registry.isTypeCompatible(source, target);
+  return registry.isTypeCompatible(toSystemType(source), target);
 }
 
 export function matchOperatorSignature(
@@ -18,6 +41,8 @@ export function matchOperatorSignature(
   def?: OperatorDefinition
 ): OperatorSignature | undefined {
   if (!def || !def.signatures || def.signatures.length === 0) return undefined;
+  left = toSystemType(left);
+  right = toSystemType(right);
 
   let best: { sig: OperatorSignature; score: number; tieBias: number } | undefined;
 
@@ -59,6 +84,8 @@ export function matchFunctionSignature(
   resourceTypes?: Set<string>
 ): FunctionSignature | undefined {
   if (!def || !def.signatures || def.signatures.length === 0) return undefined;
+  input = toSystemType(input);
+  args = args.map(toSystemType);
 
   let best: { sig: FunctionSignature; score: number; tieBias: number } | undefined;
 

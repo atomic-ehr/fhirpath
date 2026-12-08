@@ -127,6 +127,7 @@ export { convertsToLongFunction } from './convertsToLong-function';
 
 // Utility functions
 export { traceFunction } from './trace-function';
+export { resolveFunction } from './resolve-function';
 export { precisionFunction } from './precision-function';
 export { dateOfFunction } from './dateOf-function';
 export { timeOfFunction } from './timeOf-function';

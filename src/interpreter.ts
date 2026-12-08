@@ -20,6 +20,8 @@ import type { EvaluationResult, FunctionEvaluator, NodeEvaluator, OperationEvalu
 import { createQuantity } from './complex-types/quantity-value';
 import { box, unbox, ensureBoxed, type FHIRPathValue } from './interpreter/boxing';
 import { Errors } from './errors';
+import type { ResolveReference } from './operations/resolve-function';
+import type { TraceSink } from './operations/trace-function';
 import { detectChoiceValues, getPrimitiveElement, maybeParseTemporal, reboxResource } from './interpreter/navigator';
 import { RuntimeContextManager } from './interpreter/runtime-context';
 import { Analyzer } from './analyzer';
@@ -145,6 +147,8 @@ export class Interpreter {
       modelProvider?: ModelProvider;
       now?: Date;
       includeMetadata?: boolean;
+      resolveReference?: ResolveReference;
+      onTrace?: TraceSink;
     } = {}
   ): Promise<EvaluationResult['value']> {
     // Analyze expression first (ensures type info and diagnostics)
@@ -168,6 +172,8 @@ export class Interpreter {
       variables: options.variables,
       now: options.now,
       inputType: options.inputType,
+      resolveReference: options.resolveReference,
+      onTrace: options.onTrace,
     });
 
     // Evaluate using analyzed AST and BOXED input
@@ -554,10 +560,10 @@ export class Interpreter {
         if (rightBinary.left.type === NodeType.Identifier && rightBinary.right.type === NodeType.Identifier) {
           typeName = `${rightBinary.left.name}.${rightBinary.right.name}`;
         } else {
-          throw new Error('is operator requires a type name as right operand');
+          throw new FHIRPathError(ErrorCodes.EXPECTED_TYPE_NAME, 'is operator requires a type name as right operand');
         }
       } else {
-        throw new Error('is operator requires a type name as right operand');
+        throw new FHIRPathError(ErrorCodes.EXPECTED_TYPE_NAME, 'is operator requires a type name as right operand');
       }
 
       const evaluator = this.operationEvaluators.get(operator);

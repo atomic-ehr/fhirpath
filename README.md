@@ -102,6 +102,21 @@ const typed = await evaluate('Patient.name.given', {
 });
 ```
 
+**Evaluate Options:**
+- `input?: unknown` - The input data (a resource, an element or an array of them)
+- `variables?: Record<string, unknown>` - Variables available as `%name`
+- `modelProvider?: ModelProvider` - Provides type information for FHIR resources and data types
+- `inputType?: TypeInfo` - Type information for the input context
+- `includeMetadata?: boolean` - Keep type metadata on returned values
+- `resolveReference?: (request: ResolveReferenceRequest) => unknown | Promise<unknown>` - Called by `resolve()` for a reference the engine cannot resolve itself (it resolves `#id` in `%rootResource.contained`, `#` to the container and entries of a Bundle `%rootResource`). `request` is `{ reference?, identifier?, item, resource, rootResource }`; return the target resource or `undefined`. A thrown error counts as "not resolved". Without it such references are ignored.
+- `onTrace?: (event: TraceEvent) => void` - Receives every `trace()` call as `{ name, values, projection? }`: `values` is the input of `trace()` as `evaluate()` would return it, `projection` is present only when a projection argument is given (evaluated for each item). When given, nothing is printed; without it `trace()` prints `[FHIRPath trace] …` to stdout unless `FHIRPATH_TRACE=false`.
+
+```typescript
+const log: TraceEvent[] = [];
+await evaluate("name.trace('names', given).family", { input: patient, onTrace: (e) => log.push(e) });
+// log: [{ name: 'names', values: [{ family: 'Doe', given: [...] }], projection: ['John'] }]
+```
+
 
 #### `analyze(expression: string, options?: AnalyzeOptions): Promise<AnalysisResult>`
 

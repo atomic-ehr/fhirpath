@@ -1,6 +1,7 @@
 import type { FunctionDefinition, FunctionEvaluator, ASTNode, RuntimeContext, NodeEvaluator } from '../types';
 import type { FHIRPathValue } from '../interpreter/boxing';
 import { NodeType, isIdentifierNode } from '../types';
+import { FHIRPathError, ErrorCodes } from '../errors';
 import { box } from '../interpreter/boxing';
 import { Errors } from '../errors';
 import { evaluate as isOperatorEvaluate } from './is-operator';
@@ -35,11 +36,11 @@ const isEvaluator: FunctionEvaluator = async (
     if (isIdentifierNode(leftPart) && isIdentifierNode(rightPart)) {
       typeName = `${leftPart.name}.${rightPart.name}`;
     } else {
-      throw new Error(`is() requires a type name as argument, got complex expression`);
+      throw new FHIRPathError(ErrorCodes.EXPECTED_TYPE_NAME, `is() requires a type name as argument, got complex expression`);
     }
   } else {
     // For other node types, try to get the name
-    throw new Error(`is() requires a type name as argument, got ${typeArg.type}`);
+    throw new FHIRPathError(ErrorCodes.EXPECTED_TYPE_NAME, `is() requires a type name as argument, got ${typeArg.type}`);
   }
   
   // "If the input collections contains more than one item, the evaluator will throw an error."
