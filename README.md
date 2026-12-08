@@ -267,6 +267,56 @@ The model provider supports:
 - Extension navigation
 - Full FHIR R4 type system
 
+#### The type of one node: `getNodeType(typeName, path?)`
+
+`getNodeType` returns the `TypeInfo` of ONE node, addressed by a FHIR type name and a path of element names. Pass it to `evaluate` / `analyze` as `inputType`. It is always `singleton: true`, because one value is evaluated at a time whatever the element's cardinality, and it carries the model context the engine needs. It follows backbone elements, `contentReference` (`Questionnaire.item.item`) and choice elements, by base name (`value` gives the union of its choices) and by concrete name (`valueQuantity` gives Quantity). It returns `undefined` when the type or the path does not exist.
+
+```typescript
+await modelProvider.getNodeType('Bundle', ['entry']);          // Bundle.entry, BackboneElement
+await modelProvider.getNodeType('Patient', 'contact.name');    // HumanName
+await modelProvider.getNodeType('Questionnaire.item.item');    // dotted name works too
+
+// Evaluate an invariant on a nested node, e.g. per-1 on Patient.contact.period
+const inputType = await modelProvider.getNodeType('Patient', ['contact', 'period']);
+await evaluate('start.hasValue().not() or end.hasValue().not() or (start.lowBoundary() <= end.highBoundary())', {
+  input: { start: '2021-01-01', end: '2020-01-01' }, modelProvider, inputType,
+}); // [false]
+```
+
+`getType(name)` and `getElementType(type, name)` work as before. Note that `getElementType` returns the element's cardinality (`singleton: false` for a repeating element), so it is not ready to use as `inputType`.
+
+#### A `TypeInfo` written by hand: `completeTypeInfo(typeInfo)`
+
+A `TypeInfo` that names a FHIR type but has no `modelContext`, e.g. `{ type: 'Any', namespace: 'FHIR', name: 'Period', singleton: true }`, is completed from the model provider when it is used as `inputType`. Before this change it silently evaluated as untyped input. When the provider does not know the type, evaluation throws `FHIRPathError` with code `FP4001` (`MODEL_PROVIDER_REQUIRED`) and a message that names the type. Call `modelProvider.completeTypeInfo(typeInfo)` yourself to get the completed type, or the error, before you evaluate.
+
+#### Supplying schemas you already have: `registerSchema(schema, ...names)`
+
+A subclass that serves its own schemas (the same `FHIRSchema` shape `getSchema` returns) hands them to the provider with `registerSchema`. Do not write into the private cache. With no names the schema is registered under `schema.name`, `schema.url` and the last segment of the url.
+
+Example: the fhirschema validator serves the engine from the resolver it validates with.
+
+```typescript
+class SchemaModelProvider extends FHIRModelProvider {
+  constructor(private lookup: (name: string) => FHIRSchema | undefined) {
+    super({ packages: [], resolve: async () => null, search: async () => [] });
+  }
+  async prepare() {}
+  async resolve() { return null; }
+  async search() { return []; }
+  async getSchema(typeName: string) {
+    const schema = this.lookup(typeName);
+    if (schema) this.registerSchema(schema, typeName); // was: (this as any).schemaCache.set(...)
+    return schema;
+  }
+}
+
+const provider = new SchemaModelProvider(resolve);
+await provider.initialize();
+// The node an invariant runs on: node.type + node.path
+const inputType = await provider.getNodeType(node.type, node.path ?? []);
+await evaluate(expression, { input, modelProvider: provider, inputType });
+```
+
 
 ### Error Handling
 

@@ -1,5 +1,6 @@
 import type { ModelProvider, TypeInfo, TypeName } from './types';
 import { translate, type FHIRSchema, type StructureDefinition } from '@atomic-ehr/fhirschema';
+import { FHIRPathError, ErrorCodes } from './errors';
 
 export type Resource = {
   url?: string;
@@ -339,6 +340,13 @@ export class FHIRModelProviderBase implements ModelProvider<FHIRModelContext> {
   }
   
   async getElementType( parentType: TypeInfo<FHIRModelContext>, propertyName: string): Promise<TypeInfo<FHIRModelContext> | undefined> {
+    if (!parentType.modelContext) {
+      // A FHIR type written by hand without its model context: complete it, or
+      // fail loudly (completeTypeInfo throws) instead of answering "no such element".
+      const completed = await this.completeTypeInfo(parentType);
+      if (completed === parentType) return undefined;
+      parentType = completed;
+    }
     const context = parentType.modelContext;
     if (!context) return undefined;
     
@@ -426,6 +434,203 @@ export class FHIRModelProviderBase implements ModelProvider<FHIRModelContext> {
     return undefined;
   }
   
+  /**
+   * Hand the provider a schema the caller already has, in the shape `getSchema`
+   * returns. It is served from the cache from then on, by `getSchema` and by the
+   * synchronous lookups that read the cache directly, so a subclass never needs to
+   * touch the private cache. Registered under the given names, or by default under
+   * `schema.name`, `schema.url` and the last segment of the url. A later
+   * registration under the same name replaces the earlier one.
+   *
+   * @example
+   *   // inside a subclass that serves schemas from its own resolver
+   *   async getSchema(typeName: string) {
+   *     const schema = resolve(typeName);
+   *     if (schema) this.registerSchema(schema, typeName);
+   *     return schema;
+   *   }
+   */
+  registerSchema(schema: FHIRSchema, ...names: string[]): void {
+    const keys = names.length > 0
+      ? names
+      : [schema.name, schema.url, schema.url ? this.extractTypeName(schema.url) : undefined];
+    for (const key of keys) {
+      if (typeof key === 'string' && key.length > 0) {
+        this.schemaCache.set(key, schema);
+      }
+    }
+    // Hierarchies built before may contain a schema this one replaces.
+    this.hierarchyCache.clear();
+  }
+
+  /**
+   * The type of ONE node: a FHIR type name and a path of element names below it,
+   * ready to pass to `evaluate`/`analyze` as `inputType` — `singleton: true`
+   * (one value is evaluated at a time, whatever the element's cardinality) and
+   * with the model context the engine needs.
+   *
+   * Follows backbone elements (also inline elements of an `Element` type such as
+   * `Timing.repeat`), `contentReference` (`Questionnaire.item.item`), and choice
+   * elements both by base name (`value` -> the union of its choices) and by
+   * concrete name (`valueQuantity` -> Quantity).
+   *
+   * The path is an array of element names or a dotted string; a dotted type name
+   * with no path (`'Bundle.entry'`) is read the same way. Returns `undefined`
+   * when the type or any element on the path does not exist.
+   *
+   * @example
+   *   await provider.getNodeType('Bundle', ['entry']);
+   *   await provider.getNodeType('Patient', 'contact.name');
+   *   await provider.getNodeType('Questionnaire.item.item');
+   */
+  async getNodeType(
+    typeName: string,
+    path: string | readonly string[] = [],
+  ): Promise<TypeInfo<FHIRModelContext> | undefined> {
+    let names = typeof path === 'string' ? (path ? path.split('.') : []) : [...path];
+    let rootName = typeName;
+    if (names.length === 0 && typeName.includes('.')) {
+      [rootName, ...names] = typeName.split('.') as [string, ...string[]];
+    }
+    let info = await this.getType(rootName);
+    for (const name of names) {
+      if (!info) {
+        return undefined;
+      }
+      info = await this.getNodeElementType(info, name);
+    }
+    return info ? { ...info, singleton: true } : undefined;
+  }
+
+  /**
+   * Complete a TypeInfo that names a FHIR type but carries no model context
+   * (e.g. `{ type: 'Period', namespace: 'FHIR', name: 'Period', singleton: true }`
+   * written by hand): returns the provider's TypeInfo for that type (`name`, or
+   * `type` when it is not a System type; a dotted name is read as a path, see
+   * `getNodeType`) with the caller's `singleton` kept. A TypeInfo that already has
+   * a model context, or names a System type, is returned unchanged.
+   *
+   * `evaluate()` and `analyze()` call this for `inputType`; a caller may call it
+   * itself to check a type before evaluating.
+   *
+   * @throws FHIRPathError MODEL_PROVIDER_REQUIRED when the provider does not
+   *   know the type — instead of evaluating against an untyped input.
+   */
+  async completeTypeInfo(typeInfo: TypeInfo<FHIRModelContext>): Promise<TypeInfo<FHIRModelContext>> {
+    if (typeInfo.modelContext !== undefined) {
+      return typeInfo;
+    }
+    if (typeInfo.namespace !== undefined && typeInfo.namespace !== 'FHIR') {
+      return typeInfo;
+    }
+    const systemTypes = ['Any', 'Boolean', 'String', 'Integer', 'Long', 'Decimal', 'Date', 'DateTime', 'Time', 'Quantity'];
+    const typeName = typeInfo.name ?? (systemTypes.includes(typeInfo.type) ? undefined : typeInfo.type);
+    if (!typeName) {
+      return typeInfo;
+    }
+    const found = await this.getNodeType(typeName);
+    if (!found) {
+      throw new FHIRPathError(
+        ErrorCodes.MODEL_PROVIDER_REQUIRED,
+        `inputType names FHIR type '${typeName}' but has no modelContext, and the model provider does not know '${typeName}'. ` +
+          `Pass the TypeInfo returned by modelProvider.getNodeType(type, path) or getType(type).`,
+      );
+    }
+    return { ...found, singleton: typeInfo.singleton ?? found.singleton };
+  }
+
+  // One step of getNodeType: getElementType, plus contentReference, inline
+  // elements of any type, and the full schema hierarchy of the result.
+  private async getNodeElementType(
+    parent: TypeInfo<FHIRModelContext>,
+    name: string,
+  ): Promise<TypeInfo<FHIRModelContext> | undefined> {
+    const context = parent.modelContext;
+    if (context && !context.isUnion) {
+      for (const schema of context.schemaHierarchy) {
+        const element = schema.elements?.[name];
+        if (!element) {
+          continue;
+        }
+        const path = `${context.path}.${name}`;
+        const ref = (element as { elementReference?: string[] }).elementReference;
+        if (!element.type && Array.isArray(ref) && ref.length > 0) {
+          const target = await this.resolveElementReference(ref);
+          if (!target?.elements) {
+            return undefined;
+          }
+          return this.inlineTypeInfo(path, schema, target.type ?? 'BackboneElement', target.elements, !!element.array);
+        }
+        if (element.elements && typeof element.type === 'string' && !this.typeMapping[element.type]) {
+          return this.inlineTypeInfo(path, schema, element.type, element.elements, !!element.array);
+        }
+        break;
+      }
+    }
+    const result = await this.getElementType(parent, name);
+    if (!result?.modelContext || result.modelContext.isUnion || result.modelContext.schemaHierarchy.length > 0) {
+      return result;
+    }
+    // getElementType leaves Quantity-like types (mapped to System.Quantity) without schemas.
+    const mapped = result.name ? this.typeMapping[result.name] : undefined;
+    if (mapped === 'Quantity' && result.name) {
+      const full = await this.getType(result.name);
+      if (full?.modelContext) {
+        return { ...result, modelContext: { ...result.modelContext, schemaHierarchy: full.modelContext.schemaHierarchy } };
+      }
+    }
+    return result;
+  }
+
+  private async inlineTypeInfo(
+    path: string,
+    owner: FHIRSchema,
+    baseType: string,
+    elements: NonNullable<FHIRSchema['elements']>,
+    array: boolean,
+  ): Promise<TypeInfo<FHIRModelContext>> {
+    const inlineSchema = {
+      name: path,
+      type: baseType,
+      url: `${owner.url}#${path}`,
+      version: owner.version,
+      kind: 'complex-type',
+      class: 'complex-type',
+      elements,
+      base: baseType,
+    } as FHIRSchema;
+    const baseSchema = await this.getSchema(baseType);
+    const baseHierarchy = baseSchema ? await this.getSchemaHierarchyAsync(baseSchema) : [];
+    return {
+      type: this.mapToFHIRPathType(baseType),
+      namespace: 'FHIR',
+      name: baseType,
+      singleton: !array,
+      modelContext: {
+        path,
+        schemaHierarchy: [inlineSchema, ...baseHierarchy],
+        canonicalUrl: owner.url,
+        version: owner.version,
+      },
+    };
+  }
+
+  // ['http://hl7.org/fhir/StructureDefinition/Questionnaire', 'elements', 'item'] -> that element
+  private async resolveElementReference(ref: string[]): Promise<{ type?: string; elements?: FHIRSchema['elements'] } | undefined> {
+    const schema = await this.getSchema(this.extractTypeName(ref[0]!));
+    let node: unknown = schema;
+    for (const key of ref.slice(1)) {
+      if (!node || typeof node !== 'object') {
+        return undefined;
+      }
+      node = (node as Record<string, unknown>)[key];
+    }
+    if (!node || typeof node !== 'object') {
+      return undefined;
+    }
+    return node as { type?: string; elements?: FHIRSchema['elements'] };
+  }
+
   ofType(
     type: TypeInfo<FHIRModelContext>,
     typeName: TypeName
