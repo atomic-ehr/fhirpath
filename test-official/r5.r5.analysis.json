@@ -1,0 +1,5100 @@
+{
+ "report": "test-official/r5.r5.json",
+ "causes": [
+  {
+   "cause": "engine-bug",
+   "title": "engine bug: wrong result, wrong error, or missing error",
+   "count": 192,
+   "details": [
+    {
+     "detail": "wrong result: quantities: UCUM units, calendar durations, arithmetic",
+     "count": 49
+    },
+    {
+     "detail": "wrong result: types: is/as/ofType, type names, conversions",
+     "count": 32
+    },
+    {
+     "detail": "wrong result: lowBoundary()/highBoundary() precision",
+     "count": 27
+    },
+    {
+     "detail": "wrong result: collections: distinct/equality of complex values, order",
+     "count": 15
+    },
+    {
+     "detail": "wrong result: comparison and equality",
+     "count": 14
+    },
+    {
+     "detail": "returns a result where the suite expects an execution error",
+     "count": 10
+    },
+    {
+     "detail": "wrong result: function arguments: evaluation context ($this) of arguments",
+     "count": 8
+    },
+    {
+     "detail": "error where a result is expected (evaluate)",
+     "count": 8
+    },
+    {
+     "detail": "right value, wrong type",
+     "count": 8
+    },
+    {
+     "detail": "analyzer rejects %resource, which the runtime defines",
+     "count": 7
+    },
+    {
+     "detail": "wrong result: Boolean logic, hasValue(), primitives without a value",
+     "count": 7
+    },
+    {
+     "detail": "wrong result: arithmetic, literals, precedence",
+     "count": 3
+    },
+    {
+     "detail": "wrong result: other (testBasics)",
+     "count": 1
+    },
+    {
+     "detail": "parser accepts an invalid expression",
+     "count": 1
+    },
+    {
+     "detail": "wrong result: other (testLargeExponents)",
+     "count": 1
+    },
+    {
+     "detail": "error where a result is expected (analyze)",
+     "count": 1
+    }
+   ],
+   "tests": [
+    "testEscapedIdentifierUnicode",
+    "testLiteralIntegerNegative1Invalid",
+    "testLiteralDecimalNegative01Invalid",
+    "testLiteralUnicodeInvalid",
+    "testLiteralYearToDateTime",
+    "testLiteralMonthToDateTime",
+    "testLiteralDayToDateTime",
+    "testStringLiteralConvertsToIntegerTooSmall",
+    "testStringQuantityMonthLiteralToQuantity",
+    "testStringQuantityYearLiteralToQuantity",
+    "testDecimalLiteralToString",
+    "testQuantityLiteralWeekToString",
+    "testStringBadDayConvertsToDate",
+    "testStringBadDayToDate",
+    "testDateTimeToDate",
+    "testDistinct28",
+    "testDistinct29",
+    "testDistinct30",
+    "testDistinct32",
+    "testDistinct33",
+    "testDistinct34",
+    "testDistinct35",
+    "testDistinct36",
+    "testSubstring19",
+    "testEquality29",
+    "testEquality30",
+    "testEquality36",
+    "testComplexEquality26",
+    "testComplexEquality30",
+    "testComplexEquality38",
+    "testComplexEquality39",
+    "testComplexEquality40",
+    "testComplexEquality41",
+    "testComplexEquality42",
+    "testNEquality25",
+    "testNEquality26",
+    "testHasCodingValue2",
+    "testHasCodingValue3",
+    "testEquivalent28",
+    "testEquivalent29",
+    "testEquivalent30",
+    "testNotEquivalent23",
+    "testLessThan28",
+    "testLessThan33",
+    "testQuantityUnitTextEqual",
+    "testQuantityUnitTextEquivalent",
+    "testHugeRoundPrecision",
+    "testNegativeRoundPrecision",
+    "testLessOrEqual30",
+    "testGreaterThan28",
+    "testGreaterThan30",
+    "testUnion11",
+    "testPlusDate14",
+    "testPlusDate16",
+    "testPlusDate17",
+    "testMinus6",
+    "testDiv7",
+    "testPrecedence1",
+    "testPrecedence3",
+    "testPrecedence4",
+    "LowBoundaryDecimal1",
+    "LowBoundaryDecimal2",
+    "LowBoundaryDecimal4",
+    "LowBoundaryNegDecimal1",
+    "LowBoundaryNegDecimal2",
+    "LowBoundaryNegDecimal4",
+    "LowBoundaryDecimal8",
+    "LowBoundaryDecimal10",
+    "LowBoundaryDecimal11",
+    "LowBoundaryDecimal14",
+    "LowBoundaryDecimal15",
+    "LowBoundaryDecimalCarry1",
+    "LowBoundaryDecimalCarry2",
+    "LowBoundaryDecimalCarry3",
+    "LowBoundaryDecimalBorrow1",
+    "LowBoundaryQuantity",
+    "LowBoundaryDateMonth",
+    "HighBoundaryDecimal1",
+    "HighBoundaryDecimal2",
+    "HighBoundaryDecimal5",
+    "HighBoundaryDecimal6",
+    "HighBoundaryDecimal9",
+    "HighBoundaryDecimal11",
+    "HighBoundaryDecimal12",
+    "HighBoundaryDecimal15",
+    "HighBoundaryDecimal16",
+    "HighBoundaryDecimal",
+    "HighBoundaryDecimalCarry1",
+    "HighBoundaryDecimalCarry2",
+    "HighBoundaryDecimalCarry3",
+    "HighBoundaryDecimalCarry4",
+    "HighBoundaryQuantity",
+    "HighBoundaryDateMonth",
+    "HighBoundaryDateTimeMillisecond1",
+    "HighBoundaryDateTimeMillisecond3",
+    "PrecisionDecimal",
+    "from-zulip-2",
+    "testPeriodInvariantOld",
+    "testPeriodInvariantNew",
+    "testPrimitiveExtensions",
+    "testPrimitiveExtensionsElement",
+    "testNoValueHasValue",
+    "testNoValueLength",
+    "testNoValueLengthElement",
+    "testNoValueToChars",
+    "testNoValueSubstring",
+    "testNoValueUpper",
+    "testNoValueInvariant",
+    "testNoValueInvariantElement",
+    "htmlTest02",
+    "htmlTest03",
+    "htmlTest04",
+    "isEffectOnLogic2",
+    "isEffectOnLogic3",
+    "isGuardAndOtherImplies",
+    "isGuardOtherAndImplies",
+    "isGuardOrInnerImplies",
+    "isGuardAnd",
+    "isGuardXorBad2",
+    "isGuardOfType",
+    "isGuardAs",
+    "testTypeNames12",
+    "testTypeNames14",
+    "testTypeNames15",
+    "testTypeNames19",
+    "testTypeNames25",
+    "testTypeNames31",
+    "testTypeNames35",
+    "testTypeNames39",
+    "testTypeNames63",
+    "testTypeNames65",
+    "testTypeNames68",
+    "testTypeNames84",
+    "testFunctionArgumentContext1",
+    "testFunctionArgumentContext2",
+    "testFunctionArgumentContext3",
+    "testFunctionArgumentContext4",
+    "testFunctionArgumentContext5",
+    "testFunctionArgumentContext6",
+    "testFunctionArgumentContext7",
+    "testResultTypes6",
+    "testResultTypes17",
+    "testResultTypes18",
+    "testResultTypes19",
+    "testResultTypes81",
+    "testQuantityArithmetic9",
+    "testQuantityArithmetic11",
+    "testQuantityArithmetic12",
+    "testQuantityArithmetic15",
+    "testQuantityArithmetic16",
+    "testQuantityArithmetic17",
+    "testQuantityArithmetic18",
+    "testQuantityArithmetic19",
+    "testQuantityArithmetic20",
+    "testQuantityArithmetic23",
+    "testQuantityArithmetic24",
+    "testQuantityArithmetic25",
+    "testQuantityArithmetic26",
+    "testQuantityArithmetic27",
+    "testQuantityArithmetic28",
+    "testQuantityArithmetic30",
+    "testQuantityArithmetic31",
+    "testQuantityArithmetic33",
+    "testQuantityArithmetic39",
+    "testQuantityArithmetic45",
+    "testQuantityArithmetic54",
+    "testQuantityArithmetic55",
+    "testQuantityArithmetic56",
+    "testQuantityArithmetic89",
+    "testQuantityArithmetic90",
+    "testQuantityArithmetic91",
+    "testQuantityArithmetic92",
+    "testQuantityArithmetic93",
+    "testQuantityArithmetic94",
+    "testQuantityArithmetic95",
+    "testSystemQuantity4",
+    "testSystemQuantity5",
+    "testSystemQuantity6",
+    "testSystemQuantity8",
+    "testSystemQuantity9",
+    "testSystemQuantity12",
+    "testSystemQuantity14",
+    "testSystemQuantity15",
+    "testSystemQuantity16",
+    "testSystemQuantity17",
+    "testSystemQuantity19",
+    "testSystemQuantity20",
+    "testSystemQuantity22",
+    "testQuantityUnitOnly1",
+    "testQuantityUnitOnly2",
+    "testQuantityUnitOnly3",
+    "testQuantityUnitOnly4"
+   ]
+  },
+  {
+   "cause": "not-implemented",
+   "title": "function or feature not implemented",
+   "count": 123,
+   "details": [
+    {
+     "detail": "execution limits (time, size, depth) for hostile expressions",
+     "count": 37
+    },
+    {
+     "detail": "static check: the analyzer does not report the semantic error the suite expects",
+     "count": 30
+    },
+    {
+     "detail": "function type()",
+     "count": 20
+    },
+    {
+     "detail": "arithmetic and comparison between a Quantity and a number",
+     "count": 20
+    },
+    {
+     "detail": "qualified type names (FHIR.x / System.X) as function arguments of as()/ofType()",
+     "count": 6
+    },
+    {
+     "detail": "function htmlChecks()",
+     "count": 4
+    },
+    {
+     "detail": "function comparable()",
+     "count": 3
+    },
+    {
+     "detail": "function conformsTo()",
+     "count": 2
+    },
+    {
+     "detail": "FHIR environment variable %`ext-…`",
+     "count": 1
+    }
+   ],
+   "tests": [
+    "testSimpleFail",
+    "testSimpleWithWrongContext",
+    "testPolymorphismB",
+    "testPolymorphismAsB",
+    "testDollarOrderNotAllowed",
+    "testSubstring10a",
+    "testStartsWith12a",
+    "testEndsWith10a",
+    "testContainsString10a",
+    "testPlus6",
+    "testExtension2",
+    "testType1",
+    "testType1a",
+    "testType2",
+    "testType2a",
+    "testType3",
+    "testType4",
+    "testType9",
+    "testType10",
+    "testType15",
+    "testType16",
+    "testType20",
+    "testType21",
+    "testType23",
+    "testConformsTo1",
+    "testConformsTo2",
+    "Comparable1",
+    "Comparable2",
+    "Comparable3",
+    "testPolymorphicsB",
+    "htmlTest01",
+    "htmlTest05",
+    "htmlTest06",
+    "htmlTest07",
+    "isEffectOnLogic3Base",
+    "isGuardFnImpliesBad",
+    "isGuardImpliesBad",
+    "isGuardOrTypesImpliesBad",
+    "isGuardOrFnTypesImpliesBad",
+    "isGuardAndBad",
+    "isGuardOrBad",
+    "isGuardXorBad",
+    "isGuardNotImpliesBad",
+    "isGuardIifBad",
+    "isGuardSupertypeBad",
+    "isGuardOtherExpressionBad",
+    "testTypeNames9",
+    "testTypeNames11",
+    "testTypeNames18",
+    "testTypeNames20",
+    "testTypeNames67",
+    "testTypeNames80",
+    "testTypeNames81",
+    "testTypeNames82",
+    "testTypeNames83",
+    "testFunctionArgumentContext8",
+    "testFunctionArgumentContext9",
+    "testResultTypes12",
+    "testResultTypes13",
+    "testResultTypes14",
+    "testResultTypes87",
+    "testResultTypes88",
+    "testQuantityArithmetic10",
+    "testQuantityArithmetic34",
+    "testQuantityArithmetic35",
+    "testQuantityArithmetic36",
+    "testQuantityArithmetic37",
+    "testQuantityArithmetic38",
+    "testQuantityArithmetic40",
+    "testQuantityArithmetic42",
+    "testQuantityArithmetic43",
+    "testQuantityArithmetic44",
+    "testQuantityArithmetic46",
+    "testQuantityArithmetic48",
+    "testQuantityArithmetic49",
+    "testQuantityArithmetic50",
+    "testQuantityArithmetic51",
+    "testQuantityArithmetic53",
+    "testQuantityArithmetic58",
+    "testQuantityArithmetic62",
+    "testQuantityArithmetic63",
+    "testQuantityArithmetic65",
+    "testQuantityArithmetic69",
+    "testQuantityArithmetic87",
+    "testQuantityArithmetic88",
+    "testSystemQuantity13",
+    "testHackerStringReplace",
+    "testHackerStringReplaceMatches",
+    "testHackerStringReplaceEmpty",
+    "testHackerStringConcat",
+    "testHackerStringAmpersand",
+    "testHackerStringEncode",
+    "testHackerStringEscape",
+    "testHackerCollectionSelect",
+    "testHackerCollectionCombine",
+    "testHackerCollectionRepeat",
+    "testHackerQuadraticDistinct",
+    "testHackerQuadraticIsDistinct",
+    "testHackerQuadraticSubsetOf",
+    "testHackerQuadraticEquivalent",
+    "testHackerQuadraticIntersect",
+    "testHackerQuadraticExclude",
+    "testHackerQuadraticUnion",
+    "testHackerQuadraticSort",
+    "testHackerRepeatForever",
+    "testHackerTraceHuge",
+    "testHackerRepeatNested",
+    "testHackerDeepParentheses",
+    "testHackerDeepFunctions",
+    "testHackerDeepNot",
+    "testHackerDeepOperators",
+    "testHackerNumberPower",
+    "testHackerNumberDecimalPower",
+    "testHackerNumberRound",
+    "testHackerNumberDateAdd",
+    "testHackerNumberDateAddSeconds",
+    "testHackerNumberTimeAdd",
+    "testHackerNumberLongString",
+    "testHackerNumberIntegerAdd",
+    "testHackerNumberIntegerSubtract",
+    "testHackerNumberIntegerMultiply",
+    "testHackerNumberIntegerSquare",
+    "testHackerNumberDecimalSquare"
+   ]
+  },
+  {
+   "cause": "environment",
+   "title": "needs environment the runner does not give (reference resolver, terminology server, R5-only model)",
+   "count": 2,
+   "details": [
+    {
+     "detail": "resolve() needs a reference resolver",
+     "count": 2
+    }
+   ],
+   "tests": [
+    "testWhere5",
+    "testMultipleResolve"
+   ]
+  },
+  {
+   "cause": "converter-input",
+   "title": "input limitation: the JSON form cannot carry the value (decimals beyond IEEE double)",
+   "count": 26,
+   "details": [
+    {
+     "detail": "parameters-example-large-exponents.xml: decimal with an exponent read as an IEEE double",
+     "count": 18
+    },
+    {
+     "detail": "parameters-example-decimals.xml: decimal with an exponent read as an IEEE double",
+     "count": 8
+    }
+   ],
+   "tests": [
+    "testLargeExponentQtyEqualOtherUnit",
+    "testLargeExponentQtyLessOtherUnit",
+    "testLargeExponentQtyToString",
+    "testLargeExponentQtyTimes",
+    "testLargeExponentQtyDivide",
+    "testLargeExponentQtyLowBoundary",
+    "testLargeExponentQtyEqualOtherUnitElement",
+    "testLargeExponentQtyToStringElement",
+    "testSmallExponentQtyToString",
+    "testLargeExponentDecPlus",
+    "testLargeExponentDecMinus",
+    "testLargeExponentDecTimes",
+    "testLargeExponentDecDivide",
+    "testLargeExponentDecRound",
+    "testLargeExponentDecLowBoundary",
+    "testLargeExponentDecHighBoundary",
+    "testSmallExponentDecPlus",
+    "testLargeExponentDateAdd",
+    "LowBoundaryDecimalExponent1",
+    "LowBoundaryDecimalExponent2",
+    "LowBoundaryDecimalExponent3",
+    "LowBoundaryDecimalExponent4",
+    "HighBoundaryDecimalExponent1",
+    "HighBoundaryDecimalExponent2",
+    "HighBoundaryDecimalExponent4",
+    "HighBoundaryDecimalExponent5"
+   ]
+  },
+  {
+   "cause": "contested",
+   "title": "the test itself is contested (description \"Contested…\")",
+   "count": 1,
+   "details": [
+    {
+     "detail": "Contested: nothing in the spec about what to do with non-boolean criteria - mixed results from engines",
+     "count": 1
+    }
+   ],
+   "tests": [
+    "testIif6"
+   ]
+  }
+ ],
+ "yardstick": [
+  {
+   "id": "defineVariable5",
+   "group": "defineVariable",
+   "testing": "defineVariable",
+   "expression": "defineVariable('n1', name.first()).where(active.not()) | defineVariable('n1', name.skip(1).first()).select(%n1.given)",
+   "invalid": null,
+   "expected": [
+    "string:Jim"
+   ],
+   "got": [
+    "Any:Jim"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testExtractBirthDate",
+   "group": "testMiscellaneousAccessorTests",
+   "testing": "paths",
+   "expression": "birthDate",
+   "invalid": null,
+   "expected": [
+    "date:@1974-12-25"
+   ],
+   "got": [
+    "Date:@1974-12-25"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testPatientHasBirthDate",
+   "group": "testMiscellaneousAccessorTests",
+   "testing": "paths",
+   "expression": "birthDate",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Date:@1974-12-25"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testPolymorphismIsB",
+   "group": "testObservations",
+   "testing": "is",
+   "expression": "Observation.value.is(Period).not()",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testCollectionNotEmpty",
+   "group": "testLiterals",
+   "testing": "not",
+   "expression": "Patient.name.given.empty().not()",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testNotEmpty",
+   "group": "testLiterals",
+   "testing": "not",
+   "expression": "Patient.name.empty().not()",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testLiteralNotOnEmpty",
+   "group": "testLiterals",
+   "testing": "not",
+   "expression": "{}.not().empty()",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testLiteralNotTrue",
+   "group": "testLiterals",
+   "testing": "not",
+   "expression": "true.not() = false",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testLiteralNotFalse",
+   "group": "testLiterals",
+   "testing": "not",
+   "expression": "false.not() = true",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testIntegerBooleanNotTrue",
+   "group": "testLiterals",
+   "testing": "not",
+   "expression": "(0).not() = false",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testIntegerBooleanNotFalse",
+   "group": "testLiterals",
+   "testing": "not",
+   "expression": "(1).not() = false",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testNotInvalid",
+   "group": "testLiterals",
+   "testing": "not",
+   "expression": "(1|2).not() = false",
+   "invalid": "execution",
+   "expected": [],
+   "got": "error(evaluate): not() can only be applied to a single item",
+   "status": "pass",
+   "reason": "error as expected (same stage)"
+  },
+  {
+   "id": "testStringLiteralConvertsToIntegerFalse",
+   "group": "testTypes",
+   "testing": "convertsToInteger",
+   "expression": "'a'.convertsToInteger().not()",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testStringDecimalConvertsToIntegerFalse",
+   "group": "testTypes",
+   "testing": "convertsToInteger",
+   "expression": "'1.0'.convertsToInteger().not()",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testStringLiteralIsNotInteger",
+   "group": "testTypes",
+   "testing": "is",
+   "expression": "'1'.is(Integer).not()",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testBooleanLiteralIsNotInteger",
+   "group": "testTypes",
+   "testing": "is",
+   "expression": "true.is(Integer).not()",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testDateIsNotInteger",
+   "group": "testTypes",
+   "testing": "is",
+   "expression": "@2013-04-05.is(Integer).not()",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testIntegerLiteralIsNotDecimal",
+   "group": "testTypes",
+   "testing": "is",
+   "expression": "1.is(Decimal).not()",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testStringIntegerLiteralIsNotDecimal",
+   "group": "testTypes",
+   "testing": "is",
+   "expression": "'1'.is(Decimal).not()",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testStringLiteralConvertsToDecimalFalse",
+   "group": "testTypes",
+   "testing": "convertsToDecimal",
+   "expression": "'1.a'.convertsToDecimal().not()",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testStringDecimalLiteralIsNotDecimal",
+   "group": "testTypes",
+   "testing": "is",
+   "expression": "'1.0'.is(Decimal).not()",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testBooleanLiteralIsNotDecimal",
+   "group": "testTypes",
+   "testing": "is",
+   "expression": "true.is(Decimal).not()",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testIntegerLiteralIsNotQuantity",
+   "group": "testTypes",
+   "testing": "is",
+   "expression": "1.is(Quantity).not()",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testDecimalLiteralIsNotQuantity",
+   "group": "testTypes",
+   "testing": "is",
+   "expression": "1.0.is(System.Quantity).not()",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testStringIntegerLiteralIsNotQuantity",
+   "group": "testTypes",
+   "testing": "is",
+   "expression": "'1'.is(System.Quantity).not()",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testStringQuantityWeekConvertsToQuantityFalse",
+   "group": "testTypes",
+   "testing": "convertsToQuantity",
+   "expression": "'1 wk'.convertsToQuantity().not()",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testStringDecimalLiteralConvertsToQuantityFalse",
+   "group": "testTypes",
+   "testing": "convertsToQuantity",
+   "expression": "'1.a'.convertsToQuantity().not()",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testStringDecimalLiteralIsNotSystemQuantity",
+   "group": "testTypes",
+   "testing": "is",
+   "expression": "'1.0'.is(System.Quantity).not()",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testBooleanLiteralIsNotSystemQuantity",
+   "group": "testTypes",
+   "testing": "is",
+   "expression": "true.is(System.Quantity).not()",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testIntegerLiteralIsNotString",
+   "group": "testTypes",
+   "testing": "is",
+   "expression": "1.is(String).not()",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testExists4",
+   "group": "testExists",
+   "testing": "exists",
+   "expression": "Patient.maritalStatus.coding.exists(code = 'P' and system = 'http://terminology.hl7.org/CodeSystem/v3-MaritalStatus')\n\t\t\tor Patient.maritalStatus.coding.exists(code = 'A' and system = 'http://terminology.hl7.org/CodeSystem/v3-MaritalStatus')",
+   "invalid": null,
+   "expected": [
+    "boolean:false"
+   ],
+   "got": [
+    "Boolean:false"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testAllTrue1",
+   "group": "testAll",
+   "testing": "allTrue",
+   "expression": "Patient.name.select(given.exists()).allTrue()",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testAllTrue2",
+   "group": "testAll",
+   "testing": "allTrue",
+   "expression": "Patient.name.select(period.exists()).allTrue()",
+   "invalid": null,
+   "expected": [
+    "boolean:false"
+   ],
+   "got": [
+    "Boolean:false"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testSubSetOf2",
+   "group": "testSubSetOf",
+   "testing": "subsetOf",
+   "expression": "Patient.name.subsetOf($this.name.first()).not()",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testSuperSetOf1",
+   "group": "testSuperSetOf",
+   "testing": "supersetOf",
+   "expression": "Patient.name.first().supersetOf($this.name).not()",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testCollectionBoolean1",
+   "group": "testCollectionBoolean",
+   "testing": "iif",
+   "expression": "iif(1 | 2 | 3, true, false)",
+   "invalid": "semantic",
+   "expected": [],
+   "got": "error(evaluate): FP6005: Invalid operation: iif condition must be a single boolean value",
+   "status": "pass",
+   "reason": "error as expected (stage: engine evaluate, suite semantic)"
+  },
+  {
+   "id": "testCollectionBoolean2",
+   "group": "testCollectionBoolean",
+   "testing": "iif",
+   "expression": "iif({}, true, false)",
+   "invalid": null,
+   "expected": [
+    "boolean:false"
+   ],
+   "got": [
+    "Boolean:false"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testCollectionBoolean3",
+   "group": "testCollectionBoolean",
+   "testing": "iif",
+   "expression": "iif(true, true, false)",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testCollectionBoolean4",
+   "group": "testCollectionBoolean",
+   "testing": "iif",
+   "expression": "iif({} | true, true, false)",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testCollectionBoolean5",
+   "group": "testCollectionBoolean",
+   "testing": "iif",
+   "expression": "iif(true, true, 1/0)",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testCollectionBoolean6",
+   "group": "testCollectionBoolean",
+   "testing": "iif",
+   "expression": "iif(false, 1/0, true)",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testDistinct3",
+   "group": "testDistinct",
+   "testing": "isDistinct",
+   "expression": "Questionnaire.descendants().linkId.select(substring(0,1)).isDistinct().not()",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testAggregate3",
+   "group": "testAggregate",
+   "testing": "aggregate",
+   "expression": "(1|2|3|4|5|6|7|8|9).aggregate(iif($total.empty(), $this, iif($this < $total, $this, $total))) = 1",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testAggregate4",
+   "group": "testAggregate",
+   "testing": "aggregate",
+   "expression": "(1|2|3|4|5|6|7|8|9).aggregate(iif($total.empty(), $this, iif($this > $total, $this, $total))) = 9",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testIndexerLeading5",
+   "group": "testIndexer",
+   "testing": "[]",
+   "expression": "name[0].exists() and false",
+   "invalid": null,
+   "expected": [
+    "boolean:false"
+   ],
+   "got": [
+    "Boolean:false"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testIif1",
+   "group": "testIif",
+   "testing": "iif",
+   "expression": "iif(Patient.name.exists(), 'named', 'unnamed') = 'named'",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testIif2",
+   "group": "testIif",
+   "testing": "iif",
+   "expression": "iif(Patient.name.empty(), 'unnamed', 'named') = 'named'",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testIif3",
+   "group": "testIif",
+   "testing": "iif",
+   "expression": "iif(true, true, (1 | 2).toString())",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testIif4",
+   "group": "testIif",
+   "testing": "iif",
+   "expression": "iif(false, (1 | 2).toString(), true)",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testIif5",
+   "group": "testIif",
+   "testing": "iif",
+   "expression": "iif(false, 'true-result').empty()",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testIif6",
+   "group": "testIif",
+   "testing": "iif",
+   "expression": "iif('non boolean criteria', 'true-result', 'false-result')",
+   "invalid": "semantic",
+   "expected": [
+    "string:true-result"
+   ],
+   "got": [],
+   "status": "fail",
+   "reason": "expected a semantic error, got a result"
+  },
+  {
+   "id": "testIif7",
+   "group": "testIif",
+   "testing": "iif",
+   "expression": "{}.iif(true, 'true-result', 'false-result')",
+   "invalid": null,
+   "expected": [
+    "string:true-result"
+   ],
+   "got": [
+    "String:true-result"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testIif8",
+   "group": "testIif",
+   "testing": "iif",
+   "expression": "('item').iif(true, 'true-result', 'false-result')",
+   "invalid": null,
+   "expected": [
+    "string:true-result"
+   ],
+   "got": [
+    "String:true-result"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testIif9",
+   "group": "testIif",
+   "testing": "iif",
+   "expression": "('context').iif(true, select($this), 'false-result')",
+   "invalid": null,
+   "expected": [
+    "string:context"
+   ],
+   "got": [
+    "?:context"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testIif10",
+   "group": "testIif",
+   "testing": "iif",
+   "expression": "('item1' | 'item2').iif(true, 'true-result', 'false-result')",
+   "invalid": "execution",
+   "expected": [],
+   "got": "error(evaluate): FP2004: iif cannot operate on empty collection",
+   "status": "pass",
+   "reason": "error as expected (same stage)"
+  },
+  {
+   "id": "testIif11",
+   "group": "testIif",
+   "testing": "iif",
+   "expression": "('context').iif($this = 'context','true-result', 'false-result')",
+   "invalid": null,
+   "expected": [
+    "string:true-result"
+   ],
+   "got": [
+    "String:true-result"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testIif12",
+   "group": "testIif",
+   "testing": "iif",
+   "expression": "Patient.name.first().iif(text.exists(), text, family+given.first())",
+   "invalid": null,
+   "expected": [
+    "string:Pater J Chalmers"
+   ],
+   "got": [
+    "String:Pater J Chalmers"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testHasCodingValue1",
+   "group": "testHasValue",
+   "testing": "hasValue",
+   "expression": "name.first().given.first().hasValue()",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testHasCodingValue2",
+   "group": "testHasValue",
+   "testing": "hasValue",
+   "expression": "name.first().hasValue()",
+   "invalid": null,
+   "expected": [
+    "boolean:false"
+   ],
+   "got": [],
+   "status": "fail",
+   "reason": "count 0 != 1"
+  },
+  {
+   "id": "testHasCodingValue3",
+   "group": "testHasValue",
+   "testing": "hasValue",
+   "expression": "name.first().given.first().hasValue() and name.first() != 'Peter'",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [],
+   "status": "fail",
+   "reason": "count 0 != 1"
+  },
+  {
+   "id": "testLessThan28",
+   "group": "testLessThan",
+   "testing": "&lt;",
+   "expression": "(Patient.birthDate.extension('http://hl7.org/fhir/StructureDefinition/patient-birthTime').value < @1975-01-01T00:00:00Z) and Patient.birthDate.extension('http://hl7.org/fhir/StructureDefinition/patient-birthTime').value.toString() = '1974-12-25T14:35:45-05:00'",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [],
+   "status": "fail",
+   "reason": "count 0 != 1"
+  },
+  {
+   "id": "testBooleanLogicAnd1",
+   "group": "testBooleanLogicAnd",
+   "testing": "and",
+   "expression": "(true and true) = true",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testBooleanLogicAnd2",
+   "group": "testBooleanLogicAnd",
+   "testing": "and",
+   "expression": "(true and false) = false",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testBooleanLogicAnd3",
+   "group": "testBooleanLogicAnd",
+   "testing": "and",
+   "expression": "(true and {}).empty()",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testBooleanLogicAnd4",
+   "group": "testBooleanLogicAnd",
+   "testing": "and",
+   "expression": "(false and true) = false",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testBooleanLogicAnd5",
+   "group": "testBooleanLogicAnd",
+   "testing": "and",
+   "expression": "(false and false) = false",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testBooleanLogicAnd6",
+   "group": "testBooleanLogicAnd",
+   "testing": "and",
+   "expression": "(false and {}) = false",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testBooleanLogicAnd7",
+   "group": "testBooleanLogicAnd",
+   "testing": "and",
+   "expression": "({} and true).empty()",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testBooleanLogicAnd8",
+   "group": "testBooleanLogicAnd",
+   "testing": "and",
+   "expression": "({} and false) = false",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testBooleanLogicAnd9",
+   "group": "testBooleanLogicAnd",
+   "testing": "and",
+   "expression": "({} and {}).empty()",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testBooleanLogicOr1",
+   "group": "testBooleanLogicOr",
+   "testing": "or",
+   "expression": "(true or true) = true",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testBooleanLogicOr2",
+   "group": "testBooleanLogicOr",
+   "testing": "or",
+   "expression": "(true or false) = true",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testBooleanLogicOr3",
+   "group": "testBooleanLogicOr",
+   "testing": "or",
+   "expression": "(true or {}) = true",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testBooleanLogicOr4",
+   "group": "testBooleanLogicOr",
+   "testing": "or",
+   "expression": "(false or true) = true",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testBooleanLogicOr5",
+   "group": "testBooleanLogicOr",
+   "testing": "or",
+   "expression": "(false or false) = false",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testBooleanLogicOr6",
+   "group": "testBooleanLogicOr",
+   "testing": "or",
+   "expression": "(false or {}).empty()",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testBooleanLogicOr7",
+   "group": "testBooleanLogicOr",
+   "testing": "or",
+   "expression": "({} or true) = true",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testBooleanLogicOr8",
+   "group": "testBooleanLogicOr",
+   "testing": "or",
+   "expression": "({} or false).empty()",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testBooleanLogicOr9",
+   "group": "testBooleanLogicOr",
+   "testing": "or",
+   "expression": "({} or {}).empty()",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testBooleanLogicXOr1",
+   "group": "testBooleanLogicXOr",
+   "testing": "xor",
+   "expression": "(true xor true) = false",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testBooleanLogicXOr2",
+   "group": "testBooleanLogicXOr",
+   "testing": "xor",
+   "expression": "(true xor false) = true",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testBooleanLogicXOr3",
+   "group": "testBooleanLogicXOr",
+   "testing": "xor",
+   "expression": "(true xor {}).empty()",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testBooleanLogicXOr4",
+   "group": "testBooleanLogicXOr",
+   "testing": "xor",
+   "expression": "(false xor true) = true",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testBooleanLogicXOr5",
+   "group": "testBooleanLogicXOr",
+   "testing": "xor",
+   "expression": "(false xor false) = false",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testBooleanLogicXOr6",
+   "group": "testBooleanLogicXOr",
+   "testing": "xor",
+   "expression": "(false xor {}).empty()",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testBooleanLogicXOr7",
+   "group": "testBooleanLogicXOr",
+   "testing": "xor",
+   "expression": "({} xor true).empty()",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testBooleanLogicXOr8",
+   "group": "testBooleanLogicXOr",
+   "testing": "xor",
+   "expression": "({} xor false).empty()",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testBooleanLogicXOr9",
+   "group": "testBooleanLogicXOr",
+   "testing": "xor",
+   "expression": "({} xor {}).empty()",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testBooleanImplies1",
+   "group": "testBooleanImplies",
+   "testing": "implies",
+   "expression": "(true implies true) = true",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testBooleanImplies2",
+   "group": "testBooleanImplies",
+   "testing": "implies",
+   "expression": "(true implies false) = false",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testBooleanImplies3",
+   "group": "testBooleanImplies",
+   "testing": "implies",
+   "expression": "(true implies {}).empty()",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testBooleanImplies4",
+   "group": "testBooleanImplies",
+   "testing": "implies",
+   "expression": "(false implies true) = true",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testBooleanImplies5",
+   "group": "testBooleanImplies",
+   "testing": "implies",
+   "expression": "(false implies false) = true",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testBooleanImplies6",
+   "group": "testBooleanImplies",
+   "testing": "implies",
+   "expression": "(false implies {}) = true",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testBooleanImplies7",
+   "group": "testBooleanImplies",
+   "testing": "implies",
+   "expression": "({} implies true) = true",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testBooleanImplies8",
+   "group": "testBooleanImplies",
+   "testing": "implies",
+   "expression": "({} implies false).empty()",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testBooleanImplies9",
+   "group": "testBooleanImplies",
+   "testing": "implies",
+   "expression": "({} implies {}).empty()",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testPolarityLeading4",
+   "group": "testPolarityLeading",
+   "testing": "polarity",
+   "expression": "-1 + 2 = 1 and true",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testMod23",
+   "group": "testMod",
+   "testing": "mod",
+   "expression": "(2.00 mod 1 = 0) and (2.5 mod 1 = 0).not()",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testPrecedence5",
+   "group": "testPrecedence",
+   "testing": "precedence",
+   "expression": "true and '0215' in ('0215' | '0216')",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testPrecedence6",
+   "group": "testPrecedence",
+   "testing": "precedence",
+   "expression": "category.exists(coding.exists(system = 'http://terminology.hl7.org/CodeSystem/observation-category' and code.trace('c') in ('vital-signs' | 'vital-signs2').trace('codes')))",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testType12",
+   "group": "testType",
+   "testing": "is",
+   "expression": "Patient.active.is(Boolean).not()",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testType14",
+   "group": "testType",
+   "testing": "is",
+   "expression": "Patient.active.is(System.Boolean).not()",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testType22",
+   "group": "testType",
+   "testing": "is",
+   "expression": "Patient.is(System.Patient).not()",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "from-zulip-1",
+   "group": "from-Zulip",
+   "testing": "and",
+   "expression": "(true and 'foo').empty()",
+   "invalid": null,
+   "expected": [
+    "boolean:false"
+   ],
+   "got": [
+    "Boolean:false"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "from-zulip-2",
+   "group": "from-Zulip",
+   "testing": "allTrue",
+   "expression": "(true | 'foo').allTrue()",
+   "invalid": "execution",
+   "expected": [
+    "boolean:false"
+   ],
+   "got": [
+    "Boolean:false"
+   ],
+   "status": "fail",
+   "reason": "expected a execution error, got a result"
+  },
+  {
+   "id": "testIndex",
+   "group": "index-part",
+   "testing": "iif",
+   "expression": "Patient.telecom.select(iif(value='(03) 3410 5613', $index, {} ))",
+   "invalid": null,
+   "expected": [
+    "integer:2"
+   ],
+   "got": [
+    "?:2"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testPeriodInvariantOld",
+   "group": "period",
+   "testing": "invariant",
+   "expression": "Patient.identifier.period.all(start.hasValue().not() or end.hasValue().not() or (start <= end))",
+   "invalid": null,
+   "expected": [
+    "boolean:false"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "fail",
+   "reason": "item 0: Boolean:true != boolean:false"
+  },
+  {
+   "id": "testPeriodInvariantNew",
+   "group": "period",
+   "testing": "invariant",
+   "expression": "Patient.identifier.period.all(start.empty() or end.empty() or (start.lowBoundary() < end.highBoundary()))",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:false"
+   ],
+   "status": "fail",
+   "reason": "item 0: Boolean:false != boolean:true"
+  },
+  {
+   "id": "testMultipleResolve",
+   "group": "miscEngineTests",
+   "testing": "resolve",
+   "expression": "composition.exists() \n\t\t\timplies \n\t\t\t(\n\t\t\t\tcomposition.resolve().section.entry.reference.where(resolve() is Observation)\n\t\t\t\t.where($this in (%resource.result.reference | %resource.result.reference.resolve().hasMember.reference)).exists()\n\t\t\t)",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": "error(analyze): FP1002: Unknown function: resolve",
+   "status": "error",
+   "reason": "analyze error: FP1002: Unknown function: resolve"
+  },
+  {
+   "id": "testPrimitiveExtensions",
+   "group": "miscEngineTests",
+   "testing": "hasValue",
+   "expression": "Patient.name.given.select($this.hasValue())",
+   "invalid": null,
+   "expected": [
+    "boolean:false",
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "fail",
+   "reason": "count 1 != 2"
+  },
+  {
+   "id": "testPrimitiveExtensionsElement",
+   "group": "miscEngineTests",
+   "testing": "hasValue",
+   "expression": "Patient.name.given.select($this.hasValue())",
+   "invalid": null,
+   "expected": [
+    "boolean:false",
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "fail",
+   "reason": "count 1 != 2"
+  },
+  {
+   "id": "testNoValueExists",
+   "group": "primitivesWithoutValue",
+   "testing": "exists",
+   "expression": "Patient.name.given.first().exists()",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testNoValueExistsElement",
+   "group": "primitivesWithoutValue",
+   "testing": "exists",
+   "expression": "Patient.name.given.first().exists()",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testNoValueHasValue",
+   "group": "primitivesWithoutValue",
+   "testing": "hasValue",
+   "expression": "Patient.name.given.first().hasValue()",
+   "invalid": null,
+   "expected": [
+    "boolean:false"
+   ],
+   "got": [],
+   "status": "fail",
+   "reason": "count 0 != 1"
+  },
+  {
+   "id": "testNoValueLength",
+   "group": "primitivesWithoutValue",
+   "testing": "length",
+   "expression": "Patient.name.given.first().length()",
+   "invalid": null,
+   "expected": [],
+   "got": "error(evaluate): FP3007: length can only be used on string values",
+   "status": "error",
+   "reason": "evaluate error: FP3007: length can only be used on string values"
+  },
+  {
+   "id": "testNoValueLengthElement",
+   "group": "primitivesWithoutValue",
+   "testing": "length",
+   "expression": "Patient.name.given.first().length()",
+   "invalid": null,
+   "expected": [],
+   "got": "error(evaluate): FP3007: length can only be used on string values",
+   "status": "error",
+   "reason": "evaluate error: FP3007: length can only be used on string values"
+  },
+  {
+   "id": "testValueLength",
+   "group": "primitivesWithoutValue",
+   "testing": "length",
+   "expression": "Patient.name.given.last().length()",
+   "invalid": null,
+   "expected": [
+    "integer:5"
+   ],
+   "got": [
+    "Integer:5"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testNoValueToChars",
+   "group": "primitivesWithoutValue",
+   "testing": "toChars",
+   "expression": "Patient.name.given.first().toChars()",
+   "invalid": null,
+   "expected": [],
+   "got": "error(evaluate): FP3007: toChars can only be used on string values",
+   "status": "error",
+   "reason": "evaluate error: FP3007: toChars can only be used on string values"
+  },
+  {
+   "id": "testNoValueSubstring",
+   "group": "primitivesWithoutValue",
+   "testing": "substring",
+   "expression": "Patient.name.given.first().substring(0, 1)",
+   "invalid": null,
+   "expected": [],
+   "got": "error(evaluate): FP3007: substring can only be used on string values",
+   "status": "error",
+   "reason": "evaluate error: FP3007: substring can only be used on string values"
+  },
+  {
+   "id": "testNoValueUpper",
+   "group": "primitivesWithoutValue",
+   "testing": "upper",
+   "expression": "Patient.name.given.first().upper()",
+   "invalid": null,
+   "expected": [],
+   "got": "error(evaluate): FP3007: upper can only be used on string values",
+   "status": "error",
+   "reason": "evaluate error: FP3007: upper can only be used on string values"
+  },
+  {
+   "id": "testNoValueComparison",
+   "group": "primitivesWithoutValue",
+   "testing": "comparison",
+   "expression": "Patient.name.given.first() < 'x'",
+   "invalid": null,
+   "expected": [],
+   "got": [],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testNoValueInvariant",
+   "group": "primitivesWithoutValue",
+   "testing": "length",
+   "expression": "Patient.name.given.first().exists() and Patient.name.given.first().length() = 1",
+   "invalid": null,
+   "expected": [],
+   "got": "error(evaluate): FP3007: length can only be used on string values",
+   "status": "error",
+   "reason": "evaluate error: FP3007: length can only be used on string values"
+  },
+  {
+   "id": "testNoValueInvariantElement",
+   "group": "primitivesWithoutValue",
+   "testing": "length",
+   "expression": "Patient.name.given.first().exists() and Patient.name.given.first().length() = 1",
+   "invalid": null,
+   "expected": [],
+   "got": "error(evaluate): FP3007: length can only be used on string values",
+   "status": "error",
+   "reason": "evaluate error: FP3007: length can only be used on string values"
+  },
+  {
+   "id": "isEffectOnLogic1",
+   "group": "isSemanticChecks",
+   "testing": "is",
+   "expression": "$this is dateTime implies $this.toString().length() >= 10",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "isEffectOnLogic2",
+   "group": "isSemanticChecks",
+   "testing": "is",
+   "expression": "$this is dateTime implies $this.toString().length() > 10",
+   "invalid": null,
+   "expected": [
+    "boolean:false"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "fail",
+   "reason": "item 0: Boolean:true != boolean:false"
+  },
+  {
+   "id": "isEffectOnLogic3",
+   "group": "isSemanticChecks",
+   "testing": "is",
+   "expression": "$this is dateTime implies $this.toString().length() > 10",
+   "invalid": null,
+   "expected": [
+    "boolean:false"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "fail",
+   "reason": "item 0: Boolean:true != boolean:false"
+  },
+  {
+   "id": "isGuardFnImplies",
+   "group": "isSemanticChecks",
+   "testing": "is",
+   "expression": "$this.is(dateTime) implies $this.toString().length() >= 10",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "isGuardFnImpliesBad",
+   "group": "isSemanticChecks",
+   "testing": "is",
+   "expression": "$this.is(Period) implies $this.toString().length() >= 10",
+   "invalid": "semantic",
+   "expected": [],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "fail",
+   "reason": "expected a semantic error, got a result"
+  },
+  {
+   "id": "isGuardImpliesBad",
+   "group": "isSemanticChecks",
+   "testing": "is",
+   "expression": "$this is Period implies $this.toString().length() >= 10",
+   "invalid": "semantic",
+   "expected": [],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "fail",
+   "reason": "expected a semantic error, got a result"
+  },
+  {
+   "id": "isGuardImpliesEmpty",
+   "group": "isSemanticChecks",
+   "testing": "is",
+   "expression": "$this is dateTime implies $this.toString().length() >= 10",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "isGuardOrTypesImplies",
+   "group": "isSemanticChecks",
+   "testing": "is",
+   "expression": "($this is dateTime or $this is instant) implies $this.toString().length() >= 10",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "isGuardOrTypesImpliesBad",
+   "group": "isSemanticChecks",
+   "testing": "is",
+   "expression": "($this is dateTime or $this is Period) implies $this.toString().length() >= 10",
+   "invalid": "semantic",
+   "expected": [],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "fail",
+   "reason": "expected a semantic error, got a result"
+  },
+  {
+   "id": "isGuardOrTypesImpliesAll",
+   "group": "isSemanticChecks",
+   "testing": "is",
+   "expression": "($this is dateTime or $this is Period) implies $this.toString().length() >= 10",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "isGuardOrFnTypesImpliesBad",
+   "group": "isSemanticChecks",
+   "testing": "is",
+   "expression": "($this.is(dateTime) or $this.is(Period)) implies $this.toString().length() >= 10",
+   "invalid": "semantic",
+   "expected": [],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "fail",
+   "reason": "expected a semantic error, got a result"
+  },
+  {
+   "id": "isGuardAndOtherImplies",
+   "group": "isSemanticChecks",
+   "testing": "is",
+   "expression": "($this is dateTime and %resource.status = 'final') implies $this.toString().length() >= 10",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": "error(analyze): FP1004: Unknown user variable: %resource",
+   "status": "error",
+   "reason": "analyze error: FP1004: Unknown user variable: %resource"
+  },
+  {
+   "id": "isGuardOtherAndImplies",
+   "group": "isSemanticChecks",
+   "testing": "is",
+   "expression": "(%resource.status = 'final' and $this is dateTime) implies $this.toString().length() >= 10",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": "error(analyze): FP1004: Unknown user variable: %resource",
+   "status": "error",
+   "reason": "analyze error: FP1004: Unknown user variable: %resource"
+  },
+  {
+   "id": "isGuardOrOtherImpliesBad",
+   "group": "isSemanticChecks",
+   "testing": "is",
+   "expression": "($this is dateTime or %resource.status = 'final') implies $this.toString().length() >= 10",
+   "invalid": "semantic",
+   "expected": [],
+   "got": "error(analyze): FP1004: Unknown user variable: %resource",
+   "status": "pass",
+   "reason": "error as expected (same stage)"
+  },
+  {
+   "id": "isGuardOrOtherImpliesNoParensBad",
+   "group": "isSemanticChecks",
+   "testing": "is",
+   "expression": "$this is dateTime or %resource.status = 'final' implies $this.toString().length() >= 10",
+   "invalid": "semantic",
+   "expected": [],
+   "got": "error(analyze): FP1004: Unknown user variable: %resource",
+   "status": "pass",
+   "reason": "error as expected (same stage)"
+  },
+  {
+   "id": "isGuardOrInnerImplies",
+   "group": "isSemanticChecks",
+   "testing": "is",
+   "expression": "$this is Period or (%resource.status = 'final' implies $this.toString().length() >= 10)",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": "error(analyze): FP1004: Unknown user variable: %resource",
+   "status": "error",
+   "reason": "analyze error: FP1004: Unknown user variable: %resource"
+  },
+  {
+   "id": "isGuardOrInnerImpliesBad",
+   "group": "isSemanticChecks",
+   "testing": "is",
+   "expression": "$this is Period or (%resource.status = 'final' implies $this.toString().length() >= 10)",
+   "invalid": "semantic",
+   "expected": [],
+   "got": "error(analyze): FP1004: Unknown user variable: %resource",
+   "status": "pass",
+   "reason": "error as expected (same stage)"
+  },
+  {
+   "id": "isGuardAnd",
+   "group": "isSemanticChecks",
+   "testing": "is",
+   "expression": "$this is dateTime and $this.toString().length() >= 10",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:false"
+   ],
+   "status": "fail",
+   "reason": "item 0: Boolean:false != boolean:true"
+  },
+  {
+   "id": "isGuardAndBad",
+   "group": "isSemanticChecks",
+   "testing": "is",
+   "expression": "$this is Period and $this.toString().length() >= 10",
+   "invalid": "semantic",
+   "expected": [],
+   "got": [
+    "Boolean:false"
+   ],
+   "status": "fail",
+   "reason": "expected a semantic error, got a result"
+  },
+  {
+   "id": "isGuardOr",
+   "group": "isSemanticChecks",
+   "testing": "is",
+   "expression": "$this is Period or $this.toString().length() >= 10",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "isGuardOr2",
+   "group": "isSemanticChecks",
+   "testing": "is",
+   "expression": "$this is Period or $this.toString().length() >= 10",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "isGuardOrBad",
+   "group": "isSemanticChecks",
+   "testing": "is",
+   "expression": "$this is Period or $this.toString().length() >= 10",
+   "invalid": "semantic",
+   "expected": [],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "fail",
+   "reason": "expected a semantic error, got a result"
+  },
+  {
+   "id": "isGuardOrBoth",
+   "group": "isSemanticChecks",
+   "testing": "is",
+   "expression": "$this is Period or $this is Timing or $this.toString().length() >= 10",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "isGuardXorBad",
+   "group": "isSemanticChecks",
+   "testing": "is",
+   "expression": "$this is dateTime xor $this.toString().length() >= 10",
+   "invalid": "semantic",
+   "expected": [],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "fail",
+   "reason": "expected a semantic error, got a result"
+  },
+  {
+   "id": "isGuardXorBad2",
+   "group": "isSemanticChecks",
+   "testing": "is",
+   "expression": "$this is dateTime xor $this.toString().length() >= 10",
+   "invalid": null,
+   "expected": [
+    "boolean:false"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "fail",
+   "reason": "item 0: Boolean:true != boolean:false"
+  },
+  {
+   "id": "isGuardNotImplies",
+   "group": "isSemanticChecks",
+   "testing": "is",
+   "expression": "($this is Period).not() implies $this.toString().length() >= 10",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "isGuardNotImpliesBad",
+   "group": "isSemanticChecks",
+   "testing": "is",
+   "expression": "($this is Period).not() implies $this.toString().length() >= 10",
+   "invalid": "semantic",
+   "expected": [],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "fail",
+   "reason": "expected a semantic error, got a result"
+  },
+  {
+   "id": "isGuardIifTrue",
+   "group": "isSemanticChecks",
+   "testing": "is",
+   "expression": "iif($this is dateTime, $this.toString().length() >= 10, true)",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "isGuardIifElse",
+   "group": "isSemanticChecks",
+   "testing": "is",
+   "expression": "iif($this is Period, true, $this.toString().length() >= 10)",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "isGuardIifBad",
+   "group": "isSemanticChecks",
+   "testing": "is",
+   "expression": "iif($this is Period, $this.toString().length() >= 10, true)",
+   "invalid": "semantic",
+   "expected": [],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "fail",
+   "reason": "expected a semantic error, got a result"
+  },
+  {
+   "id": "isGuardNested",
+   "group": "isSemanticChecks",
+   "testing": "is",
+   "expression": "$this is Period implies ($this is dateTime implies $this.toString().length() >= 10)",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "isGuardSupertypeBad",
+   "group": "isSemanticChecks",
+   "testing": "is",
+   "expression": "$this is Element implies $this.toString().length() >= 10",
+   "invalid": "semantic",
+   "expected": [],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "fail",
+   "reason": "expected a semantic error, got a result"
+  },
+  {
+   "id": "isGuardOtherExpressionBad",
+   "group": "isSemanticChecks",
+   "testing": "is",
+   "expression": "$this.start is dateTime implies $this.toString().length() >= 10",
+   "invalid": "semantic",
+   "expected": [],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "fail",
+   "reason": "expected a semantic error, got a result"
+  },
+  {
+   "id": "testFunctionArgumentContext2",
+   "group": "testFunctionArgumentContext",
+   "testing": "function arguments",
+   "expression": "Patient.name.where(family.exists() and family.startsWith(family.substring(0,1))).count()",
+   "invalid": null,
+   "expected": [
+    "integer:2"
+   ],
+   "got": [
+    "Integer:0"
+   ],
+   "status": "fail",
+   "reason": "item 0: Integer:0 != integer:2"
+  },
+  {
+   "id": "testResultTypes39",
+   "group": "testResultTypes",
+   "testing": "types",
+   "expression": "(true and false) is Boolean",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testResultTypes40",
+   "group": "testResultTypes",
+   "testing": "types",
+   "expression": "(true or false) is Boolean",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testResultTypes41",
+   "group": "testResultTypes",
+   "testing": "types",
+   "expression": "(true xor true) is Boolean",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testResultTypes42",
+   "group": "testResultTypes",
+   "testing": "types",
+   "expression": "(false implies true) is Boolean",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testResultTypes45",
+   "group": "testResultTypes",
+   "testing": "types",
+   "expression": "(Patient.active and true) is Boolean",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testResultTypes66",
+   "group": "testResultTypes",
+   "testing": "types",
+   "expression": "Patient.active.not() is Boolean",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testResultTypes75",
+   "group": "testResultTypes",
+   "testing": "types",
+   "expression": "iif(true, Patient.active, false) is boolean",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testResultTypes76",
+   "group": "testResultTypes",
+   "testing": "types",
+   "expression": "iif(false, Patient.active, false) is Boolean",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [
+    "Boolean:true"
+   ],
+   "status": "pass",
+   "reason": ""
+  },
+  {
+   "id": "testQuantityArithmetic94",
+   "group": "testQuantityArithmetic",
+   "testing": "quantity arithmetic",
+   "expression": "(Observation.value + 1 'kg') > 187.2 '[lb_av]' and (Observation.value + 1 'kg') < 187.3 '[lb_av]'",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [],
+   "status": "fail",
+   "reason": "count 0 != 1"
+  },
+  {
+   "id": "testQuantityArithmetic95",
+   "group": "testQuantityArithmetic",
+   "testing": "quantity arithmetic",
+   "expression": "(Observation.value - 1 'kg') > 82.9 'kg' and (Observation.value - 1 'kg') < 83 'kg'",
+   "invalid": null,
+   "expected": [
+    "boolean:true"
+   ],
+   "got": [],
+   "status": "fail",
+   "reason": "count 0 != 1"
+  }
+ ],
+ "oldVsFresh": {
+  "oldTests": 1025,
+  "freshTests": 1921,
+  "commonByName": 1022,
+  "onlyInOld": [
+   "testHasTemplateId1",
+   "testHasTemplateId2",
+   "testHasTemplateId3"
+  ],
+  "newInFresh": {
+   "tests": 899,
+   "names": 897,
+   "pass": 480,
+   "fail": 215,
+   "error": 56,
+   "skip": 148
+  },
+  "commonInFresh": {
+   "pass": 949,
+   "fail": 53,
+   "error": 20,
+   "skip": 0
+  },
+  "changed": [
+   {
+    "id": "testDollarOrderNotAllowed",
+    "exprChanged": false,
+    "expectationChanged": true,
+    "oldExpression": "Patient.children().skip(1)",
+    "freshExpression": "Patient.children().skip(1)",
+    "oldExpected": "invalid=semantic",
+    "freshExpected": "invalid=semantic",
+    "got": [
+     "Narrative:{\"status\":\"generated\",\"div\":\"<div xmlns=\\\"http://www.w3.org/1999/xhtml\\\">\\n\\t\\t\\t<table>\\n\\t\\t\\t\\t<tbody>\\n\\t\\t\\t\\t\\t<tr>\\n\\t\\t\\t\\t\\t\\t<td>Name</td>\\n\\t\\t\\t\\t\\t\\t<td>Peter James \\n              <b>Chalmers</b> (\\\"Jim\\\")\\n            </td>\\n\\t\\t\\t\\t\\t</tr>\\n\\t\\t\\t\\t\\t<tr>\\n\\t\\t\\t\\t\\t\\t<td>Address</td…(657 chars)",
+     "Identifier:{\"use\":\"usual\",\"type\":{\"coding\":[{\"system\":\"http://terminology.hl7.org/CodeSystem/v2-0203\",\"code\":\"MR\"}]},\"system\":\"urn:oid:1.2.36.146.595.217.0.1\",\"value\":\"12345\",\"period\":{\"start\":\"2001-05-06\"},\"assigner\":{\"display\":\"Acme Healthcare\"}}",
+     "Boolean:true",
+     "HumanName:{\"use\":\"official\",\"family\":\"Chalmers\",\"given\":[\"Peter\",\"James\"]}",
+     "HumanName:{\"use\":\"usual\",\"given\":[\"Jim\"]}",
+     "HumanName:{\"use\":\"maiden\",\"family\":\"Windsor\",\"given\":[\"Peter\",\"James\"],\"period\":{\"end\":\"2002\"}}",
+     "ContactPoint:{\"use\":\"home\"}",
+     "ContactPoint:{\"system\":\"phone\",\"value\":\"(03) 5555 6473\",\"use\":\"work\",\"rank\":1}",
+     "ContactPoint:{\"system\":\"phone\",\"value\":\"(03) 3410 5613\",\"use\":\"mobile\",\"rank\":2}",
+     "ContactPoint:{\"system\":\"phone\",\"value\":\"(03) 5555 8834\",\"use\":\"old\",\"period\":{\"end\":\"2014\"}}",
+     "String(code):male",
+     "Date:1974-12-25",
+     "Boolean:false",
+     "Address:{\"use\":\"home\",\"type\":\"both\",\"text\":\"534 Erewhon St PeasantVille, Rainbow, Vic  3999\",\"line\":[\"534 Erewhon St\"],\"city\":\"PleasantVille\",\"district\":\"Rainbow\",\"state\":\"Vic\",\"postalCode\":\"3999\",\"period\":{\"start\":\"1974-12-25\"}}",
+     "BackboneElement:{\"relationship\":[{\"coding\":[{\"system\":\"http://terminology.hl7.org/CodeSystem/v2-0131\",\"code\":\"N\"}]}],\"name\":{\"family\":\"du Marché\",\"_family\":{\"extension\":[{\"url\":\"http://hl7.org/fhir/StructureDefinition/humanname-own-prefix\",\"valueString\":\"VV\"}]},\"given\":[\"Bénédicte\"]},\"telecom\":[{\"system\":\"phone\",\"v…(546 chars)",
+     "Reference:{\"reference\":\"Organization/1\"}"
+    ],
+    "status": "fail",
+    "reason": "expected a semantic error, got a result"
+   },
+   {
+    "id": "testIif6",
+    "exprChanged": true,
+    "expectationChanged": true,
+    "oldExpression": "iif('non boolean criteria', 'true-result', 'true-result')",
+    "freshExpression": "iif('non boolean criteria', 'true-result', 'false-result')",
+    "oldExpected": "invalid=semantic",
+    "freshExpected": "invalid=semantic",
+    "got": [],
+    "status": "fail",
+    "reason": "expected a semantic error, got a result"
+   },
+   {
+    "id": "testSubstring10",
+    "exprChanged": true,
+    "expectationChanged": false,
+    "oldExpression": "Patient.name.family.first().substring(2, length()-5)",
+    "freshExpression": "Patient.name.family.first().select(substring(2, length()-5))",
+    "oldExpected": [
+     "string:alm"
+    ],
+    "freshExpected": [
+     "string:alm"
+    ],
+    "got": [
+     "String:alm"
+    ],
+    "status": "pass",
+    "reason": ""
+   },
+   {
+    "id": "testStartsWith12",
+    "exprChanged": true,
+    "expectationChanged": false,
+    "oldExpression": "'987654321'.startsWith(length().toString())",
+    "freshExpression": "'987654321'.select(startsWith(length().toString()))",
+    "oldExpected": [
+     "boolean:true"
+    ],
+    "freshExpected": [
+     "boolean:true"
+    ],
+    "got": [
+     "Boolean:true"
+    ],
+    "status": "pass",
+    "reason": ""
+   },
+   {
+    "id": "testEndsWith10",
+    "exprChanged": true,
+    "expectationChanged": false,
+    "oldExpression": "'123456789'.endsWith(length().toString())",
+    "freshExpression": "'123456789'.select(endsWith(length().toString()))",
+    "oldExpected": [
+     "boolean:true"
+    ],
+    "freshExpected": [
+     "boolean:true"
+    ],
+    "got": [
+     "Boolean:true"
+    ],
+    "status": "pass",
+    "reason": ""
+   },
+   {
+    "id": "testContainsString10",
+    "exprChanged": true,
+    "expectationChanged": false,
+    "oldExpression": "'123456789'.contains(length().toString())",
+    "freshExpression": "'123456789'.select(contains(length().toString()))",
+    "oldExpected": [
+     "boolean:true"
+    ],
+    "freshExpected": [
+     "boolean:true"
+    ],
+    "got": [
+     "Boolean:true"
+    ],
+    "status": "pass",
+    "reason": ""
+   },
+   {
+    "id": "testCombine2",
+    "exprChanged": false,
+    "expectationChanged": true,
+    "oldExpression": "name.given.combine(name.family).exclude('Jim')",
+    "freshExpression": "name.given.combine(name.family).exclude('Jim')",
+    "oldExpected": "invalid=semantic",
+    "freshExpected": [
+     "string:Peter",
+     "string:James",
+     "string:Peter",
+     "string:James",
+     "string:Chalmers",
+     "string:Windsor"
+    ],
+    "got": [
+     "String:Peter",
+     "String:James",
+     "String:Peter",
+     "String:James",
+     "String:Chalmers",
+     "String:Windsor"
+    ],
+    "status": "pass",
+    "reason": ""
+   },
+   {
+    "id": "testUnion11",
+    "exprChanged": false,
+    "expectationChanged": true,
+    "oldExpression": "name.select(use.union(given)).count()",
+    "freshExpression": "name.select(use.union(given)).count()",
+    "oldExpected": "invalid=semantic",
+    "freshExpected": [
+     "integer:8"
+    ],
+    "got": [
+     "Integer:0"
+    ],
+    "status": "fail",
+    "reason": "item 0: Integer:0 != integer:8"
+   },
+   {
+    "id": "testConcatenate4",
+    "exprChanged": false,
+    "expectationChanged": true,
+    "oldExpression": "(1 | 2 | 3) & 'b' = '1,2,3b'",
+    "freshExpression": "(1 | 2 | 3) & 'b' = '1,2,3b'",
+    "oldExpected": "invalid=execution",
+    "freshExpected": "invalid=semantic",
+    "got": "error(evaluate): FP6005: Invalid operation: & operator requires singleton operands, left operand contains multiple items",
+    "status": "pass",
+    "reason": "error as expected (stage: engine evaluate, suite semantic)"
+   },
+   {
+    "id": "testMinus4",
+    "exprChanged": false,
+    "expectationChanged": true,
+    "oldExpression": "'a'-'b' = 'ab'",
+    "freshExpression": "'a'-'b' = 'ab'",
+    "oldExpected": "invalid=execution",
+    "freshExpected": "invalid=semantic",
+    "got": "error(analyze): FP3006: Operator '-' cannot be applied to types String and String",
+    "status": "pass",
+    "reason": "error as expected (same stage)"
+   },
+   {
+    "id": "testPrecedence3",
+    "exprChanged": false,
+    "expectationChanged": true,
+    "oldExpression": "1 > 2 is Boolean",
+    "freshExpression": "1 > 2 is Boolean",
+    "oldExpected": [
+     "boolean:true"
+    ],
+    "freshExpected": "invalid=execution",
+    "got": [
+     "Boolean:true"
+    ],
+    "status": "fail",
+    "reason": "expected a execution error, got a result"
+   },
+   {
+    "id": "testPrecedence4",
+    "exprChanged": true,
+    "expectationChanged": true,
+    "oldExpression": "1 | 1 is Integer",
+    "freshExpression": "(1 | 1 is Integer).count()",
+    "oldExpected": [
+     "boolean:true"
+    ],
+    "freshExpected": [
+     "integer:2"
+    ],
+    "got": [
+     "Integer:1"
+    ],
+    "status": "fail",
+    "reason": "item 0: Integer:1 != integer:2"
+   }
+  ],
+  "expectationDifferences": {
+   "entries": 176,
+   "notInFresh": 0,
+   "ourExpectationAgreesWithFresh": 129,
+   "ourExpectationDisagreesWithFresh": 47,
+   "rows": [
+    {
+     "test": "defineVariable2",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [
+      "Peter",
+      "James"
+     ],
+     "freshExpected": [
+      "string:Peter",
+      "string:James"
+     ],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "defineVariable4",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [
+      "Peter",
+      "James",
+      "Jim"
+     ],
+     "freshExpected": [
+      "string:Peter",
+      "string:James",
+      "string:Jim"
+     ],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "defineVariable6",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [
+      "example-Peter|James",
+      "Jim"
+     ],
+     "freshExpected": [
+      "string:example-Peter|James",
+      "string:Jim"
+     ],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "defineVariable7",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [
+      true,
+      "Jim"
+     ],
+     "freshExpected": [
+      "boolean:true",
+      "string:Jim"
+     ],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "defineVariable8",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [
+      "value1:value1-value2",
+      "value3"
+     ],
+     "freshExpected": [
+      "string:value1:value1-value2",
+      "string:value3"
+     ],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "defineVariable9",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": {
+      "error": true
+     },
+     "freshExpected": "invalid=semantic",
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "defineVariable10",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": {
+      "error": true
+     },
+     "freshExpected": "invalid=semantic",
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "dvRedefiningVariableThrowsError",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": {
+      "error": true
+     },
+     "freshExpected": "invalid=semantic",
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "defineVariable12",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": {
+      "error": true
+     },
+     "freshExpected": "invalid=semantic",
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "defineVariable13",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [
+      "JimJim",
+      "JimJim",
+      "JimJim"
+     ],
+     "freshExpected": [
+      "string:JimJim",
+      "string:JimJim",
+      "string:JimJim"
+     ],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "defineVariable14",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [
+      true,
+      "JimJim"
+     ],
+     "freshExpected": [
+      "boolean:true",
+      "string:JimJim"
+     ],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "defineVariable15",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [
+      "r1-v1",
+      "r1-v2"
+     ],
+     "freshExpected": [
+      "string:r1-v1",
+      "string:r1-v2"
+     ],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "defineVariable16",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": {
+      "error": true
+     },
+     "freshExpected": "invalid=semantic",
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "dvCantOverwriteSystemVar",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": {
+      "error": true
+     },
+     "freshExpected": "invalid=semantic",
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "dvUsageOutsideScopeThrows",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": {
+      "error": true
+     },
+     "freshExpected": "invalid=semantic",
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testComment7",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": {
+      "error": true
+     },
+     "freshExpected": "invalid=syntax",
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testComment8",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": {
+      "error": true
+     },
+     "freshExpected": "invalid=syntax",
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testPatientHasBirthDate",
+     "inFresh": true,
+     "agrees": false,
+     "ourExpected": [
+      "1974-12-25"
+     ],
+     "freshExpected": [
+      "boolean:true"
+     ],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testPatientTelecomTypes",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [
+      "home",
+      "work",
+      "mobile",
+      "old"
+     ],
+     "freshExpected": [
+      "code:home",
+      "code:work",
+      "code:mobile",
+      "code:old"
+     ],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testSimple",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [
+      "Peter",
+      "James",
+      "Jim",
+      "Peter",
+      "James"
+     ],
+     "freshExpected": [
+      "string:Peter",
+      "string:James",
+      "string:Jim",
+      "string:Peter",
+      "string:James"
+     ],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testSimpleNone",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [],
+     "freshExpected": [],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testEscapedIdentifier",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [
+      "Peter",
+      "James",
+      "Jim",
+      "Peter",
+      "James"
+     ],
+     "freshExpected": [
+      "string:Peter",
+      "string:James",
+      "string:Jim",
+      "string:Peter",
+      "string:James"
+     ],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testSimpleBackTick1",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [
+      "Peter",
+      "James",
+      "Jim",
+      "Peter",
+      "James"
+     ],
+     "freshExpected": [
+      "string:Peter",
+      "string:James",
+      "string:Jim",
+      "string:Peter",
+      "string:James"
+     ],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testSimpleFail",
+     "inFresh": true,
+     "agrees": false,
+     "ourExpected": [],
+     "freshExpected": "invalid=semantic",
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testSimpleWithContext",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [
+      "Peter",
+      "James",
+      "Jim",
+      "Peter",
+      "James"
+     ],
+     "freshExpected": [
+      "string:Peter",
+      "string:James",
+      "string:Jim",
+      "string:Peter",
+      "string:James"
+     ],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testSimpleWithWrongContext",
+     "inFresh": true,
+     "agrees": false,
+     "ourExpected": [],
+     "freshExpected": "invalid=semantic",
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testPolymorphismIsA3",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [],
+     "freshExpected": [],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testPolymorphismAsB",
+     "inFresh": true,
+     "agrees": false,
+     "ourExpected": [],
+     "freshExpected": "invalid=semantic",
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testPolymorphismAsBFunction",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [],
+     "freshExpected": [],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testDollarThis1",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [],
+     "freshExpected": [],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testDollarThis2",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [
+      "Peter",
+      "Peter"
+     ],
+     "freshExpected": [
+      "string:Peter",
+      "string:Peter"
+     ],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testDollarOrderAllowed",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [
+      "Jim",
+      "Peter",
+      "James"
+     ],
+     "freshExpected": [
+      "string:Jim",
+      "string:Peter",
+      "string:James"
+     ],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testDollarOrderAllowedA",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [],
+     "freshExpected": [],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testDollarOrderNotAllowed",
+     "inFresh": true,
+     "agrees": false,
+     "ourExpected": [
+      {
+       "status": "generated",
+       "div": {
+        "table": {
+         "tbody": {
+          "tr": [
+           {
+            "td": [
+             "Name",
+             {
+              "b": "Chalmers"
+             }
+            ]
+           },
+           {
+            "td": [
+             "Address",
+             "534 Erewhon, Pleasantville, Vic, 3999"
+            ]
+           },
+           {
+            "td": [
+             "Contacts",
+             "Home: unknown. Work: (03) 5555 6473"
+            ]
+           },
+           {
+            "td": [
+             "Id",
+             "MRN: 12345 (Acme Healthcare)"
+            ]
+           }
+          ]
+         }
+        }
+       }
+      },
+      {
+       "use": "usual",
+       "type": {
+        "coding": {
+         "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+         "code": "MR"
+        }
+       },
+       "system": "urn:oid:1.2.36.146.595.217.0.1",
+       "value": 12345,
+       "period": {
+        "start": "2001-05-06"
+       },
+       "assigner": {
+        "display": "Acme Healthcare"
+       }
+      },
+      true,
+      {
+       "use": "official",
+       "family": "Chalmers",
+       "given": [
+        "Peter",
+        "James"
+       ]
+      },
+      {
+       "use": "usual",
+       "given": "Jim"
+      },
+      {
+       "use": "maiden",
+       "family": "Windsor",
+       "given": [
+        "Peter",
+        "James"
+       ],
+       "period": {
+        "end": 2002
+       }
+      },
+      {
+       "use": "home"
+      },
+      {
+       "system": "phone",
+       "value": "(03) 5555 6473",
+       "use": "work",
+       "rank": 1
+      },
+      {
+       "system": "phone",
+       "value": "(03) 3410 5613",
+       "use": "mobile",
+       "rank": 2
+      },
+      {
+       "system": "phone",
+       "value": "(03) 5555 8834",
+       "use": "old",
+       "period": {
+        "end": 2014
+       }
+      },
+      "male",
+      "1974-12-25",
+      false,
+      {
+       "use": "home",
+       "type": "both",
+       "text": "534 Erewhon St PeasantVille, Rainbow, Vic  3999",
+       "line": "534 Erewhon St",
+       "city": "PleasantVille",
+       "district": "Rainbow",
+       "state": "Vic",
+       "postalCode": 3999,
+       "period": {
+        "start": "1974-12-25"
+       }
+      },
+      {
+       "relationship": {
+        "coding": {
+         "system": "http://terminology.hl7.org/CodeSystem/v2-0131",
+         "code": "N"
+        }
+       },
+       "name": {
+        "family": "du Marché",
+        "given": "Bénédicte"
+       },
+       "telecom": {
+        "system": "phone",
+        "value": "+33 (237) 998327"
+       },
+       "address": {
+        "use": "home",
+        "type": "both",
+        "line": "534 Erewhon St",
+        "city": "PleasantVille",
+        "district": "Rainbow",
+        "state": "Vic",
+        "postalCode": 3999,
+        "period": {
+         "start": "1974-12-25"
+        }
+       },
+       "gender": "female",
+       "period": {
+        "start": 2012
+       }
+      },
+      {
+       "reference": "Organization/1"
+      }
+     ],
+     "freshExpected": "invalid=semantic",
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testLiteralIntegerNegative1Invalid",
+     "inFresh": true,
+     "agrees": false,
+     "ourExpected": [],
+     "freshExpected": "invalid=execution",
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testLiteralDecimalNegative01Invalid",
+     "inFresh": true,
+     "agrees": false,
+     "ourExpected": [],
+     "freshExpected": "invalid=execution",
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testLiteralTimeUTC",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": {
+      "error": true
+     },
+     "freshExpected": "invalid=execution",
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testLiteralTimeTimezoneOffset",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": {
+      "error": true
+     },
+     "freshExpected": "invalid=execution",
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testLiteralDecimalLessThanInvalid",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": {
+      "error": true
+     },
+     "freshExpected": "invalid=execution",
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testDateNotEqual",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [],
+     "freshExpected": [],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testDateNotEqualTimezoneOffsetBefore",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [],
+     "freshExpected": [],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testDateNotEqualTimezoneOffsetAfter",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [],
+     "freshExpected": [],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testDateNotEqualUTC",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [],
+     "freshExpected": [],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testDateTimeGreaterThanDate2",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [],
+     "freshExpected": [],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testCollectionNotEqualEmpty",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [],
+     "freshExpected": [],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testExpressions",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [
+      "Peter",
+      "James",
+      "Chalmers",
+      "Jim",
+      "Windsor"
+     ],
+     "freshExpected": [
+      "string:Peter",
+      "string:James",
+      "string:Chalmers",
+      "string:Jim",
+      "string:Windsor"
+     ],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testNotInvalid",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": {
+      "error": true
+     },
+     "freshExpected": "invalid=execution",
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testDecimalLiteralToInteger",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [],
+     "freshExpected": [],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testStringIntegerLiteralToQuantity",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [
+      {
+       "value": 1,
+       "unit": "1"
+      }
+     ],
+     "freshExpected": [
+      "Quantity:1 '1'"
+     ],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testStringQuantityMonthLiteralToQuantity",
+     "inFresh": true,
+     "agrees": false,
+     "ourExpected": [
+      true
+     ],
+     "freshExpected": [],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testStringQuantityYearLiteralToQuantity",
+     "inFresh": true,
+     "agrees": false,
+     "ourExpected": [
+      true
+     ],
+     "freshExpected": [],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testIntegerLiteralToBooleanEmpty",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [],
+     "freshExpected": [],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testDecimalLiteralToString",
+     "inFresh": true,
+     "agrees": false,
+     "ourExpected": [
+      "1"
+     ],
+     "freshExpected": [
+      "string:1.0"
+     ],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testQuantityLiteralWeekToString",
+     "inFresh": true,
+     "agrees": false,
+     "ourExpected": [
+      "1 'week'"
+     ],
+     "freshExpected": [
+      "string:1 week"
+     ],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testCollectionBoolean1",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": {
+      "error": true
+     },
+     "freshExpected": "invalid=semantic",
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testDistinct4",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [
+      1,
+      2,
+      3
+     ],
+     "freshExpected": [
+      "integer:1",
+      "integer:2",
+      "integer:3"
+     ],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testSingle2",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": {
+      "error": true
+     },
+     "freshExpected": "invalid=execution",
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testIif6",
+     "inFresh": true,
+     "agrees": false,
+     "ourExpected": [],
+     "freshExpected": "invalid=semantic",
+     "freshExpressionChanged": true
+    },
+    {
+     "test": "testIif10",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": {
+      "error": true
+     },
+     "freshExpected": "invalid=execution",
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testStartsWithNonString1",
+     "inFresh": true,
+     "agrees": false,
+     "ourExpected": [],
+     "freshExpected": "invalid=semantic",
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testEndsWithNonString1",
+     "inFresh": true,
+     "agrees": false,
+     "ourExpected": [],
+     "freshExpected": "invalid=semantic",
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testContainsNonString1",
+     "inFresh": true,
+     "agrees": false,
+     "ourExpected": [],
+     "freshExpected": "invalid=semantic",
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testEquality2",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [],
+     "freshExpected": [],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testEquality3",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [],
+     "freshExpected": [],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testEquality19",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [],
+     "freshExpected": [],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testEquality23",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [],
+     "freshExpected": [],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testNEquality2",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [],
+     "freshExpected": [],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testNEquality13",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [],
+     "freshExpected": [],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testNEquality17",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [],
+     "freshExpected": [],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testLessThan23",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [],
+     "freshExpected": [],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testLessThan24",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [],
+     "freshExpected": [],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testLessThan25",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [],
+     "freshExpected": [],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testLessThanEmpty1",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [],
+     "freshExpected": [],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testLessThanEmpty2",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [],
+     "freshExpected": [],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testLessThanEmpty3",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [],
+     "freshExpected": [],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testLessOrEqual23",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [],
+     "freshExpected": [],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testLessOrEqual24",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [],
+     "freshExpected": [],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testLessOrEqual25",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [],
+     "freshExpected": [],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testLessOrEqualEmpty1",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [],
+     "freshExpected": [],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testLessOrEqualEmpty2",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [],
+     "freshExpected": [],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testLessOrEqualEmpty3",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [],
+     "freshExpected": [],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testGreatorOrEqual23",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [],
+     "freshExpected": [],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testGreatorOrEqual24",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [],
+     "freshExpected": [],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testGreatorOrEqual25",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [],
+     "freshExpected": [],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testGreatorOrEqualEmpty1",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [],
+     "freshExpected": [],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testGreatorOrEqualEmpty2",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [],
+     "freshExpected": [],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testGreatorOrEqualEmpty3",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [],
+     "freshExpected": [],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testGreaterThan23",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [],
+     "freshExpected": [],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testGreaterThan24",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [],
+     "freshExpected": [],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testGreaterThan25",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [],
+     "freshExpected": [],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testGreaterThanEmpty1",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [],
+     "freshExpected": [],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testGreaterThanEmpty2",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [],
+     "freshExpected": [],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testGreaterThanEmpty3",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [],
+     "freshExpected": [],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testCombine2",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [
+      "Peter",
+      "James",
+      "Peter",
+      "James",
+      "Chalmers",
+      "Windsor"
+     ],
+     "freshExpected": [
+      "string:Peter",
+      "string:James",
+      "string:Peter",
+      "string:James",
+      "string:Chalmers",
+      "string:Windsor"
+     ],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testCombine3",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [
+      "Peter",
+      "James",
+      "Peter",
+      "James",
+      "Chalmers",
+      "Windsor"
+     ],
+     "freshExpected": [
+      "string:Peter",
+      "string:James",
+      "string:Peter",
+      "string:James",
+      "string:Chalmers",
+      "string:Windsor"
+     ],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testUnion11",
+     "inFresh": true,
+     "agrees": false,
+     "ourExpected": [
+      0
+     ],
+     "freshExpected": [
+      "integer:8"
+     ],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testUnion12",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [
+      true,
+      "Peter"
+     ],
+     "freshExpected": [
+      "boolean:true",
+      "string:Peter"
+     ],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testIn5",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": {
+      "error": true
+     },
+     "freshExpected": "invalid=execution",
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testInEmptyValue",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [],
+     "freshExpected": [],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testInEmptyBoth",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [],
+     "freshExpected": [],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testContainsCollectionEmpty4",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [],
+     "freshExpected": [],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testPlus5",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [],
+     "freshExpected": [],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testPlusDate14",
+     "inFresh": true,
+     "agrees": false,
+     "ourExpected": [],
+     "freshExpected": "invalid=execution",
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testPlusDate16",
+     "inFresh": true,
+     "agrees": false,
+     "ourExpected": [],
+     "freshExpected": "invalid=execution",
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testPlusDate17",
+     "inFresh": true,
+     "agrees": false,
+     "ourExpected": [],
+     "freshExpected": "invalid=execution",
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testPlus6",
+     "inFresh": true,
+     "agrees": false,
+     "ourExpected": [],
+     "freshExpected": "invalid=semantic",
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testPlusEmpty1",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [],
+     "freshExpected": [],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testPlusEmpty2",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [],
+     "freshExpected": [],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testPlusEmpty3",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [],
+     "freshExpected": [],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testConcatenate4",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": {
+      "error": true
+     },
+     "freshExpected": "invalid=semantic",
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testMinus4",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": {
+      "error": true
+     },
+     "freshExpected": "invalid=semantic",
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testMinus6",
+     "inFresh": true,
+     "agrees": false,
+     "ourExpected": [],
+     "freshExpected": "invalid=execution",
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testMinusEmpty1",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [],
+     "freshExpected": [],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testMinusEmpty2",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [],
+     "freshExpected": [],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testMinusEmpty3",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [],
+     "freshExpected": [],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testMultiplyEmpty1",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [],
+     "freshExpected": [],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testMultiplyEmpty2",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [],
+     "freshExpected": [],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testMultiplyEmpty3",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [],
+     "freshExpected": [],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testDivide6",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [],
+     "freshExpected": [],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testDivideEmpty1",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [],
+     "freshExpected": [],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testDivideEmpty2",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [],
+     "freshExpected": [],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testDivideEmpty3",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [],
+     "freshExpected": [],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testDiv5",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [],
+     "freshExpected": [],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testDivEmpty1",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [],
+     "freshExpected": [],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testDivEmpty2",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [],
+     "freshExpected": [],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testDivEmpty3",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [],
+     "freshExpected": [],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testMod5",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [],
+     "freshExpected": [],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testModEmpty1",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [],
+     "freshExpected": [],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testModEmpty2",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [],
+     "freshExpected": [],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testModEmpty3",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [],
+     "freshExpected": [],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testSqrt2",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [],
+     "freshExpected": [],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testPower3",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [],
+     "freshExpected": [],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testPrecedence1",
+     "inFresh": true,
+     "agrees": false,
+     "ourExpected": [],
+     "freshExpected": "invalid=execution",
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testConformsTo3",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": {
+      "error": true
+     },
+     "freshExpected": "invalid=execution",
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "LowBoundaryDecimal1",
+     "inFresh": true,
+     "agrees": false,
+     "ourExpected": [
+      1.5869995
+     ],
+     "freshExpected": [
+      "decimal:1.586500"
+     ],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "LowBoundaryDecimal2",
+     "inFresh": true,
+     "agrees": false,
+     "ourExpected": [
+      1.5750000000000002
+     ],
+     "freshExpected": [
+      "decimal:1.58"
+     ],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "LowBoundaryDecimal3",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [],
+     "freshExpected": [],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "LowBoundaryDecimal4",
+     "inFresh": true,
+     "agrees": false,
+     "ourExpected": [
+      0
+     ],
+     "freshExpected": [
+      "decimal:1"
+     ],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "LowBoundaryDecimal5",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [],
+     "freshExpected": [],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "LowBoundaryNegDecimal1",
+     "inFresh": true,
+     "agrees": false,
+     "ourExpected": [
+      -1.5870005
+     ],
+     "freshExpected": [
+      "decimal:-1.587500"
+     ],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "LowBoundaryNegDecimal2",
+     "inFresh": true,
+     "agrees": false,
+     "ourExpected": [
+      -1.595
+     ],
+     "freshExpected": [
+      "decimal:-1.59"
+     ],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "LowBoundaryNegDecimal3",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [],
+     "freshExpected": [],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "LowBoundaryNegDecimal5",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [],
+     "freshExpected": [],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "LowBoundaryDecimal6",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [],
+     "freshExpected": [],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "LowBoundaryDecimal10",
+     "inFresh": true,
+     "agrees": false,
+     "ourExpected": [
+      12.575
+     ],
+     "freshExpected": [
+      "decimal:12.58"
+     ],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "LowBoundaryDecimal11",
+     "inFresh": true,
+     "agrees": false,
+     "ourExpected": [
+      12.49995
+     ],
+     "freshExpected": [
+      "decimal:12.4995"
+     ],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "LowBoundaryDecimal14",
+     "inFresh": true,
+     "agrees": false,
+     "ourExpected": [
+      -0.05
+     ],
+     "freshExpected": [
+      "decimal:0.0"
+     ],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "LowBoundaryDecimal15",
+     "inFresh": true,
+     "agrees": false,
+     "ourExpected": [
+      -0.15000000000000002
+     ],
+     "freshExpected": [
+      "decimal:-0.0"
+     ],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "LowBoundaryQuantity",
+     "inFresh": true,
+     "agrees": false,
+     "ourExpected": [
+      {
+       "value": 1.586999995,
+       "unit": "cm"
+      }
+     ],
+     "freshExpected": [
+      "Quantity:1.58650000 'cm'"
+     ],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "HighBoundaryDecimal1",
+     "inFresh": true,
+     "agrees": false,
+     "ourExpected": [
+      1.595
+     ],
+     "freshExpected": [
+      "decimal:1.59"
+     ],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "HighBoundaryDecimal2",
+     "inFresh": true,
+     "agrees": false,
+     "ourExpected": [
+      1.5870005
+     ],
+     "freshExpected": [
+      "decimal:1.587500"
+     ],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "HighBoundaryDecimal3",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [],
+     "freshExpected": [],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "HighBoundaryDecimal5",
+     "inFresh": true,
+     "agrees": false,
+     "ourExpected": [
+      -1.5750000000000002
+     ],
+     "freshExpected": [
+      "decimal:-1.58"
+     ],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "HighBoundaryDecimal6",
+     "inFresh": true,
+     "agrees": false,
+     "ourExpected": [
+      -1.5869995
+     ],
+     "freshExpected": [
+      "decimal:-1.586500"
+     ],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "HighBoundaryDecimal7",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [],
+     "freshExpected": [],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "HighBoundaryDecimal11",
+     "inFresh": true,
+     "agrees": false,
+     "ourExpected": [
+      12.595
+     ],
+     "freshExpected": [
+      "decimal:12.59"
+     ],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "HighBoundaryDecimal12",
+     "inFresh": true,
+     "agrees": false,
+     "ourExpected": [
+      12.50005
+     ],
+     "freshExpected": [
+      "decimal:12.5005"
+     ],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "HighBoundaryDecimal15",
+     "inFresh": true,
+     "agrees": false,
+     "ourExpected": [
+      0.15000000000000002
+     ],
+     "freshExpected": [
+      "decimal:0.0"
+     ],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "HighBoundaryDecimal16",
+     "inFresh": true,
+     "agrees": false,
+     "ourExpected": [
+      -0.15000000000000002
+     ],
+     "freshExpected": [
+      "decimal:0.0"
+     ],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "HighBoundaryDecimal",
+     "inFresh": true,
+     "agrees": false,
+     "ourExpected": [
+      1.587000005
+     ],
+     "freshExpected": [
+      "decimal:1.58750000"
+     ],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "HighBoundaryQuantity",
+     "inFresh": true,
+     "agrees": false,
+     "ourExpected": [],
+     "freshExpected": [
+      "Quantity:1.58750000 'm'"
+     ],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "HighBoundaryDateTimeMillisecond1",
+     "inFresh": true,
+     "agrees": false,
+     "ourExpected": [
+      "@2014-01-01T08:59:59.999-12:00"
+     ],
+     "freshExpected": [
+      "dateTime:@2014-01-01T08:00:59.999-12:00"
+     ],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "HighBoundaryDateTimeMillisecond3",
+     "inFresh": true,
+     "agrees": false,
+     "ourExpected": [
+      "@2014-01-01T08:59:59.999-12:00"
+     ],
+     "freshExpected": [
+      "dateTime:@2014-01-01T08:00:59.999-12:00"
+     ],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testPolymorphicsB",
+     "inFresh": true,
+     "agrees": false,
+     "ourExpected": [
+      true
+     ],
+     "freshExpected": "invalid=semantic",
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testPeriodInvariantOld",
+     "inFresh": true,
+     "agrees": false,
+     "ourExpected": [
+      true
+     ],
+     "freshExpected": [
+      "boolean:false"
+     ],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testFHIRPathAsFunction11",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [],
+     "freshExpected": [],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testFHIRPathAsFunction13",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [],
+     "freshExpected": [],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testFHIRPathAsFunction15",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [],
+     "freshExpected": [],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testFHIRPathAsFunction16",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [],
+     "freshExpected": [],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testFHIRPathAsFunction18",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [],
+     "freshExpected": [],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testFHIRPathAsFunction20",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [],
+     "freshExpected": [],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testFHIRPathAsFunction21",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": {
+      "error": true
+     },
+     "freshExpected": "invalid=execution",
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testFHIRPathAsFunction22",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": [
+      "official",
+      "usual",
+      "maiden"
+     ],
+     "freshExpected": [
+      "code:official",
+      "code:usual",
+      "code:maiden"
+     ],
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testFHIRPathAsFunction23",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": {
+      "error": true
+     },
+     "freshExpected": "invalid=execution",
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testFHIRPathAsFunction24",
+     "inFresh": true,
+     "agrees": true,
+     "ourExpected": {
+      "error": true
+     },
+     "freshExpected": "invalid=execution",
+     "freshExpressionChanged": false
+    },
+    {
+     "test": "testContainedId",
+     "inFresh": true,
+     "agrees": false,
+     "ourExpected": [
+      "org1"
+     ],
+     "freshExpected": [
+      "id:1"
+     ],
+     "freshExpressionChanged": false
+    }
+   ]
+  }
+ }
+}

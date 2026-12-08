@@ -160,6 +160,7 @@ const completions = await provideCompletions('Patient.na', 10, { modelProvider }
 * ./refs is a fresh copy of the upstream specification source (HL7/FHIRPath) and of the official test suite (FHIR/fhir-test-cases); read ./refs/README.md. Update it with `./scripts/update-refs.sh`, never edit by hand.
 * ./spec/sections - the specification (refs/fhirpath-spec/index.md) cut into one file per heading, `§<numbers>-<title>.md`; ./spec/sections-meta - title and keywords per section, searched by `bun tools/spec.ts`. Generated: `bun scripts/build-spec-sections.ts` (run by update-refs.sh), never edit the section files by hand. Section numbers and file names change when upstream adds or renames headings, so cite a section by its title, not only its number.
 * ./spec/FHIRPath.g4 - FHIRPath grammar (older copy; the current one is refs/fhirpath-spec/fhirpath.g4)
+* ./test-official holds the baseline of the engine on the official suite, one row per test (`bun tools/official-tests.ts`, ~2.5 min; read ./test-official/README.md). After an engine change compare by test name: `bun tools/official-tests.ts --out tmp/official --compare test-official/r5.r5.json`. It is not part of ./scripts/test.sh.
 * ./adr is a folder for Architecture Decision Records. (read ./adr/README.md for more details)
 * ./concepts is a wiki like knowledge base for the project.
 * ./tasks is a folder for task management (read ./tasks/README.md for more details)

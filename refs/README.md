@@ -66,3 +66,10 @@ next run while the heading stays the same). Running it twice gives identical fil
 The rest of `./spec` is not generated from here: `spec/FHIRPath.g4` and `spec/fhirpathlab-tests`
 (read by `tools/compare-xml-expectations.ts`) are older copies kept by hand. When they disagree
 with `refs`, `refs` is the newer one.
+
+## Running the suite on the engine
+
+`bun tools/official-tests.ts` runs `fhirpath-tests/r5/tests-fhir-r5.xml` directly on the engine (inputs converted from
+FHIR XML with the R5 type model) and writes a report per test to `test-official/`. The committed reports are the
+baseline to compare an engine change with: `bun tools/official-tests.ts --out tmp/official --compare test-official/r5.r5.json`.
+How tests are run and judged: `test-official/README.md`. After `./scripts/update-refs.sh`, regenerate the baseline.
