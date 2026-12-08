@@ -360,6 +360,10 @@ Interface for integrating with data models.
 ```typescript
 interface ModelProvider<TypeContext = unknown> {
   getType(typeName: string): Promise<TypeInfo<TypeContext> | undefined>;
+
+  // Optional: fill in the model context of a TypeInfo that names a model type
+  // without it (e.g. written by hand); throws FHIRPathError FP4001 when the type is unknown.
+  completeTypeInfo?(typeInfo: TypeInfo<TypeContext>): Promise<TypeInfo<TypeContext>>;
   
   // get element type from complex type
   getElementType(parentType: TypeInfo<TypeContext>, propertyName: string): Promise<TypeInfo<TypeContext> | undefined>;
@@ -646,6 +650,16 @@ async function safeEvaluate(expression: string, input: any): Promise<any[] | nul
   }
 }
 ```
+
+### FHIRModelProvider: node types and caller-supplied schemas
+
+`FHIRModelProvider` (node and browser entry points) adds, on top of `ModelProvider`:
+
+- `getNodeType(typeName: string, path?: string | readonly string[]): Promise<TypeInfo | undefined>`: the type of ONE node (`'Bundle', ['entry']`, `'Patient', 'contact.name'`, `'Questionnaire.item.item'`, `'Observation', ['valueQuantity']`). It is `singleton: true` and carries the model context, ready to use as `inputType`, and it is `undefined` when the path does not exist. It follows backbone elements, contentReference and choice elements (by base and by concrete name).
+- `completeTypeInfo(typeInfo)`: completes a hand-written FHIR `TypeInfo` with no `modelContext`. `evaluate`/`analyze` call it through `getElementType` for `inputType`. An unknown type throws `FHIRPathError` `FP4001` (MODEL_PROVIDER_REQUIRED) instead of silently evaluating untyped.
+- `registerSchema(schema: FHIRSchema, ...names: string[]): void`: hands the provider schemas the caller already has, so a subclass never touches the private schema cache. With no names it registers under `schema.name`, `schema.url` and the url's last segment.
+
+See the README section "FHIR Model Provider" for the fhirschema validator example.
 
 ### Custom Model Provider
 

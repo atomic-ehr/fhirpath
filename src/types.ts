@@ -42,6 +42,10 @@ export interface TypeInfo<TypeContext = unknown> {
 // Model Provider Interface (from ADR-004)
 export interface ModelProvider<TypeContext = unknown> {
   getType(typeName: string): Promise<TypeInfo<TypeContext> | undefined>;
+
+  // Optional: fill in the model context of a TypeInfo that names a model type
+  // without it (e.g. written by hand); throws when the type is unknown.
+  completeTypeInfo?(typeInfo: TypeInfo<TypeContext>): Promise<TypeInfo<TypeContext>>;
   
   // get element type from complex type
   getElementType(parentType: TypeInfo<TypeContext>, propertyName: string): Promise<TypeInfo<TypeContext> | undefined>;
