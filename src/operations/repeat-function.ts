@@ -43,7 +43,7 @@ export const evaluate: FunctionEvaluator = async (input, context, args, evaluato
     const item = unbox(boxedItem);
     
     // Create iterator context with $this and $index
-    let tempContext = RuntimeContextManager.withIterator(context, item, i);
+    let tempContext = RuntimeContextManager.withIterator(context, boxedItem, i);
     tempContext = RuntimeContextManager.setVariable(tempContext, '$total', input.length);
     
     // Evaluate expression with temporary context
@@ -72,7 +72,7 @@ export const evaluate: FunctionEvaluator = async (input, context, args, evaluato
       const item = unbox(boxedItem);
       
       // Create iterator context with $this and $index
-      let tempContext = RuntimeContextManager.withIterator(context, item, i);
+      let tempContext = RuntimeContextManager.withIterator(context, boxedItem, i);
       tempContext = RuntimeContextManager.setVariable(tempContext, '$total', queue.length);
       
       // Evaluate expression with temporary context

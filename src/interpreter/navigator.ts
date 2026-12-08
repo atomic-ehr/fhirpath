@@ -89,8 +89,12 @@ async function detectChoiceValues(
     const primitiveElement = getPrimitiveElement(item, choiceProp);
     let choiceType: TypeInfo | undefined;
     if (modelProvider) {
-      // Ask model provider for precise type if available; fallback to using suffix as TypeName
-      const providerType = await modelProvider.getType(choiceName);
+      // The suffix is the FHIR type name with its first letter upper-cased:
+      // effectiveDateTime -> FHIR.dateTime, multipleBirthInteger -> FHIR.integer,
+      // effectivePeriod -> FHIR.Period. Try the primitive spelling first.
+      const lowerTypeName = choiceName.charAt(0).toLowerCase() + choiceName.slice(1);
+      const providerType =
+        (await modelProvider.getType(lowerTypeName)) ?? (await modelProvider.getType(choiceName));
       if (providerType) {
         choiceType = providerType;
       }
@@ -100,18 +104,7 @@ async function detectChoiceValues(
     } else {
       choiceType = { ...choiceType, singleton: !Array.isArray(value) };
     }
-    
-    // For FHIR value[x] polymorphic properties, ensure FHIR namespace and lowercase name
-    if (choiceProp.startsWith('value') && modelProvider) {
-      // Convert type name to lowercase for FHIR primitive types
-      // valueString -> FHIR.string, valueInteger -> FHIR.integer, etc.
-      const lowerTypeName = choiceName.charAt(0).toLowerCase() + choiceName.slice(1);
-      choiceType = {
-        ...choiceType,
-        namespace: 'FHIR',
-        name: lowerTypeName
-      };
-    }
+
     if (Array.isArray(value)) {
       for (const v of value) {
         hits.push({ value: v, typeInfo: { ...choiceType, singleton: true }, primitiveElement });

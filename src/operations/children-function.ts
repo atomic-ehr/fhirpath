@@ -32,13 +32,21 @@ export const evaluate: FunctionEvaluator = async (input, context, args, evaluato
           continue;
         }
         
-        // Skip primitive element properties (those starting with _)
+        // Skip primitive element properties (those starting with _),
+        // unless the primitive has no value: then "_name" alone is the element
+        let value = item[propertyName];
         if (propertyName.startsWith('_')) {
+          const baseName = propertyName.substring(1);
+          if (item[baseName] !== undefined || value === null || typeof value !== 'object' || Array.isArray(value)) {
+            continue;
+          }
+          const elementTypeInfo = modelProvider && parentTypeInfo
+            ? await modelProvider.getElementType(parentTypeInfo, baseName)
+            : undefined;
+          results.push(box(null, elementTypeInfo ? { ...elementTypeInfo, singleton: true } : undefined, value));
           continue;
         }
-        
-        const value = item[propertyName];
-        
+
         // Skip null/undefined values
         if (value === null || value === undefined) {
           continue;
@@ -58,8 +66,8 @@ export const evaluate: FunctionEvaluator = async (input, context, args, evaluato
           // Add each array element
           for (let i = 0; i < value.length; i++) {
             const elementValue = value[i];
-            if (elementValue !== null && elementValue !== undefined) {
-              const elementPrimitive = primitiveElement?.[i];
+            const elementPrimitive = primitiveElement?.[i] ?? undefined;
+            if ((elementValue !== null && elementValue !== undefined) || elementPrimitive) {
               // Make the type info singleton since it's a single element
               const singletonTypeInfo = elementTypeInfo ? { ...elementTypeInfo, singleton: true } : undefined;
               results.push(box(elementValue, singletonTypeInfo, elementPrimitive));

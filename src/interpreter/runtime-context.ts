@@ -1,6 +1,7 @@
 import { Errors } from '../errors';
 import type { RuntimeContext } from '../types';
 import { box } from './boxing';
+import { maybeParseTemporal } from './navigator';
 
 // Temporal creators used for deterministic caches
 import { createDateTime, createDate, createTime } from '../complex-types/temporal';
@@ -9,6 +10,7 @@ export interface BootstrapOptions {
   modelProvider?: import('../types').ModelProvider;
   variables?: Record<string, unknown>;
   now?: Date; // provide deterministic time for tests
+  inputType?: import('../types').TypeInfo; // declared type of each input item
 }
 
 /**
@@ -203,7 +205,7 @@ export class RuntimeContextManager {
     rawInput: unknown | unknown[],
     options: BootstrapOptions = {}
   ): Promise<{ context: RuntimeContext; input: any[] }> {
-    const { modelProvider, variables, now } = options;
+    const { modelProvider, variables, now, inputType } = options;
 
     // Normalize input to array
     const inputArray = Array.isArray(rawInput)
@@ -225,6 +227,11 @@ export class RuntimeContextManager {
           ) {
             const ti = await modelProvider.getType((item as any).resourceType);
             return ti ? box(item, ti) : item;
+          }
+          // A declared inputType types the item itself, also a FHIR primitive ('2020' as dateTime)
+          if (inputType && item !== null && item !== undefined) {
+            const typeInfo = { ...inputType, singleton: true };
+            return box(await maybeParseTemporal(item, typeInfo, modelProvider), typeInfo);
           }
           return item;
         })

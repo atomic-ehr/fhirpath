@@ -147,7 +147,7 @@ describe('hasValue() function', () => {
       expect(result).toEqual([]);
     });
 
-    it('should return empty for _birthDate with extensions but no actual value', async () => {
+    it('should return false for _birthDate with extensions but no actual value', async () => {
       // FHIR scenario where _birthDate exists with extensions but birthDate value is omitted
       const input = {
         resourceType: 'Patient',
@@ -163,7 +163,8 @@ describe('hasValue() function', () => {
         // Note: birthDate itself is missing - only _birthDate with extensions exists
       };
       const result = await evaluate('birthDate.hasValue()', { input });
-      expect(result).toEqual([]); // No actual primitive value, only extensions
+      // FHIR build: 'true if that primitive has a value (as opposed to ... just having extensions) and false if not'
+      expect(result).toEqual([false]);
     });
 
     it('should return true when both birthDate and _birthDate exist', async () => {

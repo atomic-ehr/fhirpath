@@ -27,6 +27,11 @@ import { DiagnosticSeverity } from './types';
 import { FHIRPathError, ErrorCodes } from './errors';
 import { toTemporalString } from './complex-types/temporal';
 
+// A FHIR primitive element present only with id/extensions: boxed null with its "_name" element
+function isPrimitiveWithoutValue(v: FHIRPathValue): boolean {
+  return (v.value === null || v.value === undefined) && v.primitiveElement != null;
+}
+
 /**
  * Runtime context manager that provides efficient prototype-based context operations
  * for both interpreter and compiler.
@@ -162,6 +167,7 @@ export class Interpreter {
       modelProvider: options.modelProvider ?? this.modelProvider,
       variables: options.variables,
       now: options.now,
+      inputType: options.inputType,
     });
 
     // Evaluate using analyzed AST and BOXED input
@@ -349,9 +355,12 @@ export class Interpreter {
     parentTypeInfo?: TypeInfo
   ): Promise<FHIRPathValue[]> {
     const results: FHIRPathValue[] = [];
-    if (name in (item as any)) {
-      const value = (item as any)[name];
-      const primitiveElement = getPrimitiveElement(item as Record<string, unknown>, name);
+    // A FHIR primitive may be present only as "_name" (extensions, no value): it is still an element.
+    const primitiveElement = getPrimitiveElement(item as Record<string, unknown>, name);
+    if (name in (item as any) || (primitiveElement !== undefined && primitiveElement !== null)) {
+      const value = name in (item as any)
+        ? (item as any)[name]
+        : (Array.isArray(primitiveElement) ? primitiveElement.map(() => null) : null);
 
       // Determine if this is a FHIR primitive - if parent is a FHIR resource and value is primitive
       const isFHIRPrimitive = parentTypeInfo &&
@@ -370,7 +379,10 @@ export class Interpreter {
           }
         }
 
-        for (const v of value) {
+        for (let i = 0; i < value.length; i++) {
+          const v = value[i];
+          // "_given": [...] runs parallel to "given": [...]
+          const itemElement = Array.isArray(primitiveElement) ? (primitiveElement[i] ?? undefined) : undefined;
           if (
             v && typeof v === 'object' && 'resourceType' in (v as any) && typeof (v as any).resourceType === 'string'
           ) {
@@ -379,7 +391,7 @@ export class Interpreter {
             results.push(boxed);
           } else {
             const val = await maybeParseTemporal(v, elementTypeInfo, context.modelProvider);
-            results.push(box(val, elementTypeInfo, primitiveElement));
+            results.push(box(val, elementTypeInfo, itemElement));
           }
         }
       } else if (value !== null && value !== undefined) {
@@ -401,6 +413,13 @@ export class Interpreter {
           const val = await maybeParseTemporal(value, typeInfo, context.modelProvider);
           results.push(box(val, typeInfo, primitiveElement));
         }
+      } else if (primitiveElement && typeof primitiveElement === 'object' && !Array.isArray(primitiveElement)) {
+        // Present without a value: the item carries only its id/extensions
+        let typeInfo = nodeTypeInfo;
+        if (typeInfo && typeInfo.type === 'Boolean' && parentTypeInfo?.type && !parentTypeInfo.type.startsWith('System.')) {
+          typeInfo = { ...typeInfo, type: 'boolean' as any };
+        }
+        results.push(box(null, typeInfo, primitiveElement));
       }
     }
     return results;
@@ -744,6 +763,11 @@ export class Interpreter {
     };
 
     const signature = pickSignature();
+
+    // A FHIR primitive without a value (only id/extensions) gives nothing to a function that needs a value
+    if (signature && signature.input.type !== 'Any' && input.some(isPrimitiveWithoutValue)) {
+      input = input.filter((v) => !isPrimitiveWithoutValue(v));
+    }
 
     // Memoized evaluator to avoid duplicate evaluation of arguments
     // Only memoize when both input and context references are identical to this call's input/context.

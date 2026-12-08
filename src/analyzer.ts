@@ -1045,11 +1045,18 @@ export class Analyzer {
       }
     }
 
-    // Type cast changes the type
-    const targetType: TypeInfo = {
+    // Type cast changes the type. A FHIR type name (dateTime, code) is resolved by the model
+    // provider so that functions requiring a System type accept it (FHIR.dateTime -> DateTime).
+    let targetType: TypeInfo = {
       type: node.targetType as TypeName,
       singleton: exprResult.type.singleton
     };
+    if (context.modelProvider && !node.targetType.includes('.')) {
+      const resolved = await context.modelProvider.getType(node.targetType);
+      if (resolved) {
+        targetType = { ...resolved, singleton: exprResult.type.singleton };
+      }
+    }
 
     return {
       type: targetType,

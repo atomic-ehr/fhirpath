@@ -166,8 +166,8 @@
           ]
         }
       },
-      "expected": [],
-      "note": "FHIR primitive with only extensions (_birthDate) but no actual value should return empty",
+      "expected": [false],
+      "note": "FHIR primitive with only extensions (_birthDate) and no value: FHIR build fhirpath.html hasValue(): 'return true if that primitive has a value (as opposed to not having a value and just having extensions) and false if not'",
       "tags": ["function", "existence", "hasValue", "fhir", "primitive", "extension", "edge-case"]
     },
     {
