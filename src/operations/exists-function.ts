@@ -3,6 +3,7 @@ import { Errors } from '../errors';
 import { RuntimeContextManager } from '../interpreter/runtime-context';
 import { type FunctionEvaluator } from '../types';
 import { box, unbox } from '../interpreter/boxing';
+import { booleanOperand } from './boolean-operand';
 
 export const evaluate: FunctionEvaluator = async (input, context, args, evaluator) => {
   // No arguments - just check if input is not empty
@@ -28,12 +29,9 @@ export const evaluate: FunctionEvaluator = async (input, context, args, evaluato
     // Evaluate condition with temporary context
     const condResult = await evaluator(condition, [boxedItem], tempContext);
     
-    // Return true if any item matches
-    if (condResult.value.length > 0) {
-      const resultValue = unbox(condResult.value[0]!);
-      if (resultValue === true) {
-        return { value: [box(true, { type: 'Boolean', singleton: true })], context };
-      }
+    // exists(criteria) is where(criteria).exists(): the criteria is evaluated as ONE Boolean
+    if (booleanOperand(condResult.value, 'exists criteria') === true) {
+      return { value: [box(true, { type: 'Boolean', singleton: true })], context };
     }
   }
 

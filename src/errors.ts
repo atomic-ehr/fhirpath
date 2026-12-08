@@ -87,6 +87,11 @@ export const Errors = {
     return new FHIRPathError(ErrorCodes.SINGLETON_REQUIRED, `${funcName} requires a single item, but collection has ${actualCount} items`, location);
   },
   
+  /** Several items where one is expected; keeps the wording of invalidOperation(), with the singleton code. */
+  singletonOperation(details: string, location?: Range): FHIRPathError {
+    return new FHIRPathError(ErrorCodes.SINGLETON_REQUIRED, `Invalid operation: ${details}`, location);
+  },
+
   stringSingletonRequired(funcName: string, actualCount: number, location?: Range): FHIRPathError {
     return new FHIRPathError(ErrorCodes.SINGLETON_REQUIRED, `${funcName} can only be used on a single string, but collection has ${actualCount} items`, location);
   },

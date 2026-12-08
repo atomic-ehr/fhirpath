@@ -35,7 +35,6 @@ export const evaluate: OperationEvaluator = async (input, context, left, right) 
 export const andOperator: OperatorDefinition & { evaluate: OperationEvaluator } = {
   symbol: 'and',
   name: 'and',
-  checksSingletonAtRuntime: true,
   doesNotPropagateEmpty: true,  // Three-valued logic: false and empty = false
   category: ['logical'],
   precedence: PRECEDENCE.AND,

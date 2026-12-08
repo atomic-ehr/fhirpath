@@ -21,7 +21,7 @@ export const evaluate: FunctionEvaluator = async (input, context, args, evaluato
 
   // If input collection contains multiple items, signal an error
   if (input.length > 1) {
-    throw Errors.invalidOperation('contains can only be applied to a single string');
+    throw Errors.singletonOperation('contains can only be applied to a single string');
   }
 
   // Input must be a string
@@ -46,7 +46,7 @@ export const evaluate: FunctionEvaluator = async (input, context, args, evaluato
   
   // Substring must be a single string
   if (substringResult.value.length > 1) {
-    throw Errors.invalidOperation('contains substring argument must evaluate to a single value');
+    throw Errors.singletonOperation('contains substring argument must evaluate to a single value');
   }
   
   const boxedSubstring = substringResult.value[0];

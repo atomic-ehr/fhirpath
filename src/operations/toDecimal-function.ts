@@ -10,7 +10,7 @@ export const evaluate: FunctionEvaluator = async (input, context, args, evaluato
   
   // If input contains multiple items, signal an error
   if (input.length > 1) {
-    throw Errors.invalidOperation('toDecimal can only be applied to a singleton');
+    throw Errors.singletonOperation('toDecimal can only be applied to a singleton');
   }
   
   // toDecimal() takes no arguments

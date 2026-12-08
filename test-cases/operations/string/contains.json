@@ -171,7 +171,7 @@
       "expected": [],
       "error": {
         "type": "EvaluationError",
-        "phase": "analyze",
+        "phase": "evaluate",
         "code": "FP2003"
       },
       "tags": [

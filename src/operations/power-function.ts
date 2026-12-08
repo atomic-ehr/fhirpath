@@ -36,7 +36,7 @@ export const evaluate: FunctionEvaluator = async (input, context, args, evaluato
     return { value: [], context };
   }
   if (exponentResult.value.length > 1) {
-    throw Errors.invalidOperation('power exponent must be a single value');
+    throw Errors.singletonOperation('power exponent must be a single value');
   }
 
   const boxedExponent = exponentResult.value[0];

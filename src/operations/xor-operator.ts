@@ -19,7 +19,6 @@ export const evaluate: OperationEvaluator = async (input, context, left, right) 
 export const xorOperator: OperatorDefinition & { evaluate: OperationEvaluator } = {
   symbol: 'xor',
   name: 'xor',
-  checksSingletonAtRuntime: true,
   doesNotPropagateEmpty: true,  // an empty operand gives empty, but the other operand is still checked
   category: ['logical'],
   precedence: PRECEDENCE.XOR,

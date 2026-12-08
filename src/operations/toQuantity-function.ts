@@ -117,7 +117,7 @@ export const evaluate: FunctionEvaluator = async (input, context, args, evaluato
     // Evaluate the argument to get the unit string
     const unitResult = await evaluator(unitArg, input, context);
     if (unitResult.value.length !== 1) {
-      throw Errors.invalidOperation('toQuantity: unit parameter must be a single string value');
+      throw (unitResult.value.length > 1 ? Errors.singletonOperation : Errors.invalidOperation)('toQuantity: unit parameter must be a single string value');
     }
     
     const unitValue = unitResult.value[0];

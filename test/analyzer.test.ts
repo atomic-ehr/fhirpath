@@ -113,8 +113,9 @@ describe("Analyzer", () => {
       // With dynamic condition, both branches should be analyzed
       expect(result.diagnostics).toHaveLength(1);
       expect(result.diagnostics[0]).toMatchObject({
-        code: ErrorCodes.SINGLETON_REQUIRED,
-        message: expect.stringContaining("toString expects a singleton value"),
+        severity: DiagnosticSeverity.Warning,
+        code: ErrorCodes.COLLECTION_AS_SINGLETON,
+        message: expect.stringContaining("The input of toString() is a collection (Integer[])"),
       });
     });
 
@@ -518,11 +519,12 @@ describe("Analyzer", () => {
         modelProvider,
       });
 
-      // given is a list of strings, use is a code - can't add them
+      // given is 0..*: fine when a name has one given, an error at evaluation when it has several
       expect(result.diagnostics).toHaveLength(1);
       expect(result.diagnostics[0]).toMatchObject({
-        severity: DiagnosticSeverity.Error,
-        code: ErrorCodes.OPERATOR_TYPE_MISMATCH,
+        severity: DiagnosticSeverity.Warning,
+        code: ErrorCodes.COLLECTION_AS_SINGLETON,
+        message: expect.stringContaining("The left operand of '+' is a collection"),
       });
     });
 

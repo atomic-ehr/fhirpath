@@ -10,13 +10,13 @@ export const evaluate: OperationEvaluator = async (input, context, left, right) 
   // Check for multiple items in left operand
   if (left.length > 1) {
     const { Errors } = await import('../errors');
-    throw Errors.invalidOperation('& operator requires singleton operands, left operand contains multiple items');
+    throw Errors.singletonOperation('& operator requires singleton operands, left operand contains multiple items');
   }
   
   // Check for multiple items in right operand
   if (right.length > 1) {
     const { Errors } = await import('../errors');
-    throw Errors.invalidOperation('& operator requires singleton operands, right operand contains multiple items');
+    throw Errors.singletonOperation('& operator requires singleton operands, right operand contains multiple items');
   }
   
   const leftStr = left.length === 0 ? '' : String(unbox(left[0]));

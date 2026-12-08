@@ -42,7 +42,7 @@ export const evaluate: FunctionEvaluator = async (input, context, args, evaluato
   // several items are an error, empty counts as false, one item that is not a Boolean is true
   // - iif(0, 'true', 'false') returns 'true'
   if (condResult.value.length > 1) {
-    throw Errors.invalidOperation('iif condition must be a single boolean value');
+    throw Errors.singletonOperation('iif condition must be a single boolean value');
   }
   const condition = booleanOperand(condResult.value, 'the criterion of iif()');
 

@@ -15,7 +15,7 @@ export const evaluate: FunctionEvaluator = async (input, context, args, evaluato
 
   // If input has multiple items, signal an error
   if (input.length > 1) {
-    throw Errors.invalidOperation('toString can only be used on single values');
+    throw Errors.singletonOperation('toString can only be used on single values');
   }
 
   const boxedInputValue = input[0];

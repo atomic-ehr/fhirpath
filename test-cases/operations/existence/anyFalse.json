@@ -52,7 +52,7 @@
     },
     {
       "name": "anyFalse - spec example with Observation",
-      "expression": "Observation.select(component.value.value > 90).anyFalse()",
+      "expression": "Observation.component.select(value.value > 90).anyFalse()",
       "input": {
         "resourceType": "Observation",
         "component": [
@@ -68,7 +68,7 @@
     },
     {
       "name": "anyFalse - spec example with all values above threshold",
-      "expression": "Observation.select(component.value.value > 90).anyFalse()",
+      "expression": "Observation.component.select(value.value > 90).anyFalse()",
       "input": {
         "resourceType": "Observation",
         "component": [

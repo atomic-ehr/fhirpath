@@ -2,6 +2,7 @@ import type { FunctionDefinition, FunctionEvaluator, ASTNode, RuntimeContext, No
 import type { FHIRPathValue } from '../interpreter/boxing';
 import { NodeType, isIdentifierNode } from '../types';
 import { box } from '../interpreter/boxing';
+import { Errors } from '../errors';
 import { evaluate as isOperatorEvaluate } from './is-operator';
 
 const isEvaluator: FunctionEvaluator = async (
@@ -41,6 +42,11 @@ const isEvaluator: FunctionEvaluator = async (
     throw new Error(`is() requires a type name as argument, got ${typeArg.type}`);
   }
   
+  // "If the input collections contains more than one item, the evaluator will throw an error."
+  if (input.length > 1) {
+    throw Errors.singletonRequired('is', input.length);
+  }
+
   // Use the is operator implementation with the type name
   return isOperatorEvaluate(input, context, input, [typeName]);
 };

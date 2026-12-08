@@ -16,7 +16,7 @@ import type {
 import { NodeType } from './types';
 import { Registry } from './registry';
 import * as operations from './operations';
-import type { EvaluationResult, FunctionEvaluator, NodeEvaluator, OperationEvaluator, RuntimeContext, TypeInfo } from './types';
+import type { EvaluationResult, FunctionEvaluator, NodeEvaluator, OperationEvaluator, OperatorDefinition, RuntimeContext, TypeInfo } from './types';
 import { createQuantity } from './complex-types/quantity-value';
 import { box, unbox, ensureBoxed, type FHIRPathValue } from './interpreter/boxing';
 import { Errors } from './errors';
@@ -490,6 +490,7 @@ export class Interpreter {
         // Now apply the is operator with the full type name
         const evaluator = this.operationEvaluators.get('is');
         if (evaluator) {
+          this.requireSingleItem('is', exprResult.value);
           return await evaluator(input, context, exprResult.value, [typeName]);
         }
       }
@@ -540,8 +541,9 @@ export class Interpreter {
         throw new Error('is operator requires a type name as right operand');
       }
 
-      const evaluator = this.operationEvaluators.get('is');
+      const evaluator = this.operationEvaluators.get(operator);
       if (evaluator) {
+        this.requireSingleItem(operator, leftResult.value);
         return await evaluator(input, context, leftResult.value, [typeName]);
       }
     }
@@ -619,11 +621,36 @@ export class Interpreter {
         }
       }
 
+      this.requireSingletonOperands(operator, operatorDef, leftResult.value, rightResult.value);
       return await evaluator(input, context, leftResult.value, rightResult.value);
     }
 
     // If no evaluator found, throw error
     throw Errors.noEvaluatorFound('binary operator', operator);
+  }
+
+  /**
+   * An operator whose every signature takes ONE item on a side ends the evaluation with an error when
+   * that side has several ("Singleton Evaluation of Collections"; Math: "If there is more than one item
+   * ... the evaluation of the expression will end and signal an error"; Comparison: "the evaluator will
+   * throw an error if either collection has more than one item"). Empty operands are handled before.
+   */
+  private requireSingletonOperands(
+    operator: string,
+    operatorDef: OperatorDefinition | undefined,
+    left: FHIRPathValue[],
+    right: FHIRPathValue[]
+  ): void {
+    const signatures = operatorDef?.signatures ?? [];
+    if (signatures.length === 0) {
+      return;
+    }
+    if (left.length > 1 && signatures.every(s => s.left.singleton === true)) {
+      throw Errors.singletonRequired(`left operand of '${operator}'`, left.length);
+    }
+    if (right.length > 1 && signatures.every(s => s.right.singleton === true)) {
+      throw Errors.singletonRequired(`right operand of '${operator}'`, right.length);
+    }
   }
 
   // Unary operator evaluator
@@ -642,6 +669,10 @@ export class Interpreter {
     }
 
     if (evaluator) {
+      // "The unary operators support a single item input operand"
+      if (operandResult.value.length > 1) {
+        throw Errors.singletonRequired(`operand of unary '${operator}'`, operandResult.value.length);
+      }
       return await evaluator(input, context, operandResult.value);
     }
 
@@ -787,6 +818,15 @@ export class Interpreter {
     return { value: [], context };
   }
 
+  /**
+   * is / as: "If the input collections contains more than one item, the evaluator will throw an error."
+   */
+  private requireSingleItem(operator: string, left: FHIRPathValue[]): void {
+    if (left.length > 1) {
+      throw Errors.singletonRequired(`left operand of '${operator}'`, left.length);
+    }
+  }
+
   // Type membership test (is operator)
   private async evaluateMembershipTest(node: ASTNode, input: FHIRPathValue[], context: RuntimeContext): Promise<EvaluationResult> {
     const test = node as MembershipTestNode;
@@ -795,6 +835,7 @@ export class Interpreter {
     // Use the is-operator implementation for consistency
     const isOperator = this.operationEvaluators.get('is');
     if (isOperator) {
+      this.requireSingleItem('is', exprResult.value);
       return isOperator(input, context, exprResult.value, [test.targetType]);
     }
 
@@ -810,6 +851,7 @@ export class Interpreter {
     // Use the as-operator implementation for consistency
     const asOperator = this.operationEvaluators.get('as');
     if (asOperator) {
+      this.requireSingleItem('as', exprResult.value);
       return asOperator(input, context, exprResult.value, [cast.targetType]);
     }
 

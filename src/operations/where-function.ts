@@ -2,6 +2,7 @@ import type { FunctionDefinition, ASTNode } from '../types';
 import { RuntimeContextManager } from '../interpreter/runtime-context';
 import { type FunctionEvaluator } from '../types';
 import { unbox } from '../interpreter/boxing';
+import { booleanOperand } from './boolean-operand';
 
 export const evaluate: FunctionEvaluator = async (input, context, args, evaluator) => {
   // If no condition provided, return input as-is
@@ -33,12 +34,10 @@ export const evaluate: FunctionEvaluator = async (input, context, args, evaluato
     // We pass [boxedItem] which becomes the implicit context for functions
     const condResult = await evaluator(condition, [boxedItem], tempContext);
     
-    // Include item if condition is true (unbox the boolean result)
-    if (condResult.value.length > 0) {
-      const condValue = unbox(condResult.value[0]!);
-      if (condValue === true) {
-        results.push(boxedItem);
-      }
+    // "If the result of evaluating the condition is other than a single boolean value, the evaluation
+    // will end and signal an error ..., consistent with singleton evaluation of collections behavior."
+    if (booleanOperand(condResult.value, 'where criteria') === true) {
+      results.push(boxedItem);
     }
   }
 

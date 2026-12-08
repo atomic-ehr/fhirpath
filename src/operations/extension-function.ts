@@ -17,7 +17,7 @@ const extensionEvaluator: FunctionEvaluator = async (
   // Evaluate the URL argument
   const urlResult = await evaluator(args[0]!, input, context);
   if (urlResult.value.length !== 1) {
-    throw Errors.invalidOperation('extension() URL argument must be a single value');
+    throw (urlResult.value.length > 1 ? Errors.singletonOperation : Errors.invalidOperation)('extension() URL argument must be a single value');
   }
   
   const firstValue = urlResult.value[0];

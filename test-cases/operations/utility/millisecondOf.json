@@ -79,7 +79,7 @@
       "input": [{}],
       "error": {
         "type": "Error",
-        "code": "FP3006"
+        "code": "FP2003"
       }
     },
     {

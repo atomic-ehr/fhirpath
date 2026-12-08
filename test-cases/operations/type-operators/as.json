@@ -472,17 +472,12 @@
           "status": "final"
         }
       ],
-      "expected": [
-        {
-          "resourceType": "Patient",
-          "id": "p1"
-        },
-        {
-          "resourceType": "Observation",
-          "id": "o1",
-          "status": "final"
-        }
-      ],
+      "expected": [],
+      "error": {
+        "type": "EvaluationError",
+        "code": "FP2003",
+        "phase": "evaluate"
+      },
       "tags": [
         "operator",
         "type",

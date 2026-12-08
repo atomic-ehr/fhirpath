@@ -268,10 +268,9 @@ export class Analyzer {
     // Check operator signatures for type compatibility
     if (operatorDef.signatures && operatorDef.signatures.length > 0) {
       let matchingSignature = matchOperatorSignature(leftResult.type, rightResult.type, operatorDef) || null;
-      if (!matchingSignature && operatorDef.checksSingletonAtRuntime
-          && leftResult.type.type !== 'Any' && rightResult.type.type !== 'Any') {
+      if (!matchingSignature && leftResult.type.type !== 'Any' && rightResult.type.type !== 'Any') {
         // An operand typed as a collection (0..*) where one item is expected is valid whenever it holds
-        // one item, and the operator signals an error itself when it holds several. So: a warning.
+        // one item, and the evaluation ends with an error when it holds several. So: a warning.
         matchingSignature = matchOperatorSignature(
           { ...leftResult.type, singleton: true },
           { ...rightResult.type, singleton: true },
@@ -279,7 +278,7 @@ export class Analyzer {
         ) || null;
         if (matchingSignature) {
           for (const [side, type] of [['left', leftResult.type], ['right', rightResult.type]] as const) {
-            if (!type.singleton) {
+            if (!type.singleton && matchingSignature[side].singleton) {
               diagnostics.push(this.createWarning(
                 node,
                 `The ${side} operand of '${node.operator}' is a collection (${type.type}[]): evaluation ends with an error if it has more than one item`,
@@ -546,6 +545,25 @@ export class Analyzer {
         funcDef,
         this.resourceTypesCache ?? undefined
       ) || null;
+
+      if (!match && !actualInput.singleton && !isEmptyCollection(actualInput) && actualInput.type !== 'Any') {
+        // An input typed as a collection (0..*) where one item is expected is valid whenever it holds
+        // one item, and the function ends the evaluation with an error when it holds several: a warning.
+        match = matchFunctionSignature(
+          { ...actualInput, singleton: true },
+          argTypes,
+          funcDef,
+          this.resourceTypesCache ?? undefined
+        ) || null;
+        if (match) {
+          const actualTypeName = actualInput.name || actualInput.type;
+          diagnostics.push(this.createWarning(
+            node,
+            `The input of ${functionName}() is a collection (${actualTypeName}[]): evaluation ends with an error if it has more than one item`,
+            ErrorCodes.COLLECTION_AS_SINGLETON
+          ));
+        }
+      }
 
       if (!match) {
         const inputIsEmpty = isEmptyCollection(actualInput);

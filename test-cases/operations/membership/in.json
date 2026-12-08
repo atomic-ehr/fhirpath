@@ -230,8 +230,8 @@
       "expected": [],
       "error": {
         "type": "EvaluationError",
-        "message": "Operator 'in' cannot be applied to types.*String",
-        "phase": "analyze"
+        "code": "FP2003",
+        "phase": "evaluate"
       },
       "tags": [
         "in",

@@ -222,11 +222,12 @@ describe('Boolean operand: one item that is not a Boolean evaluates to true', ()
       });
     });
 
-    it('other operators still reject a collection operand at analysis', async () => {
+    it('every other operator that takes one item does the same: a warning at analysis, an error at evaluation', async () => {
       const analysis = await analyze("(1 | 2) + 1");
-      expect(analysis.diagnostics.map(d => [d.severity, d.message])).toEqual([
-        [DiagnosticSeverity.Error, "Operator '+' cannot be applied to types Integer[] and Integer"],
+      expect(analysis.diagnostics.map(d => [d.severity, d.code, d.message])).toEqual([
+        [DiagnosticSeverity.Warning, 'FP7003', "The left operand of '+' is a collection (Integer[]): evaluation ends with an error if it has more than one item"],
       ]);
+      await expect(evaluate("(1 | 2) + 1")).rejects.toMatchObject({ code: 'FP2003' });
     });
   });
 });

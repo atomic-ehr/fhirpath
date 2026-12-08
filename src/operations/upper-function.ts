@@ -10,7 +10,7 @@ export const evaluate: FunctionEvaluator = async (input, context, args, evaluato
   
   // If input contains multiple items, signal an error
   if (input.length > 1) {
-    throw Errors.invalidOperation('upper can only be applied to a singleton string');
+    throw Errors.singletonOperation('upper can only be applied to a singleton string');
   }
   
   const boxedInputValue = input[0];

@@ -37,7 +37,6 @@ export const impliesOperator: OperatorDefinition & { evaluate: OperationEvaluato
   category: ['logical'],
   precedence: PRECEDENCE.IMPLIES,
   associativity: 'right',
-  checksSingletonAtRuntime: true,
   doesNotPropagateEmpty: true,  // Implies has special empty handling rules
   description: 'If the left operand evaluates to true, returns the boolean evaluation of the right operand. If the left operand evaluates to false, returns true. Otherwise, returns true if the right operand evaluates to true, and empty ({ }) otherwise',
   examples: [

@@ -36,7 +36,7 @@ export const evaluate: FunctionEvaluator = async (input, context, args, evaluato
     return { value: [], context };
   }
   if (baseResult.value.length > 1) {
-    throw Errors.invalidOperation('log base must be a single value');
+    throw Errors.singletonOperation('log base must be a single value');
   }
 
   const boxedBase = baseResult.value[0];

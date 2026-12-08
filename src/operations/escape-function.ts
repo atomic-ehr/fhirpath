@@ -62,7 +62,7 @@ export const evaluate: FunctionEvaluator = async (input, context, args, evaluato
     return { value: [], context };
   }
   if (targetResult.value.length > 1) {
-    throw Errors.invalidOperation('escape target must be a single value');
+    throw Errors.singletonOperation('escape target must be a single value');
   }
 
   const boxedTarget = targetResult.value[0];

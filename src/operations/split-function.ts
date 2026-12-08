@@ -10,7 +10,7 @@ export const evaluate: FunctionEvaluator = async (input, context, args, evaluato
 
   // Validate singleton input
   if (input.length !== 1) {
-    throw Errors.invalidOperation('split requires a singleton input');
+    throw (input.length > 1 ? Errors.singletonOperation : Errors.invalidOperation)('split requires a singleton input');
   }
 
   const boxedInputValue = input[0];
@@ -38,7 +38,7 @@ export const evaluate: FunctionEvaluator = async (input, context, args, evaluato
   const separatorResult = await evaluator(separatorArg, input, context);
   
   if (separatorResult.value.length !== 1) {
-    throw Errors.invalidOperation('split separator must be a singleton');
+    throw (separatorResult.value.length > 1 ? Errors.singletonOperation : Errors.invalidOperation)('split separator must be a singleton');
   }
   
   const boxedSeparator = separatorResult.value[0];

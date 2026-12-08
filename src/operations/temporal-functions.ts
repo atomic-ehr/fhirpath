@@ -2,6 +2,7 @@
 import type { FunctionDefinition } from '../types';
 import type { FunctionEvaluator } from '../types';
 import { box } from '../interpreter/boxing';
+import { Errors } from '../errors';
 import { createDate, createDateTime, createTime, isFHIRDate, isFHIRDateTime, isFHIRTime } from '../complex-types/temporal';
 
 // ============================================================================
@@ -153,6 +154,9 @@ export const toDateEvaluator: FunctionEvaluator = async (input, context, args) =
   if (input.length === 0) {
     return { value: [], context };
   }
+  if (input.length > 1) {
+    throw Errors.singletonRequired('toDate', input.length);
+  }
   
   const boxedItem = input[0];
   if (!boxedItem) {
@@ -221,6 +225,9 @@ export const toDateFunction: FunctionDefinition & { evaluate: typeof toDateEvalu
 export const toDateTimeEvaluator: FunctionEvaluator = async (input, context, args) => {
   if (input.length === 0) {
     return { value: [], context };
+  }
+  if (input.length > 1) {
+    throw Errors.singletonRequired('toDateTime', input.length);
   }
   
   const boxedItem = input[0];
@@ -308,6 +315,9 @@ export const toTimeEvaluator: FunctionEvaluator = async (input, context, args) =
   if (input.length === 0) {
     return { value: [], context };
   }
+  if (input.length > 1) {
+    throw Errors.singletonRequired('toTime', input.length);
+  }
   
   const boxedItem = input[0];
   if (!boxedItem) {
@@ -381,6 +391,9 @@ export const convertsToDateEvaluator: FunctionEvaluator = async (input, context,
   if (input.length === 0) {
     return { value: [], context };
   }
+  if (input.length > 1) {
+    throw Errors.singletonRequired('convertsToDate', input.length);
+  }
   
   const boxedItem = input[0];
   if (!boxedItem) {
@@ -441,6 +454,9 @@ export const convertsToDateTimeEvaluator: FunctionEvaluator = async (input, cont
   if (input.length === 0) {
     return { value: [], context };
   }
+  if (input.length > 1) {
+    throw Errors.singletonRequired('convertsToDateTime', input.length);
+  }
   
   const boxedItem = input[0];
   if (!boxedItem) {
@@ -500,6 +516,9 @@ export const convertsToDateTimeFunction: FunctionDefinition & { evaluate: typeof
 export const convertsToTimeEvaluator: FunctionEvaluator = async (input, context, args) => {
   if (input.length === 0) {
     return { value: [], context };
+  }
+  if (input.length > 1) {
+    throw Errors.singletonRequired('convertsToTime', input.length);
   }
   
   const boxedItem = input[0];

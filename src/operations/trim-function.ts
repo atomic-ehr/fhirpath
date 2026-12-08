@@ -15,7 +15,7 @@ export const evaluate: FunctionEvaluator = async (input, context, args, evaluato
 
   // If input collection contains multiple items, signal an error
   if (input.length > 1) {
-    throw Errors.invalidOperation('trim can only be applied to a single string');
+    throw Errors.singletonOperation('trim can only be applied to a single string');
   }
 
   // Input must be a string

@@ -21,7 +21,7 @@ export const evaluate: FunctionEvaluator = async (input, context, args, evaluato
   
   // Validate that num is a singleton integer
   if (numResult.value.length !== 1) {
-    throw Errors.invalidOperation('take argument must be a single value');
+    throw (numResult.value.length > 1 ? Errors.singletonOperation : Errors.invalidOperation)('take argument must be a single value');
   }
   
   const boxedNum = numResult.value[0];

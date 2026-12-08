@@ -16,7 +16,7 @@ export const evaluate: FunctionEvaluator = async (input, context, args, evaluato
 
   // If input has multiple items, signal an error
   if (input.length > 1) {
-    throw Errors.invalidOperation('replace can only be used on a single string value');
+    throw Errors.singletonOperation('replace can only be used on a single string value');
   }
 
   const boxedInput = input[0];
@@ -45,7 +45,7 @@ export const evaluate: FunctionEvaluator = async (input, context, args, evaluato
 
   // Pattern must be single string
   if (patternResult.value.length > 1) {
-    throw Errors.invalidOperation('replace pattern must be a single string value');
+    throw Errors.singletonOperation('replace pattern must be a single string value');
   }
 
   const boxedPattern = patternResult.value[0];
@@ -72,7 +72,7 @@ export const evaluate: FunctionEvaluator = async (input, context, args, evaluato
 
   // Substitution must be single string
   if (substitutionResult.value.length > 1) {
-    throw Errors.invalidOperation('replace substitution must be a single string value');
+    throw Errors.singletonOperation('replace substitution must be a single string value');
   }
 
   const boxedSubstitution = substitutionResult.value[0];

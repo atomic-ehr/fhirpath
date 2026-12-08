@@ -35,7 +35,7 @@ export const evaluate: FunctionEvaluator = async (input, context, args, evaluato
       return { value: [], context };
     }
     if (precisionResult.value.length > 1) {
-      throw Errors.invalidOperation('round precision must be a single value');
+      throw Errors.singletonOperation('round precision must be a single value');
     }
     const boxedPrecision = precisionResult.value[0];
     if (!boxedPrecision) {

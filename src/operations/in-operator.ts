@@ -12,7 +12,7 @@ export const evaluate: OperationEvaluator = async (input, context, left, right) 
   
   // Left must have single item
   if (left.length > 1) {
-    throw Errors.invalidOperation('in operator: left operand must be a single item');
+    throw Errors.singletonOperation('in operator: left operand must be a single item');
   }
   
   // If right is empty, result is false

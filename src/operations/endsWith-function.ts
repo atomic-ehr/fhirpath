@@ -43,7 +43,7 @@ export const evaluate: FunctionEvaluator = async (input, context, args, evaluato
   
   // Validate that suffix is a singleton string
   if (suffixResult.value.length !== 1) {
-    throw Errors.invalidOperation('endsWith suffix argument must be a single value');
+    throw (suffixResult.value.length > 1 ? Errors.singletonOperation : Errors.invalidOperation)('endsWith suffix argument must be a single value');
   }
   
   const boxedSuffix = suffixResult.value[0];

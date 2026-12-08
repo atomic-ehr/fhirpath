@@ -20,7 +20,7 @@ export const evaluate: FunctionEvaluator = async (input, context, args, evaluato
 
   // If input collection contains multiple items, signal an error
   if (input.length > 1) {
-    throw Errors.invalidOperation('startsWith can only be applied to a single string');
+    throw Errors.singletonOperation('startsWith can only be applied to a single string');
   }
 
   // Input must be a string
@@ -45,7 +45,7 @@ export const evaluate: FunctionEvaluator = async (input, context, args, evaluato
   
   // Prefix must be a single string
   if (prefixResult.value.length > 1) {
-    throw Errors.invalidOperation('startsWith prefix argument must evaluate to a single value');
+    throw Errors.singletonOperation('startsWith prefix argument must evaluate to a single value');
   }
   
   const boxedPrefix = prefixResult.value[0];

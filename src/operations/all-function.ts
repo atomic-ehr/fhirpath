@@ -2,6 +2,7 @@ import type { FunctionDefinition, FunctionEvaluator } from '../types';
 import { Errors } from '../errors';
 import { RuntimeContextManager } from '../interpreter/runtime-context';
 import { box, unbox } from '../interpreter/boxing';
+import { booleanOperand } from './boolean-operand';
 
 export const evaluate: FunctionEvaluator = async (input, context, args, evaluator) => {
   // all() requires exactly one argument (the criteria expression)
@@ -33,14 +34,8 @@ export const evaluate: FunctionEvaluator = async (input, context, args, evaluato
     // Evaluate the criteria expression with the current item as context
     const result = await evaluator(criteriaExpression, [boxedItem], tempContext);
     
-    // Check if the result is truthy
-    // If the result is empty or contains a falsy value, return false
-    if (result.value.length === 0) {
-      return { value: [box(false, { type: 'Boolean', singleton: true })], context };
-    }
-    
-    const resultValue = unbox(result.value[0]!);
-    if (resultValue !== true) {
+    // The criteria is evaluated as ONE Boolean (singleton evaluation of collections); empty is not true
+    if (booleanOperand(result.value, 'all criteria') !== true) {
       return { value: [box(false, { type: 'Boolean', singleton: true })], context };
     }
   }

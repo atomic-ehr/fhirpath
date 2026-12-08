@@ -10,7 +10,7 @@ export const evaluate: FunctionEvaluator = async (input, context, args, evaluato
   
   // If input contains multiple items, signal an error
   if (input.length > 1) {
-    throw Errors.invalidOperation('encode can only be applied to a singleton string');
+    throw Errors.singletonOperation('encode can only be applied to a singleton string');
   }
   
   const boxedInputValue = input[0];
@@ -43,7 +43,7 @@ export const evaluate: FunctionEvaluator = async (input, context, args, evaluato
   }
   
   if (formatResult.value.length > 1) {
-    throw Errors.invalidOperation('encode format must be a singleton string');
+    throw Errors.singletonOperation('encode format must be a singleton string');
   }
   
   const boxedFormat = formatResult.value[0];
