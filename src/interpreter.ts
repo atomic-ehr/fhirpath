@@ -20,6 +20,7 @@ import type { EvaluationResult, FunctionEvaluator, NodeEvaluator, OperationEvalu
 import { createQuantity } from './complex-types/quantity-value';
 import { box, unbox, ensureBoxed, type FHIRPathValue } from './interpreter/boxing';
 import { Errors } from './errors';
+import type { ResolveReference } from './operations/resolve-function';
 import { detectChoiceValues, getPrimitiveElement, maybeParseTemporal, reboxResource } from './interpreter/navigator';
 import { RuntimeContextManager } from './interpreter/runtime-context';
 import { Analyzer } from './analyzer';
@@ -140,6 +141,7 @@ export class Interpreter {
       modelProvider?: ModelProvider;
       now?: Date;
       includeMetadata?: boolean;
+      resolveReference?: ResolveReference;
     } = {}
   ): Promise<EvaluationResult['value']> {
     // Analyze expression first (ensures type info and diagnostics)
@@ -162,6 +164,7 @@ export class Interpreter {
       modelProvider: options.modelProvider ?? this.modelProvider,
       variables: options.variables,
       now: options.now,
+      resolveReference: options.resolveReference,
     });
 
     // Evaluate using analyzed AST and BOXED input

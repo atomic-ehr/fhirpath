@@ -9,6 +9,7 @@ export interface BootstrapOptions {
   modelProvider?: import('../types').ModelProvider;
   variables?: Record<string, unknown>;
   now?: Date; // provide deterministic time for tests
+  resolveReference?: import('../operations/resolve-function').ResolveReference;
 }
 
 /**
@@ -277,6 +278,9 @@ export class RuntimeContextManager {
     // Attach model provider to context
     if (modelProvider) {
       context.modelProvider = modelProvider;
+    }
+    if (options.resolveReference) {
+      context.resolveReference = options.resolveReference;
     }
 
     // Add user variables, boxing FHIR resources when modelProvider present

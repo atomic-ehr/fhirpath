@@ -333,6 +333,7 @@ export interface RuntimeContext {
   variables: Record<string, any>;
   currentNode?: ASTNode;
   modelProvider?: ModelProvider;
+  resolveReference?: import('./operations/resolve-function').ResolveReference;
 }
 
 // Evaluation result - everything is a collection of boxed values

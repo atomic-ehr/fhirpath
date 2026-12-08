@@ -3,6 +3,7 @@ import { Interpreter } from './interpreter';
 import { Analyzer } from './analyzer';
 import type { AnalysisResult, EvaluationResult, ModelProvider, TypeInfo } from './types';
 import { FHIRPathError, ErrorCodes } from './errors';
+import type { ResolveReference } from './operations/resolve-function';
 
 declare const __VERSION__: string;
 
@@ -12,6 +13,12 @@ export interface EvaluateOptions {
   modelProvider?: ModelProvider;
   inputType?: TypeInfo;
   includeMetadata?: boolean;
+  /**
+   * Called by resolve() for a reference the engine cannot resolve itself (anything but
+   * "#id" in %rootResource.contained and entries of a Bundle %rootResource). Return the
+   * target resource, or undefined when it does not resolve. Without it such items are ignored.
+   */
+  resolveReference?: ResolveReference;
 }
 
 export async function evaluate<T = any>(
@@ -25,7 +32,8 @@ export async function evaluate<T = any>(
       variables: options.variables,
       inputType: options.inputType,
       modelProvider: options.modelProvider,
-      includeMetadata: options.includeMetadata
+      includeMetadata: options.includeMetadata,
+      resolveReference: options.resolveReference,
     });
   } catch (error) {
     throw toFHIRPathError(error);
@@ -101,6 +109,7 @@ export type { InspectOptions, InspectResult, ASTMetadata } from './inspect';
 
 // Export error system
 export { FHIRPathError, Errors, ErrorCodes } from './errors';
+export type { ResolveReference, ResolveReferenceRequest } from './operations/resolve-function';
 
 // Export LSP support - completion provider and cursor nodes
 /**
