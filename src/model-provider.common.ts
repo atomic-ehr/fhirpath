@@ -340,13 +340,6 @@ export class FHIRModelProviderBase implements ModelProvider<FHIRModelContext> {
   }
   
   async getElementType( parentType: TypeInfo<FHIRModelContext>, propertyName: string): Promise<TypeInfo<FHIRModelContext> | undefined> {
-    if (!parentType.modelContext) {
-      // A FHIR type written by hand without its model context: complete it, or
-      // fail loudly (completeTypeInfo throws) instead of answering "no such element".
-      const completed = await this.completeTypeInfo(parentType);
-      if (completed === parentType) return undefined;
-      parentType = completed;
-    }
     const context = parentType.modelContext;
     if (!context) return undefined;
     

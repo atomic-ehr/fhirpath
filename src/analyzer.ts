@@ -26,7 +26,7 @@ import type { FunctionDefinition } from './types';
 import { registry } from './registry';
 import { matchOperatorSignature, matchFunctionSignature, resolveResultType } from './analyzer/type-compat';
 import { checkParamTypes, formatType, isEmptyCollection, isUnionType, getUnionChoices, validateUnionChoice } from './analyzer/utils';
-import { Errors, toDiagnostic, ErrorCodes } from './errors';
+import { Errors, toDiagnostic, ErrorCodes, FHIRPathError } from './errors';
 import { isCursorNode, CursorContext } from './parser/cursor-nodes';
 import type { AnyCursorNode } from './parser/cursor-nodes';
 import { Parser, type ParserOptions } from './parser';
@@ -94,13 +94,32 @@ export class Analyzer {
       throw Errors.invalidSyntax(parseResult.errors[0]!.message);
     }
 
+    // An inputType that names a model type without its model context (written by hand) is completed
+    // from the model provider once, here. Types met inside the expression are never "completed":
+    // `x as System.String` parses as `(x as System).String`.
+    let inputType = options.inputType;
+    let inputTypeError: Diagnostic | undefined;
+    if (inputType && options.modelProvider?.completeTypeInfo) {
+      try {
+        inputType = await options.modelProvider.completeTypeInfo(inputType);
+      } catch (e: unknown) {
+        if (!options.errorRecovery || !(e instanceof FHIRPathError)) {
+          throw e;
+        }
+        inputTypeError = toDiagnostic(e);
+      }
+    }
+
     const analyzer = new Analyzer(options.modelProvider);
     const result = await analyzer.analyze(
       parseResult.ast,
       options.variables,
-      options.inputType,
+      inputType,
       { cursorMode: !!parserOptions?.mode && parserOptions.mode === 'lsp' }
     );
+    if (inputTypeError) {
+      result.diagnostics.unshift(inputTypeError);
+    }
 
     return result;
   }

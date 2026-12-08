@@ -151,11 +151,17 @@ export class Interpreter {
       onTrace?: TraceSink;
     } = {}
   ): Promise<EvaluationResult['value']> {
+    const modelProvider = options.modelProvider ?? this.modelProvider;
+    // A hand-written inputType gets its model context here, or the evaluation fails loudly (FP4001)
+    const inputType = options.inputType && modelProvider?.completeTypeInfo
+      ? await modelProvider.completeTypeInfo(options.inputType)
+      : options.inputType;
+
     // Analyze expression first (ensures type info and diagnostics)
     const analysis = await Analyzer.analyzeExpression(expression, {
       variables: options.variables,
-      modelProvider: options.modelProvider ?? this.modelProvider,
-      inputType: options.inputType,
+      modelProvider,
+      inputType,
       errorRecovery: false,
     });
 
@@ -168,10 +174,10 @@ export class Interpreter {
 
     // Bootstrap runtime context and boxed input
     const { context, input } = await RuntimeContextManager.bootstrapContext(options.input, {
-      modelProvider: options.modelProvider ?? this.modelProvider,
+      modelProvider,
       variables: options.variables,
       now: options.now,
-      inputType: options.inputType,
+      inputType,
       resolveReference: options.resolveReference,
       onTrace: options.onTrace,
     });
