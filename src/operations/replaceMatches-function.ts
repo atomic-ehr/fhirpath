@@ -1,5 +1,5 @@
 import type { FunctionDefinition, FunctionEvaluator } from '../types';
-import { Errors } from '../errors';
+import { Errors, FHIRPathError, ErrorCodes } from '../errors';
 import { box, unbox } from '../interpreter/boxing';
 
 export const evaluate: FunctionEvaluator = async (input, context, args, evaluator) => {
@@ -99,7 +99,7 @@ export const evaluate: FunctionEvaluator = async (input, context, args, evaluato
     
     return { value: [box(result, { type: 'String', singleton: true })], context };
   } catch (error) {
-    throw new Error(`Invalid regular expression in replaceMatches(): ${(error as Error).message}`);
+    throw new FHIRPathError(ErrorCodes.INVALID_STRING_OPERATION, `Invalid regular expression in replaceMatches(): ${(error as Error).message}`);
   }
 };
 

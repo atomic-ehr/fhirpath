@@ -534,10 +534,10 @@ export class Interpreter {
         if (rightBinary.left.type === NodeType.Identifier && rightBinary.right.type === NodeType.Identifier) {
           typeName = `${rightBinary.left.name}.${rightBinary.right.name}`;
         } else {
-          throw new Error('is operator requires a type name as right operand');
+          throw new FHIRPathError(ErrorCodes.EXPECTED_TYPE_NAME, 'is operator requires a type name as right operand');
         }
       } else {
-        throw new Error('is operator requires a type name as right operand');
+        throw new FHIRPathError(ErrorCodes.EXPECTED_TYPE_NAME, 'is operator requires a type name as right operand');
       }
 
       const evaluator = this.operationEvaluators.get('is');

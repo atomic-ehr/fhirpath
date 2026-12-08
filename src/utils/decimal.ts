@@ -1,3 +1,4 @@
+import { FHIRPathError, ErrorCodes } from '../errors';
 /**
  * Utility functions for handling decimal precision in FHIRPath
  */
@@ -27,7 +28,7 @@ export function getDecimalPlaces(n: number): number {
  */
 export function roundToDecimalPlaces(n: number, places: number): number {
   if (places < 0) {
-    throw new Error('Decimal places must be non-negative');
+    throw new FHIRPathError(ErrorCodes.INVALID_PRECISION, 'Decimal places must be non-negative');
   }
   
   const multiplier = Math.pow(10, places);

@@ -1,6 +1,7 @@
 import type { FunctionDefinition } from '../types';
 import type { FunctionEvaluator } from '../types';
 import { box, unbox } from '../interpreter/boxing';
+import { FHIRPathError, ErrorCodes } from '../errors';
 
 export const evaluate: FunctionEvaluator = async (input, context, args, evaluator) => {
   // Three-valued logic implementation
@@ -11,7 +12,7 @@ export const evaluate: FunctionEvaluator = async (input, context, args, evaluato
   
   // Multiple values should throw an error per XML tests
   if (input.length > 1) {
-    throw new Error('not() can only be applied to a single item');
+    throw new FHIRPathError(ErrorCodes.SINGLETON_REQUIRED, 'not() can only be applied to a single item');
   }
   
   const boxedValue = input[0];

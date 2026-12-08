@@ -1,6 +1,7 @@
 import type { FunctionDefinition, FunctionEvaluator, ASTNode, RuntimeContext, NodeEvaluator } from '../types';
 import type { FHIRPathValue } from '../interpreter/boxing';
 import { NodeType, isIdentifierNode } from '../types';
+import { FHIRPathError, ErrorCodes } from '../errors';
 import { evaluate as asOperatorEvaluate } from './as-operator';
 
 const asEvaluator: FunctionEvaluator = async (
@@ -22,7 +23,7 @@ const asEvaluator: FunctionEvaluator = async (
   // as() function only works on singleton values (single items), not collections
   // According to FHIRPath spec section 6.6
   if (input.length > 1) {
-    throw new Error('as() can only be used on single values, not on collections');
+    throw new FHIRPathError(ErrorCodes.SINGLETON_REQUIRED, 'as() can only be used on single values, not on collections');
   }
   
   // Extract type name from the argument AST node
@@ -32,7 +33,7 @@ const asEvaluator: FunctionEvaluator = async (
     typeName = typeArg.name;
   } else {
     // For other node types, try to get the name
-    throw new Error(`as() requires a type name as argument, got ${typeArg.type}`);
+    throw new FHIRPathError(ErrorCodes.EXPECTED_TYPE_NAME, `as() requires a type name as argument, got ${typeArg.type}`);
   }
   
   // Validate the type name using ModelProvider if available
@@ -47,7 +48,7 @@ const asEvaluator: FunctionEvaluator = async (
                                    'id', 'markdown', 'unsignedInt', 'positiveInt', 'uuid', 'xhtml'];
       
       if (!systemTypes.includes(typeName) && !fhirPrimitiveTypes.includes(typeName)) {
-        throw new Error(`Unknown type: ${typeName}`);
+        throw new FHIRPathError(ErrorCodes.INVALID_OPERATION, `Unknown type: ${typeName}`);
       }
     }
   } else {
@@ -61,11 +62,11 @@ const asEvaluator: FunctionEvaluator = async (
     if (!systemTypes.includes(typeName) && !fhirPrimitiveTypes.includes(typeName)) {
       // Check if it looks like a valid type name (starts with letter, contains only valid chars)
       if (!/^[A-Z][A-Za-z0-9]*$/.test(typeName) && !/^[a-z][a-z0-9]*$/i.test(typeName)) {
-        throw new Error(`Invalid type name: ${typeName}`);
+        throw new FHIRPathError(ErrorCodes.INVALID_OPERATION, `Invalid type name: ${typeName}`);
       }
       // If it contains numbers but isn't a known type, it's likely invalid
       if (/\d/.test(typeName) && typeName !== 'base64Binary') {
-        throw new Error(`Unknown type: ${typeName}`);
+        throw new FHIRPathError(ErrorCodes.INVALID_OPERATION, `Unknown type: ${typeName}`);
       }
     }
   }

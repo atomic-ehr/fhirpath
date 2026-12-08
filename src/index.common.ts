@@ -2,6 +2,7 @@ import { Parser } from './parser';
 import { Interpreter } from './interpreter';
 import { Analyzer } from './analyzer';
 import type { AnalysisResult, EvaluationResult, ModelProvider, TypeInfo } from './types';
+import { FHIRPathError, ErrorCodes } from './errors';
 
 declare const __VERSION__: string;
 
@@ -18,13 +19,34 @@ export async function evaluate<T = any>(
   options: EvaluateOptions = {}
 ): Promise<EvaluationResult<T>['value']> {
   const interpreter = new Interpreter(undefined, options.modelProvider);
-  return interpreter.evaluateExpression(expression, {
-    input: options.input,
-    variables: options.variables,
-    inputType: options.inputType,
-    modelProvider: options.modelProvider,
-    includeMetadata: options.includeMetadata
-  });
+  try {
+    return await interpreter.evaluateExpression(expression, {
+      input: options.input,
+      variables: options.variables,
+      inputType: options.inputType,
+      modelProvider: options.modelProvider,
+      includeMetadata: options.includeMetadata
+    });
+  } catch (error) {
+    throw toFHIRPathError(error);
+  }
+}
+
+/**
+ * Every error that leaves evaluate() or analyze() is a FHIRPathError with a stable code.
+ * Errors the engine did not raise itself (a JavaScript RangeError on a stack overflow or a string
+ * that is too long, an exception from a caller's model provider) keep their message and get
+ * RESOURCE_EXHAUSTED or INTERNAL_ERROR; the original error is kept as `cause`.
+ */
+function toFHIRPathError(error: unknown): FHIRPathError {
+  if (error instanceof FHIRPathError) {
+    return error;
+  }
+  const message = error instanceof Error ? error.message : String(error);
+  const code = error instanceof RangeError ? ErrorCodes.RESOURCE_EXHAUSTED : ErrorCodes.INTERNAL_ERROR;
+  const wrapped = new FHIRPathError(code, message);
+  (wrapped as { cause?: unknown }).cause = error;
+  return wrapped;
 }
 
 
@@ -37,13 +59,16 @@ export async function analyze(
     errorRecovery?: boolean;
   } = {}
 ): Promise<AnalysisResult> {
-  const analysisResult = await Analyzer.analyzeExpression(expression, {
-    variables: options.variables,
-    modelProvider: options.modelProvider,
-    inputType: options.inputType,
-    errorRecovery: options.errorRecovery,
-  });
-  return analysisResult;
+  try {
+    return await Analyzer.analyzeExpression(expression, {
+      variables: options.variables,
+      modelProvider: options.modelProvider,
+      inputType: options.inputType,
+      errorRecovery: options.errorRecovery,
+    });
+  } catch (error) {
+    throw toFHIRPathError(error);
+  }
 }
 
 export function getVersion(): string {

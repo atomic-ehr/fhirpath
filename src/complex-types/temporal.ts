@@ -1,6 +1,6 @@
 // FHIRPath Temporal Values - Functional Implementation
 // Following ADR-019: Refactor from Classes to Functions and Interfaces
-import { Errors } from '../errors';
+import { Errors, FHIRPathError, ErrorCodes } from '../errors';
 
 // ============================================================================
 // Precision System
@@ -114,17 +114,17 @@ export function isTemporalValue(value: any): value is TemporalValue {
 export function createDate(year: number, month?: number, day?: number): FHIRDate {
   // Validation
   if (day !== undefined && month === undefined) {
-    throw new Error('Month must be present if day is present');
+    throw new FHIRPathError(ErrorCodes.INVALID_DATE_TIME_FORMAT, 'Month must be present if day is present');
   }
   
   if (year < 1 || year > 9999) {
-    throw new Error('Year must be between 1 and 9999');
+    throw new FHIRPathError(ErrorCodes.INVALID_DATE_TIME_FORMAT, 'Year must be between 1 and 9999');
   }
   if (month !== undefined && (month < 1 || month > 12)) {
-    throw new Error('Month must be between 1 and 12');
+    throw new FHIRPathError(ErrorCodes.INVALID_DATE_TIME_FORMAT, 'Month must be between 1 and 12');
   }
   if (day !== undefined && (day < 1 || day > 31)) {
-    throw new Error('Day must be between 1 and 31');
+    throw new FHIRPathError(ErrorCodes.INVALID_DATE_TIME_FORMAT, 'Day must be between 1 and 31');
   }
   
   // Determine precision
@@ -152,23 +152,23 @@ export function createDate(year: number, month?: number, day?: number): FHIRDate
 export function createTime(hour: number, minute?: number, second?: number, millisecond?: number): FHIRTime {
   // Validation
   if (second !== undefined && minute === undefined) {
-    throw new Error('Minute must be present if second is present');
+    throw new FHIRPathError(ErrorCodes.INVALID_DATE_TIME_FORMAT, 'Minute must be present if second is present');
   }
   if (millisecond !== undefined && second === undefined) {
-    throw new Error('Second must be present if millisecond is present');
+    throw new FHIRPathError(ErrorCodes.INVALID_DATE_TIME_FORMAT, 'Second must be present if millisecond is present');
   }
   
   if (hour < 0 || hour > 23) {
-    throw new Error('Hour must be between 0 and 23');
+    throw new FHIRPathError(ErrorCodes.INVALID_DATE_TIME_FORMAT, 'Hour must be between 0 and 23');
   }
   if (minute !== undefined && (minute < 0 || minute > 59)) {
-    throw new Error('Minute must be between 0 and 59');
+    throw new FHIRPathError(ErrorCodes.INVALID_DATE_TIME_FORMAT, 'Minute must be between 0 and 59');
   }
   if (second !== undefined && (second < 0 || second > 59)) {
-    throw new Error('Second must be between 0 and 59');
+    throw new FHIRPathError(ErrorCodes.INVALID_DATE_TIME_FORMAT, 'Second must be between 0 and 59');
   }
   if (millisecond !== undefined && (millisecond < 0 || millisecond > 999)) {
-    throw new Error('Millisecond must be between 0 and 999');
+    throw new FHIRPathError(ErrorCodes.INVALID_DATE_TIME_FORMAT, 'Millisecond must be between 0 and 999');
   }
   
   // Determine precision
@@ -216,41 +216,41 @@ export function createDateTime(
 ): FHIRDateTime {
   // Validation
   if (day !== undefined && month === undefined) {
-    throw new Error('Month must be present if day is present');
+    throw new FHIRPathError(ErrorCodes.INVALID_DATE_TIME_FORMAT, 'Month must be present if day is present');
   }
   if (hour !== undefined && day === undefined) {
-    throw new Error('Day must be present if hour is present');
+    throw new FHIRPathError(ErrorCodes.INVALID_DATE_TIME_FORMAT, 'Day must be present if hour is present');
   }
   if (minute !== undefined && hour === undefined) {
-    throw new Error('Hour must be present if minute is present');
+    throw new FHIRPathError(ErrorCodes.INVALID_DATE_TIME_FORMAT, 'Hour must be present if minute is present');
   }
   if (second !== undefined && minute === undefined) {
-    throw new Error('Minute must be present if second is present');
+    throw new FHIRPathError(ErrorCodes.INVALID_DATE_TIME_FORMAT, 'Minute must be present if second is present');
   }
   if (millisecond !== undefined && second === undefined) {
-    throw new Error('Second must be present if millisecond is present');
+    throw new FHIRPathError(ErrorCodes.INVALID_DATE_TIME_FORMAT, 'Second must be present if millisecond is present');
   }
   
   if (year < 1 || year > 9999) {
-    throw new Error('Year must be between 1 and 9999');
+    throw new FHIRPathError(ErrorCodes.INVALID_DATE_TIME_FORMAT, 'Year must be between 1 and 9999');
   }
   if (month !== undefined && (month < 1 || month > 12)) {
-    throw new Error('Month must be between 1 and 12');
+    throw new FHIRPathError(ErrorCodes.INVALID_DATE_TIME_FORMAT, 'Month must be between 1 and 12');
   }
   if (day !== undefined && (day < 1 || day > 31)) {
-    throw new Error('Day must be between 1 and 31');
+    throw new FHIRPathError(ErrorCodes.INVALID_DATE_TIME_FORMAT, 'Day must be between 1 and 31');
   }
   if (hour !== undefined && (hour < 0 || hour > 23)) {
-    throw new Error('Hour must be between 0 and 23');
+    throw new FHIRPathError(ErrorCodes.INVALID_DATE_TIME_FORMAT, 'Hour must be between 0 and 23');
   }
   if (minute !== undefined && (minute < 0 || minute > 59)) {
-    throw new Error('Minute must be between 0 and 59');
+    throw new FHIRPathError(ErrorCodes.INVALID_DATE_TIME_FORMAT, 'Minute must be between 0 and 59');
   }
   if (second !== undefined && (second < 0 || second > 59)) {
-    throw new Error('Second must be between 0 and 59');
+    throw new FHIRPathError(ErrorCodes.INVALID_DATE_TIME_FORMAT, 'Second must be between 0 and 59');
   }
   if (millisecond !== undefined && (millisecond < 0 || millisecond > 999)) {
-    throw new Error('Millisecond must be between 0 and 999');
+    throw new FHIRPathError(ErrorCodes.INVALID_DATE_TIME_FORMAT, 'Millisecond must be between 0 and 999');
   }
   
   // Determine precision
@@ -753,7 +753,7 @@ function formatDateTime(dt: FHIRDateTime): string {
 
 export function parseTemporalLiteral(literal: string): TemporalValue {
   if (!literal.startsWith('@')) {
-    throw new Error('Temporal literal must start with @');
+    throw new FHIRPathError(ErrorCodes.INVALID_DATE_TIME_FORMAT, 'Temporal literal must start with @');
   }
   
   const value = literal.substring(1);
@@ -780,7 +780,7 @@ export function parseTemporalLiteral(literal: string): TemporalValue {
 function parseDateLiteral(value: string): FHIRDate {
   const match = value.match(/^(\d{4})(?:-(\d{2})(?:-(\d{2}))?)?$/);
   if (!match) {
-    throw new Error(`Invalid date literal: @${value}`);
+    throw new FHIRPathError(ErrorCodes.INVALID_DATE_TIME_FORMAT, `Invalid date literal: @${value}`);
   }
   
   const year = parseInt(match[1]!, 10);
@@ -793,7 +793,7 @@ function parseDateLiteral(value: string): FHIRDate {
 function parseTimeLiteral(value: string): FHIRTime {
   const match = value.match(/^(\d{2})(?::(\d{2})(?::(\d{2})(?:\.(\d+))?)?)?$/);
   if (!match) {
-    throw new Error(`Invalid time literal: @T${value}`);
+    throw new FHIRPathError(ErrorCodes.INVALID_DATE_TIME_FORMAT, `Invalid time literal: @T${value}`);
   }
   
   const hour = parseInt(match[1]!, 10);
@@ -823,7 +823,7 @@ function parseDateTimeLiteral(value: string): FHIRDateTime {
   // Parse date part
   const dateMatch = datePart?.match(/^(\d{4})(?:-(\d{2})(?:-(\d{2}))?)?$/);
   if (!dateMatch) {
-    throw new Error(`Invalid datetime literal: @${value}`);
+    throw new FHIRPathError(ErrorCodes.INVALID_DATE_TIME_FORMAT, `Invalid datetime literal: @${value}`);
   }
   
   const year = parseInt(dateMatch[1]!, 10);
@@ -1044,14 +1044,14 @@ function addToDate(date: FHIRDate, quantity: TimeQuantity): FHIRDate {
 function addToTime(time: FHIRTime, quantity: TimeQuantity): FHIRTime {
   // Check for unsupported UCUM units
   if ((quantity.unit as string) === 'a') {
-    throw new Error("Cannot use variable-duration unit 'a' with Time - use calendar duration keywords instead");
+    throw new FHIRPathError(ErrorCodes.INVALID_TEMPORAL_UNIT, "Cannot use variable-duration unit 'a' with Time - use calendar duration keywords instead");
   }
   
   const normalizedUnit = normalizeUnit(quantity.unit);
   
   // Only time units allowed
   if (!['hour', 'minute', 'second', 'millisecond'].includes(normalizedUnit)) {
-    throw new Error(`Cannot add ${quantity.unit} to Time`);
+    throw new FHIRPathError(ErrorCodes.UNSUPPORTED_TEMPORAL_UNIT_FOR_TYPE, `Cannot add ${quantity.unit} to Time`);
   }
   
   // Convert everything to milliseconds
@@ -1126,7 +1126,7 @@ function addToTime(time: FHIRTime, quantity: TimeQuantity): FHIRTime {
 function addToDateTime(dt: FHIRDateTime, quantity: TimeQuantity): FHIRDateTime {
   // Check for unsupported UCUM units
   if ((quantity.unit as string) === 'a') {
-    throw new Error("Cannot use variable-duration unit 'a' with DateTime - use calendar duration keywords instead");
+    throw new FHIRPathError(ErrorCodes.INVALID_TEMPORAL_UNIT, "Cannot use variable-duration unit 'a' with DateTime - use calendar duration keywords instead");
   }
   
   const normalizedUnit = normalizeUnit(quantity.unit);
