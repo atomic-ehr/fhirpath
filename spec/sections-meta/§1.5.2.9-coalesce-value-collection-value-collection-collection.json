@@ -1,0 +1,9 @@
+{
+  "title": "coalesce(value : collection, [value : collection, ...]) : collection",
+  "file": "§1.5.2.9-coalesce-value-collection-value-collection-collection.md",
+  "keywords": [
+    "coalesce",
+    "first",
+    "non-empty"
+  ]
+}

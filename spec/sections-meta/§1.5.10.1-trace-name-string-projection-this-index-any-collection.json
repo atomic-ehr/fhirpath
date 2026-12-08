@@ -1,0 +1,9 @@
+{
+  "title": "trace(name : String [, projection: ($this, $index) => any]) : collection",
+  "file": "§1.5.10.1-trace-name-string-projection-this-index-any-collection.md",
+  "keywords": [
+    "trace",
+    "projection",
+    "debug"
+  ]
+}

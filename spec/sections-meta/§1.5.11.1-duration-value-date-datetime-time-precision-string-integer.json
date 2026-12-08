@@ -1,0 +1,9 @@
+{
+  "title": "duration(value: Date | DateTime | Time, precision: String): Integer",
+  "file": "§1.5.11.1-duration-value-date-datetime-time-precision-string-integer.md",
+  "keywords": [
+    "duration",
+    "interval",
+    "precision"
+  ]
+}

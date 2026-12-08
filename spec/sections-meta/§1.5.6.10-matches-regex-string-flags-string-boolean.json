@@ -1,0 +1,9 @@
+{
+  "title": "matches(regex : String, [flags : String]) : Boolean",
+  "file": "§1.5.6.10-matches-regex-string-flags-string-boolean.md",
+  "keywords": [
+    "matches",
+    "regex",
+    "flags"
+  ]
+}

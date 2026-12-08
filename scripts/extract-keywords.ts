@@ -1,16 +1,14 @@
-import { readdirSync, readFileSync, writeFileSync, existsSync, mkdirSync } from 'fs';
-import { join } from 'path';
+#!/usr/bin/env bun
+// Plain keyword extraction for spec sections: word frequency with title and domain boosts, no API calls.
+// Used by scripts/build-spec-sections.ts for sections that have no keywords yet.
+//
+//   bun scripts/extract-keywords.ts <section.md>...   print the keywords it would pick, write nothing
 
-const sectionsDir = './spec/sections';
-const outputDir = './spec/sections-meta';
-
-// Create output directory if it doesn't exist
-if (!existsSync(outputDir)) {
-  mkdirSync(outputDir, { recursive: true });
-}
+import { readFileSync } from 'fs';
+import { basename } from 'path';
 
 // Common stop words to filter out
-const stopWords = new Set([
+export const stopWords = new Set([
   'the', 'a', 'an', 'and', 'or', 'but', 'in', 'on', 'at', 'to', 'for',
   'of', 'with', 'by', 'from', 'is', 'are', 'was', 'were', 'been', 'be',
   'have', 'has', 'had', 'do', 'does', 'did', 'will', 'would', 'could',
@@ -37,7 +35,7 @@ const stopWords = new Set([
 ]);
 
 // FHIRPath and healthcare domain-specific important terms
-const domainTerms = new Set([
+export const domainTerms = new Set([
   'fhirpath', 'fhir', 'expression', 'function', 'operator', 'collection',
   'resource', 'element', 'type', 'value', 'boolean', 'integer', 'decimal',
   'string', 'datetime', 'date', 'time', 'quantity', 'code', 'reference',
@@ -69,107 +67,63 @@ const domainTerms = new Set([
   'undefined', 'error', 'exception', 'handling', 'semantics', 'behavior'
 ]);
 
-function extractKeywords(content: string, title: string): string[] {
-  // Remove markdown formatting
-  const cleanContent = content
-    .replace(/```[\s\S]*?```/g, '') // Remove code blocks
-    .replace(/`[^`]+`/g, '') // Remove inline code
-    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1') // Remove links
-    .replace(/[#*_~]/g, '') // Remove markdown formatting
-    .replace(/\|/g, ' ') // Replace table separators
-    .replace(/[^\w\s-]/g, ' ') // Remove special characters except hyphens
+
+// Words too generic to tell one section from another.
+const genericWords = new Set(['fhirpath', 'expression', 'function', 'functions', 'returns', 'return', 'input', 'output', 'items', 'item', 'true', 'false', 'empty', 'result', 'collection', 'type']);
+
+/** Name of the function or operator a heading documents: "where(criteria …) : collection" -> "where". */
+export function subjectOf(title: string): string[] {
+  const fn = title.match(/^([A-Za-z][A-Za-z0-9]*)\s*\(/);
+  if (fn) {
+    return [fn[1]!.toLowerCase()];
+  }
+  const op = title.match(/^(\S+)\s+\(([^)]+)\)/);
+  if (op) {
+    return [op[1]!.toLowerCase(), ...op[2]!.toLowerCase().split(/\s+/).filter((w) => w.length > 2 && !stopWords.has(w))];
+  }
+  return [];
+}
+
+export function extractKeywords(content: string, title: string): string[] {
+  const clean = content
+    .replace(/^#{1,6}\s.*$/m, '')
+    .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/`[^`]+`/g, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/^\{:.*\}\s*$/gm, ' ')
+    .replace(/§[a-z0-9-]+:/gi, ' ')
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+    .replace(/&[a-z]+;/g, ' ')
+    .replace(/[^A-Za-z\s-]/g, ' ')
     .toLowerCase();
-
-  // Extract all words
-  const words = cleanContent.match(/\b[a-z][a-z-]*\b/g) || [];
-  
-  // Count word frequency
-  const wordFreq = new Map<string, number>();
-  
-  for (const word of words) {
-    if (word.length > 2 && !stopWords.has(word)) {
-      wordFreq.set(word, (wordFreq.get(word) || 0) + 1);
+  const freq = new Map<string, number>();
+  for (const w of clean.match(/\b[a-z][a-z-]*[a-z]\b/g) ?? []) {
+    if (w.length > 2 && !stopWords.has(w) && !genericWords.has(w)) {
+      freq.set(w, (freq.get(w) ?? 0) + (domainTerms.has(w) ? 3 : 1));
     }
   }
-
-  // Boost domain-specific terms
-  for (const [word, freq] of wordFreq) {
-    if (domainTerms.has(word)) {
-      wordFreq.set(word, freq * 3); // Triple the weight for domain terms
-    }
+  const titleWords = title.toLowerCase().replace(/\([^)]*\)\s*(:.*)?$/, ' ').replace(/[^a-z\s-]/g, ' ').split(/\s+/)
+    .filter((w) => w.length > 2 && !stopWords.has(w) && !genericWords.has(w));
+  for (const w of titleWords) {
+    freq.set(w, (freq.get(w) ?? 0) + 10);
   }
-
-  // Extract title words and boost them
-  const titleWords = title.toLowerCase()
-    .replace(/[^\w\s-]/g, ' ')
-    .split(/\s+/)
-    .filter(w => w.length > 2 && !stopWords.has(w));
-  
-  for (const word of titleWords) {
-    wordFreq.set(word, (wordFreq.get(word) || 0) + 10); // Heavily boost title words
-  }
-
-  // Sort by frequency and get top keywords
-  const sortedWords = Array.from(wordFreq.entries())
-    .sort((a, b) => b[1] - a[1])
-    .map(([word]) => word);
-
-  // Return top 3 unique keywords
+  const ranked = [...freq.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([w]) => w);
   const keywords: string[] = [];
-  for (const word of sortedWords) {
-    if (!keywords.includes(word)) {
-      keywords.push(word);
-      if (keywords.length === 3) break;
+  for (const w of [...subjectOf(title), ...ranked, 'fhirpath', 'expression', 'function']) {
+    if (!keywords.includes(w)) {
+      keywords.push(w);
+    }
+    if (keywords.length === 3) {
+      break;
     }
   }
-
-  // If we don't have 3 keywords, add some fallbacks
-  while (keywords.length < 3) {
-    const fallbacks = ['fhirpath', 'expression', 'function', 'operator', 'type'];
-    for (const fallback of fallbacks) {
-      if (!keywords.includes(fallback)) {
-        keywords.push(fallback);
-        if (keywords.length === 3) break;
-      }
-    }
-  }
-
   return keywords;
 }
 
-// Process all section files
-const files = readdirSync(sectionsDir).filter(f => f.endsWith('.md'));
-console.log(`Processing ${files.length} section files...`);
-
-let processed = 0;
-for (const file of files) {
-  const filePath = join(sectionsDir, file);
-  const content = readFileSync(filePath, 'utf-8');
-  
-  // Extract title from first line (header)
-  const titleMatch = content.match(/^#+\s+(.+)$/m);
-  const title = titleMatch?.[1]?.trim() ?? file.replace('.md', '');
-  
-  // Extract keywords
-  const keywords = extractKeywords(content, title);
-  
-  // Create metadata object
-  const metadata = {
-    title,
-    file,
-    keywords
-  };
-  
-  // Write JSON file
-  const jsonFileName = file.replace('.md', '.json');
-  const jsonPath = join(outputDir, jsonFileName);
-  writeFileSync(jsonPath, JSON.stringify(metadata, null, 2));
-  
-  processed++;
-  if (processed % 10 === 0) {
-    console.log(`Processed ${processed}/${files.length} files...`);
+if (import.meta.main) {
+  for (const file of process.argv.slice(2)) {
+    const content = readFileSync(file, 'utf-8');
+    const title = content.match(/^#{1,6}\s+(.+)$/m)?.[1]?.trim() ?? basename(file);
+    console.log(`${basename(file)}: ${extractKeywords(content, title).join(', ')}`);
   }
 }
-
-console.log(`\nCompleted! Processed ${processed} files.`);
-console.log(`Metadata files saved to: ${outputDir}`);

@@ -1,0 +1,9 @@
+{
+  "title": "min() : Integer | Long | Decimal | Quantity | Date | DateTime | Time | String",
+  "file": "§1.7.3-min-integer-long-decimal-quantity-date-datetime-time-string.md",
+  "keywords": [
+    "min",
+    "aggregate",
+    "minimum"
+  ]
+}

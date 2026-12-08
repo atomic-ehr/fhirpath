@@ -1,0 +1,9 @@
+{
+  "title": "lowBoundary([precision: Integer]): Decimal | Quantity | Date | DateTime | Time",
+  "file": "§1.5.10.5-lowboundary-precision-integer-decimal-quantity-date-datetime-time.md",
+  "keywords": [
+    "lowboundary",
+    "precision",
+    "boundary"
+  ]
+}

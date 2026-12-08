@@ -1,0 +1,9 @@
+{
+  "title": "aggregate(aggregator : ($total, $this, $index) => collection [, init : collection]) : collection",
+  "file": "§1.7.1-aggregate-aggregator-total-this-index-collection-init-collection-collection.md",
+  "keywords": [
+    "aggregate",
+    "total",
+    "init"
+  ]
+}

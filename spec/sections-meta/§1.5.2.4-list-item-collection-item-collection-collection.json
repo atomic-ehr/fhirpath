@@ -1,0 +1,9 @@
+{
+  "title": "list(item: collection, [item: collection, ...]) : collection",
+  "file": "§1.5.2.4-list-item-collection-item-collection-collection.md",
+  "keywords": [
+    "list",
+    "collection",
+    "items"
+  ]
+}

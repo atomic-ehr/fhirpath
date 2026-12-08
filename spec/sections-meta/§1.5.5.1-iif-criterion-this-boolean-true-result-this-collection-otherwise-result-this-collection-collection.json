@@ -1,0 +1,9 @@
+{
+  "title": "iif(criterion: ($this) => Boolean, true-result: ($this) => collection [, otherwise-result: ($this) => collection]) : collection",
+  "file": "§1.5.5.1-iif-criterion-this-boolean-true-result-this-collection-otherwise-result-this-collection-collection.md",
+  "keywords": [
+    "iif",
+    "criterion",
+    "conditional"
+  ]
+}

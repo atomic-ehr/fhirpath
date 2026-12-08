@@ -1,0 +1,9 @@
+{
+  "title": "difference(value: Date | DateTime | Time, precision: String): Integer",
+  "file": "§1.5.11.2-difference-value-date-datetime-time-precision-string-integer.md",
+  "keywords": [
+    "difference",
+    "interval",
+    "boundaries"
+  ]
+}

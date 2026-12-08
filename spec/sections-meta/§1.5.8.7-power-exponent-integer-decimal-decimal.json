@@ -1,0 +1,9 @@
+{
+  "title": "power(exponent : Integer | Decimal) : Decimal",
+  "file": "§1.5.8.7-power-exponent-integer-decimal-decimal.md",
+  "keywords": [
+    "power",
+    "exponent",
+    "decimal"
+  ]
+}

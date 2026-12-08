@@ -1,0 +1,9 @@
+{
+  "title": "combine(other : collection, [preserveOrder : Boolean]) : collection",
+  "file": "§1.5.4.2-combine-other-collection-preserveorder-boolean-collection.md",
+  "keywords": [
+    "combine",
+    "merge",
+    "preserveorder"
+  ]
+}

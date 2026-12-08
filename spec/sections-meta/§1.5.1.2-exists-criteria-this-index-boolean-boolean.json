@@ -1,0 +1,9 @@
+{
+  "title": "exists([criteria : ($this, $index) => Boolean]) : Boolean",
+  "file": "§1.5.1.2-exists-criteria-this-index-boolean-boolean.md",
+  "keywords": [
+    "exists",
+    "boolean",
+    "criteria"
+  ]
+}

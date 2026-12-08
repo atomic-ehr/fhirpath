@@ -1,10 +1,9 @@
 #!/usr/bin/env bun
+// Rebuild spec/sections-meta/.index.json from the meta files, in document order.
+// scripts/build-spec-sections.ts already writes the index; run this one after editing a meta file by hand.
 
-import { readdirSync } from 'fs';
+import { readdirSync, readFileSync, writeFileSync } from 'fs';
 import { join } from 'path';
-
-const metaDir = './spec/sections-meta';
-const indexFile = './spec/sections-meta/.index.json';
 
 interface SectionMetadata {
   title: string;
@@ -12,41 +11,28 @@ interface SectionMetadata {
   keywords: string[];
 }
 
-async function buildIndex() {
-  console.log('Building specification index...');
-  
-  const files = readdirSync(metaDir).filter(f => f.endsWith('.json') && f !== '.index.json');
-  console.log(`Found ${files.length} metadata files`);
-  
-  const index: SectionMetadata[] = [];
-  
-  // Load all metadata files in parallel
-  const promises = files.map(async file => {
-    const bunFile = Bun.file(join(metaDir, file));
-    const content = await bunFile.text();
-    return JSON.parse(content) as SectionMetadata;
-  });
-  
-  const metadata = await Promise.all(promises);
-  index.push(...metadata);
-  
-  // Write the index file
-  await Bun.write(indexFile, JSON.stringify(index, null, 2));
-  
-  console.log(`Index created with ${index.length} entries`);
-  console.log(`Saved to: ${indexFile}`);
-  
-  // Show file size comparison
-  const indexSize = (await Bun.file(indexFile).size) / 1024;
-  const totalSize = files.reduce((sum, file) => {
-    const fileSize = Bun.file(join(metaDir, file)).size;
-    return sum + fileSize;
-  }, 0) / 1024;
-  
-  console.log(`\nSize comparison:`);
-  console.log(`  Individual files: ${totalSize.toFixed(2)} KB`);
-  console.log(`  Index file: ${indexSize.toFixed(2)} KB`);
-  console.log(`  Reduction: ${((1 - indexSize/totalSize) * 100).toFixed(1)}%`);
+const metaDir = join(import.meta.dir, '..', 'spec', 'sections-meta');
+const indexFile = join(metaDir, '.index.json');
+
+function sectionNumber(file: string): number[] {
+  return (file.match(/^§([\d.]+)-/)?.[1] ?? '').split('.').map(Number);
 }
 
-buildIndex().catch(console.error);
+function byNumber(a: SectionMetadata, b: SectionMetadata): number {
+  const x = sectionNumber(a.file);
+  const y = sectionNumber(b.file);
+  for (let i = 0; i < Math.max(x.length, y.length); i++) {
+    const d = (x[i] ?? -1) - (y[i] ?? -1);
+    if (d !== 0) {
+      return d;
+    }
+  }
+  return 0;
+}
+
+const index = readdirSync(metaDir)
+  .filter((f) => f.startsWith('§') && f.endsWith('.json'))
+  .map((f) => JSON.parse(readFileSync(join(metaDir, f), 'utf-8')) as SectionMetadata)
+  .sort(byNumber);
+writeFileSync(indexFile, `${JSON.stringify(index, null, 2)}\n`);
+console.log(`Index created with ${index.length} entries: ${indexFile}`);

@@ -1,0 +1,9 @@
+{
+  "title": "highBoundary([precision: Integer]): Decimal | Quantity | Date | DateTime | Time",
+  "file": "§1.5.10.6-highboundary-precision-integer-decimal-quantity-date-datetime-time.md",
+  "keywords": [
+    "highboundary",
+    "precision",
+    "boundary"
+  ]
+}

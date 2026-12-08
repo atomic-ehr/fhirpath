@@ -1,0 +1,9 @@
+{
+  "title": "sort([keySelector: ($this) => any [asc | desc] [, keySelector: ($this) => any [asc | desc], ...]]) : collection",
+  "file": "§1.5.2.5-sort-keyselector-this-any-asc-desc-keyselector-this-any-asc-desc-collection.md",
+  "keywords": [
+    "sort",
+    "asc",
+    "desc"
+  ]
+}

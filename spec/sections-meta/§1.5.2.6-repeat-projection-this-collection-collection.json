@@ -1,0 +1,9 @@
+{
+  "title": "repeat(projection: ($this) => collection) : collection",
+  "file": "§1.5.2.6-repeat-projection-this-collection-collection.md",
+  "keywords": [
+    "repeat",
+    "projection",
+    "recursive"
+  ]
+}

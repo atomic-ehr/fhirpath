@@ -1,0 +1,9 @@
+{
+  "title": "comparable(other : Quantity) : Boolean",
+  "file": "§1.6.2.5-comparable-other-quantity-boolean.md",
+  "keywords": [
+    "comparable",
+    "quantity",
+    "units"
+  ]
+}

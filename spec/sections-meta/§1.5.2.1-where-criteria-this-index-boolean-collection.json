@@ -1,0 +1,9 @@
+{
+  "title": "where(criteria : ($this, $index) => Boolean) : collection",
+  "file": "§1.5.2.1-where-criteria-this-index-boolean-collection.md",
+  "keywords": [
+    "where",
+    "criteria",
+    "filter"
+  ]
+}
