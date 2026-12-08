@@ -63,6 +63,13 @@ const CHOICE_TYPE_SUFFIXES: ReadonlySet<string> = new Set([
   'VirtualServiceDetail',
 ]);
 
+// Choice suffixes that name FHIR primitive types (probabilityDecimal -> FHIR.decimal).
+const PRIMITIVE_CHOICE_SUFFIXES: ReadonlySet<string> = new Set([
+  'Base64Binary', 'Boolean', 'Canonical', 'Code', 'Date', 'DateTime', 'Decimal',
+  'Id', 'Instant', 'Integer', 'Integer64', 'Markdown', 'Oid', 'PositiveInt',
+  'String', 'Time', 'UnsignedInt', 'Uri', 'Url', 'Uuid',
+]);
+
 async function detectChoiceValues(
   item: Record<string, unknown>,
   base: string,
@@ -102,7 +109,7 @@ async function detectChoiceValues(
     }
     
     // For FHIR value[x] polymorphic properties, ensure FHIR namespace and lowercase name
-    if (choiceProp.startsWith('value') && modelProvider) {
+    if (modelProvider && (choiceProp.startsWith('value') || PRIMITIVE_CHOICE_SUFFIXES.has(choiceName))) {
       // Convert type name to lowercase for FHIR primitive types
       // valueString -> FHIR.string, valueInteger -> FHIR.integer, etc.
       const lowerTypeName = choiceName.charAt(0).toLowerCase() + choiceName.slice(1);
