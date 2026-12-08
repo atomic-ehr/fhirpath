@@ -334,6 +334,7 @@ export interface RuntimeContext {
   currentNode?: ASTNode;
   modelProvider?: ModelProvider;
   resolveReference?: import('./operations/resolve-function').ResolveReference;
+  onTrace?: import('./operations/trace-function').TraceSink;
 }
 
 // Evaluation result - everything is a collection of boxed values

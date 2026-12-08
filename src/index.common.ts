@@ -4,6 +4,7 @@ import { Analyzer } from './analyzer';
 import type { AnalysisResult, EvaluationResult, ModelProvider, TypeInfo } from './types';
 import { FHIRPathError, ErrorCodes } from './errors';
 import type { ResolveReference } from './operations/resolve-function';
+import type { TraceSink } from './operations/trace-function';
 
 declare const __VERSION__: string;
 
@@ -19,6 +20,13 @@ export interface EvaluateOptions {
    * target resource, or undefined when it does not resolve. Without it such items are ignored.
    */
   resolveReference?: ResolveReference;
+  /**
+   * Receives every trace() call: { name, values, projection? } — values are the input of
+   * trace() as evaluate() would return them, projection is present only when trace() has a
+   * projection argument (evaluated for each item). When given, nothing is printed; without it
+   * trace() prints "[FHIRPath trace] …" to stdout unless FHIRPATH_TRACE is 'false'.
+   */
+  onTrace?: TraceSink;
 }
 
 export async function evaluate<T = any>(
@@ -34,6 +42,7 @@ export async function evaluate<T = any>(
       modelProvider: options.modelProvider,
       includeMetadata: options.includeMetadata,
       resolveReference: options.resolveReference,
+      onTrace: options.onTrace,
     });
   } catch (error) {
     throw toFHIRPathError(error);
@@ -110,6 +119,7 @@ export type { InspectOptions, InspectResult, ASTMetadata } from './inspect';
 // Export error system
 export { FHIRPathError, Errors, ErrorCodes } from './errors';
 export type { ResolveReference, ResolveReferenceRequest } from './operations/resolve-function';
+export type { TraceEvent, TraceSink } from './operations/trace-function';
 
 // Export LSP support - completion provider and cursor nodes
 /**
