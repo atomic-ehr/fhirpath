@@ -23,7 +23,9 @@ const FHIR_PRIMITIVE_TO_SYSTEM: Record<string, TypeName> = {
 };
 
 function toSystemType(info: TypeInfo): TypeInfo {
-  const raw = info.type as string;
+  const raw: unknown = info.type;
+  // A model provider may answer with a TypeInfo that has no type (an element typed by reference)
+  if (typeof raw !== 'string') return info;
   const name = raw.startsWith('FHIR.') ? raw.slice(5) : raw.startsWith('System.') ? raw.slice(7) : raw;
   const mapped = FHIR_PRIMITIVE_TO_SYSTEM[name] ?? (name === 'Quantity' ? 'Quantity' : undefined);
   if (mapped && mapped !== raw) return { ...info, type: mapped };
