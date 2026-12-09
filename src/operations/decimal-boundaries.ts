@@ -119,6 +119,41 @@ export function getDecimalHighBoundary(value: number, precision?: number): numbe
 }
 
 /**
+ * Boundary of a Quantity: "the function applies the Decimal boundary operation to the numeric value
+ * and returns a Quantity with the resulting value and the original unit" (lowBoundary / highBoundary).
+ * Accepts a FHIRPath quantity ({ value, unit }) and a FHIR Quantity ({ value, unit?, system?, code? });
+ * typedAsQuantity: the model says the value is a Quantity, so it needs neither a unit nor a code;
+ * the other fields are kept, so the result still compares by its UCUM code.
+ * Returns undefined when the value is not a quantity, null when the precision is invalid.
+ */
+export function getQuantityBoundary(
+  value: unknown,
+  decimalBoundary: (value: number, precision?: number) => number | null,
+  precision?: number,
+  typedAsQuantity = false,
+): Record<string, unknown> | null | undefined {
+  if (!value || typeof value !== 'object') {
+    return undefined;
+  }
+  const quantity = value as Record<string, unknown>;
+  const amount = quantity.value;
+  if (typeof amount !== 'number') {
+    return undefined;
+  }
+  // without a type from the model, a unit or a code tells a quantity from any other object with a value
+  if (!typedAsQuantity && typeof quantity.unit !== 'string' && typeof quantity.code !== 'string') {
+    return undefined;
+  }
+  const result = decimalBoundary(amount, precision);
+  if (result === null) {
+    return null;
+  }
+  // _ucumQuantity is a cache of the old value
+  const { _ucumQuantity: _cache, ...rest } = quantity;
+  return { ...rest, value: result };
+}
+
+/**
  * Format a decimal value to a specific number of decimal places
  * Ensures trailing zeros are preserved in the output string
  */

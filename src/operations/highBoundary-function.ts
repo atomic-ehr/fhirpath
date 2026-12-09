@@ -5,7 +5,7 @@ import {
   isFHIRDate, isFHIRDateTime, isFHIRTime,
   getDateHighBoundary, getDateTimeHighBoundary, getTimeHighBoundary 
 } from '../complex-types/temporal';
-import { getDecimalHighBoundary } from './decimal-boundaries';
+import { getDecimalHighBoundary, getQuantityBoundary } from './decimal-boundaries';
 import { Errors } from '../errors';
 
 export const highBoundaryEvaluator: FunctionEvaluator = async (input, context, args, evaluator) => {
@@ -90,6 +90,16 @@ export const highBoundaryEvaluator: FunctionEvaluator = async (input, context, a
     };
   }
   
+  // Handle Quantity type
+  const typedAsQuantity = boxedValue.typeInfo?.type === 'Quantity' || boxedValue.typeInfo?.name === 'Quantity';
+  const quantityResult = getQuantityBoundary(value, getDecimalHighBoundary, precision, typedAsQuantity);
+  if (quantityResult === null) {
+    return { value: [], context };
+  }
+  if (quantityResult !== undefined) {
+    return { value: [box(quantityResult, { type: 'Quantity', singleton: true })], context };
+  }
+  
   // Invalid type returns empty
   return { value: [], context };
 };
@@ -104,7 +114,8 @@ export const highBoundaryFunction: FunctionDefinition & { evaluate: typeof highB
     '@T10:30.highBoundary(9)',
     '1.587.highBoundary()',
     '1.587.highBoundary(2)',
-    '1.highBoundary(0)'
+    '1.highBoundary(0)',
+      "2.1 'cm'.highBoundary(2)"
   ],
   signatures: [
     {

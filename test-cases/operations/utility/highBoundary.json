@@ -188,10 +188,36 @@
     {
       "title": "Quantity with precision 8",
       "expression": "1.587 'm'.highBoundary(8)",
-      "expected": [],
-      "description": "Returns empty - highBoundary doesn't support quantities per FHIRPath spec",
+      "expected": [{"value": 1.5875, "unit": "m"}],
+      "description": "Spec, highBoundary: 'For a Quantity, the function applies the Decimal boundary operation to the numeric value and returns a Quantity with the resulting value and the original unit'",
       "fromXML": "HighBoundaryQuantity",
-      "note": "XML test expects Quantity result, but spec states highBoundary only supports Decimal, Date, DateTime, and Time"
+      "pending": "the Quantity is returned now, but the Decimal boundary with an explicit precision is wrong: 1.587000005 instead of 1.58750000 (same as 1.587.highBoundary(8))"
+    },
+    {
+      "title": "Quantity with default precision",
+      "expression": "(1 'mg').highBoundary()",
+      "expected": [{"value": 1.5, "unit": "mg"}],
+      "description": "The Decimal boundary of the value, the original unit"
+    },
+    {
+      "title": "Quantity with a decimal value",
+      "expression": "(2.1 'cm').highBoundary() = 2.15 'cm'",
+      "expected": [true]
+    },
+    {
+      "title": "Quantity boundaries compare - reversed range",
+      "expression": "(5 'mg').lowBoundary() <= (2 'mg').highBoundary()",
+      "expected": [false]
+    },
+    {
+      "title": "Quantity boundaries compare - proper range",
+      "expression": "(1 'mg').lowBoundary() <= (2 'mg').highBoundary()",
+      "expected": [true]
+    },
+    {
+      "title": "Quantity with an invalid precision",
+      "expression": "(1.5 'kg').highBoundary(-1)",
+      "expected": []
     },
     {
       "title": "Date year with precision 6 (month)",

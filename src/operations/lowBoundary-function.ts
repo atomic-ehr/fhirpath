@@ -5,7 +5,7 @@ import {
   isFHIRDate, isFHIRDateTime, isFHIRTime,
   getDateLowBoundary, getDateTimeLowBoundary, getTimeLowBoundary 
 } from '../complex-types/temporal';
-import { getDecimalLowBoundary } from './decimal-boundaries';
+import { getDecimalLowBoundary, getQuantityBoundary } from './decimal-boundaries';
 import { Errors } from '../errors';
 
 export const lowBoundaryEvaluator: FunctionEvaluator = async (input, context, args, evaluator) => {
@@ -91,17 +91,13 @@ export const lowBoundaryEvaluator: FunctionEvaluator = async (input, context, ar
   }
   
   // Handle Quantity type
-  if (value && typeof value === 'object' && 'value' in value && 'unit' in value) {
-    const quantity = value as { value: number; unit: string };
-    const result = getDecimalLowBoundary(quantity.value, precision);
-    if (result === null) {
-      return { value: [], context };
-    }
-    // Return a new Quantity with the adjusted value and same unit
-    return {
-      value: [box({ value: result, unit: quantity.unit }, { type: 'Quantity', singleton: true })],
-      context
-    };
+  const typedAsQuantity = boxedValue.typeInfo?.type === 'Quantity' || boxedValue.typeInfo?.name === 'Quantity';
+  const quantityResult = getQuantityBoundary(value, getDecimalLowBoundary, precision, typedAsQuantity);
+  if (quantityResult === null) {
+    return { value: [], context };
+  }
+  if (quantityResult !== undefined) {
+    return { value: [box(quantityResult, { type: 'Quantity', singleton: true })], context };
   }
   
   // Invalid type returns empty
@@ -118,7 +114,8 @@ export const lowBoundaryFunction: FunctionDefinition & { evaluate: typeof lowBou
     '@T10:30.lowBoundary(9)',
     '1.587.lowBoundary()',
     '1.587.lowBoundary(2)',
-    '1.lowBoundary(0)'
+    '1.lowBoundary(0)',
+      "2.1 'cm'.lowBoundary(2)"
   ],
   signatures: [
     {
