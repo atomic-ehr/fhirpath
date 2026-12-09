@@ -4,11 +4,11 @@
   {
    "cause": "engine-bug",
    "title": "engine bug: wrong result, wrong error, or missing error",
-   "count": 175,
+   "count": 172,
    "details": [
     {
      "detail": "wrong result: quantities: UCUM units, calendar durations, arithmetic",
-     "count": 49
+     "count": 48
     },
     {
      "detail": "wrong result: lowBoundary()/highBoundary() precision",
@@ -16,7 +16,7 @@
     },
     {
      "detail": "wrong result: types: is/as/ofType, type names, conversions",
-     "count": 29
+     "count": 28
     },
     {
      "detail": "wrong result: comparison and equality",
@@ -35,11 +35,11 @@
      "count": 7
     },
     {
-     "detail": "wrong result: Boolean logic, hasValue(), primitives without a value",
-     "count": 5
+     "detail": "analyzer rejects %resource, which the runtime defines",
+     "count": 4
     },
     {
-     "detail": "analyzer rejects %resource, which the runtime defines",
+     "detail": "wrong result: Boolean logic, hasValue(), primitives without a value",
      "count": 4
     },
     {
@@ -48,6 +48,10 @@
     },
     {
      "detail": "wrong result: other (testBasics)",
+     "count": 1
+    },
+    {
+     "detail": "wrong result: other (testObservations)",
      "count": 1
     },
     {
@@ -65,14 +69,11 @@
     {
      "detail": "right value, wrong type",
      "count": 1
-    },
-    {
-     "detail": "error where a result is expected (analyze)",
-     "count": 1
     }
    ],
    "tests": [
     "testEscapedIdentifierUnicode",
+    "testPolymorphismIsA3",
     "testLiteralIntegerNegative1Invalid",
     "testLiteralDecimalNegative01Invalid",
     "testLiteralUnicodeInvalid",
@@ -166,16 +167,9 @@
     "testPeriodInvariantOld",
     "testPeriodInvariantNew",
     "testContainedId",
-    "testPrimitiveExtensions",
-    "isEffectOnLogic2",
-    "isEffectOnLogic3",
     "isGuardAndOtherImplies",
     "isGuardOtherAndImplies",
     "isGuardOrInnerImplies",
-    "isGuardAnd",
-    "isGuardXorBad2",
-    "isGuardOfType",
-    "isGuardAs",
     "testTypeNames12",
     "testTypeNames14",
     "testTypeNames15",
@@ -199,6 +193,10 @@
     "testResultTypes17",
     "testResultTypes18",
     "testResultTypes19",
+    "testResultTypes77",
+    "testResultTypes78",
+    "testResultTypes79",
+    "testResultTypes80",
     "testResultTypes81",
     "testQuantityArithmetic9",
     "testQuantityArithmetic11",
@@ -227,7 +225,6 @@
     "testQuantityArithmetic90",
     "testQuantityArithmetic91",
     "testQuantityArithmetic92",
-    "testQuantityArithmetic93",
     "testQuantityArithmetic94",
     "testQuantityArithmetic95",
     "testSystemQuantity4",
@@ -622,7 +619,7 @@
    "expression": "(1|2).not() = false",
    "invalid": "execution",
    "expected": [],
-   "got": "error(evaluate): not() can only be applied to a single item",
+   "got": "error(evaluate): FP2003: not() can only be applied to a single item",
    "status": "pass",
    "reason": "error as expected (same stage)"
   },
@@ -948,7 +945,7 @@
    "expression": "iif(1 | 2 | 3, true, false)",
    "invalid": "semantic",
    "expected": [],
-   "got": "error(evaluate): FP6005: Invalid operation: iif condition must be a single boolean value",
+   "got": "error(evaluate): FP2003: Invalid operation: iif condition must be a single boolean value",
    "status": "pass",
    "reason": "error as expected (stage: engine evaluate, suite semantic)"
   },
@@ -1169,7 +1166,9 @@
    "expression": "iif('non boolean criteria', 'true-result', 'true-result')",
    "invalid": "semantic",
    "expected": [],
-   "got": [],
+   "got": [
+    "String:true-result"
+   ],
    "status": "fail",
    "reason": "expected a semantic error, got a result"
   },
@@ -1213,7 +1212,7 @@
     "string:context"
    ],
    "got": [
-    "?:context"
+    "String:context"
    ],
    "status": "pass",
    "reason": ""
@@ -2029,10 +2028,11 @@
     "boolean:true"
    ],
    "got": [
+    "Boolean:false",
     "Boolean:true"
    ],
-   "status": "fail",
-   "reason": "count 1 != 2"
+   "status": "pass",
+   "reason": ""
   },
   {
    "id": "isEffectOnLogic1",
@@ -2059,10 +2059,10 @@
     "boolean:false"
    ],
    "got": [
-    "Boolean:true"
+    "Boolean:false"
    ],
-   "status": "fail",
-   "reason": "item 0: Boolean:true != boolean:false"
+   "status": "pass",
+   "reason": ""
   },
   {
    "id": "isEffectOnLogic3",
@@ -2074,10 +2074,10 @@
     "boolean:false"
    ],
    "got": [
-    "Boolean:true"
+    "Boolean:false"
    ],
-   "status": "fail",
-   "reason": "item 0: Boolean:true != boolean:false"
+   "status": "pass",
+   "reason": ""
   },
   {
    "id": "isGuardFnImplies",
@@ -2273,10 +2273,10 @@
     "boolean:true"
    ],
    "got": [
-    "Boolean:false"
+    "Boolean:true"
    ],
-   "status": "fail",
-   "reason": "item 0: Boolean:false != boolean:true"
+   "status": "pass",
+   "reason": ""
   },
   {
    "id": "isGuardAndBad",
@@ -2357,7 +2357,7 @@
    "invalid": "semantic",
    "expected": [],
    "got": [
-    "Boolean:true"
+    "Boolean:false"
    ],
    "status": "fail",
    "reason": "expected a semantic error, got a result"
@@ -2372,10 +2372,10 @@
     "boolean:false"
    ],
    "got": [
-    "Boolean:true"
+    "Boolean:false"
    ],
-   "status": "fail",
-   "reason": "item 0: Boolean:true != boolean:false"
+   "status": "pass",
+   "reason": ""
   },
   {
    "id": "isGuardNotImplies",
@@ -2747,14 +2747,14 @@
   "newInFresh": {
    "tests": 819,
    "names": 818,
-   "pass": 441,
-   "fail": 195,
-   "error": 41,
+   "pass": 445,
+   "fail": 192,
+   "error": 40,
    "skip": 142
   },
   "commonInFresh": {
-   "pass": 857,
-   "fail": 62,
+   "pass": 856,
+   "fail": 63,
    "error": 19,
    "skip": 0
   },
@@ -2878,7 +2878,7 @@
     "freshExpression": "(1 | 2 | 3) & 'b' = '1,2,3b'",
     "oldExpected": "invalid=execution",
     "freshExpected": "invalid=semantic",
-    "got": "error(evaluate): FP6005: Invalid operation: & operator requires singleton operands, left operand contains multiple items",
+    "got": "error(evaluate): FP2003: Invalid operation: & operator requires singleton operands, left operand contains multiple items",
     "status": "pass",
     "reason": "error as expected (stage: engine evaluate, suite semantic)"
    },

@@ -4,15 +4,15 @@
   {
    "cause": "engine-bug",
    "title": "engine bug: wrong result, wrong error, or missing error",
-   "count": 192,
+   "count": 181,
    "details": [
     {
      "detail": "wrong result: quantities: UCUM units, calendar durations, arithmetic",
-     "count": 49
+     "count": 48
     },
     {
      "detail": "wrong result: types: is/as/ofType, type names, conversions",
-     "count": 32
+     "count": 31
     },
     {
      "detail": "wrong result: lowBoundary()/highBoundary() precision",
@@ -35,7 +35,7 @@
      "count": 8
     },
     {
-     "detail": "error where a result is expected (evaluate)",
+     "detail": "analyzer rejects %resource, which the runtime defines",
      "count": 8
     },
     {
@@ -43,12 +43,8 @@
      "count": 8
     },
     {
-     "detail": "analyzer rejects %resource, which the runtime defines",
-     "count": 7
-    },
-    {
      "detail": "wrong result: Boolean logic, hasValue(), primitives without a value",
-     "count": 7
+     "count": 4
     },
     {
      "detail": "wrong result: arithmetic, literals, precedence",
@@ -56,6 +52,10 @@
     },
     {
      "detail": "wrong result: other (testBasics)",
+     "count": 1
+    },
+    {
+     "detail": "wrong result: other (testObservations)",
      "count": 1
     },
     {
@@ -67,12 +67,13 @@
      "count": 1
     },
     {
-     "detail": "error where a result is expected (analyze)",
+     "detail": "error where a result is expected (evaluate)",
      "count": 1
     }
    ],
    "tests": [
     "testEscapedIdentifierUnicode",
+    "testPolymorphismIsA3",
     "testLiteralIntegerNegative1Invalid",
     "testLiteralDecimalNegative01Invalid",
     "testLiteralUnicodeInvalid",
@@ -171,28 +172,13 @@
     "from-zulip-2",
     "testPeriodInvariantOld",
     "testPeriodInvariantNew",
-    "testPrimitiveExtensions",
-    "testPrimitiveExtensionsElement",
-    "testNoValueHasValue",
-    "testNoValueLength",
-    "testNoValueLengthElement",
-    "testNoValueToChars",
-    "testNoValueSubstring",
-    "testNoValueUpper",
-    "testNoValueInvariant",
-    "testNoValueInvariantElement",
+    "testMultipleResolve",
     "htmlTest02",
     "htmlTest03",
     "htmlTest04",
-    "isEffectOnLogic2",
-    "isEffectOnLogic3",
     "isGuardAndOtherImplies",
     "isGuardOtherAndImplies",
     "isGuardOrInnerImplies",
-    "isGuardAnd",
-    "isGuardXorBad2",
-    "isGuardOfType",
-    "isGuardAs",
     "testTypeNames12",
     "testTypeNames14",
     "testTypeNames15",
@@ -216,6 +202,10 @@
     "testResultTypes17",
     "testResultTypes18",
     "testResultTypes19",
+    "testResultTypes77",
+    "testResultTypes78",
+    "testResultTypes79",
+    "testResultTypes80",
     "testResultTypes81",
     "testQuantityArithmetic9",
     "testQuantityArithmetic11",
@@ -244,7 +234,6 @@
     "testQuantityArithmetic90",
     "testQuantityArithmetic91",
     "testQuantityArithmetic92",
-    "testQuantityArithmetic93",
     "testQuantityArithmetic94",
     "testQuantityArithmetic95",
     "testSystemQuantity4",
@@ -437,17 +426,9 @@
   {
    "cause": "environment",
    "title": "needs environment the runner does not give (reference resolver, terminology server, R5-only model)",
-   "count": 2,
-   "details": [
-    {
-     "detail": "resolve() needs a reference resolver",
-     "count": 2
-    }
-   ],
-   "tests": [
-    "testWhere5",
-    "testMultipleResolve"
-   ]
+   "count": 0,
+   "details": [],
+   "tests": []
   },
   {
    "cause": "converter-input",
@@ -680,7 +661,7 @@
    "expression": "(1|2).not() = false",
    "invalid": "execution",
    "expected": [],
-   "got": "error(evaluate): not() can only be applied to a single item",
+   "got": "error(evaluate): FP2003: not() can only be applied to a single item",
    "status": "pass",
    "reason": "error as expected (same stage)"
   },
@@ -1036,7 +1017,7 @@
    "expression": "iif(1 | 2 | 3, true, false)",
    "invalid": "semantic",
    "expected": [],
-   "got": "error(evaluate): FP6005: Invalid operation: iif condition must be a single boolean value",
+   "got": "error(evaluate): FP2003: Invalid operation: iif condition must be a single boolean value",
    "status": "pass",
    "reason": "error as expected (stage: engine evaluate, suite semantic)"
   },
@@ -1259,7 +1240,9 @@
    "expected": [
     "string:true-result"
    ],
-   "got": [],
+   "got": [
+    "String:true-result"
+   ],
    "status": "fail",
    "reason": "expected a semantic error, got a result"
   },
@@ -1303,7 +1286,7 @@
     "string:context"
    ],
    "got": [
-    "?:context"
+    "String:context"
    ],
    "status": "pass",
    "reason": ""
@@ -2132,9 +2115,9 @@
    "expected": [
     "boolean:true"
    ],
-   "got": "error(analyze): FP1002: Unknown function: resolve",
+   "got": "error(analyze): FP1004: Unknown user variable: %resource",
    "status": "error",
-   "reason": "analyze error: FP1002: Unknown function: resolve"
+   "reason": "analyze error: FP1004: Unknown user variable: %resource"
   },
   {
    "id": "testPrimitiveExtensions",
@@ -2147,10 +2130,11 @@
     "boolean:true"
    ],
    "got": [
+    "Boolean:false",
     "Boolean:true"
    ],
-   "status": "fail",
-   "reason": "count 1 != 2"
+   "status": "pass",
+   "reason": ""
   },
   {
    "id": "testPrimitiveExtensionsElement",
@@ -2163,10 +2147,11 @@
     "boolean:true"
    ],
    "got": [
+    "Boolean:false",
     "Boolean:true"
    ],
-   "status": "fail",
-   "reason": "count 1 != 2"
+   "status": "pass",
+   "reason": ""
   },
   {
    "id": "testNoValueExists",
@@ -2207,9 +2192,11 @@
    "expected": [
     "boolean:false"
    ],
-   "got": [],
-   "status": "fail",
-   "reason": "count 0 != 1"
+   "got": [
+    "Boolean:false"
+   ],
+   "status": "pass",
+   "reason": ""
   },
   {
    "id": "testNoValueLength",
@@ -2218,9 +2205,9 @@
    "expression": "Patient.name.given.first().length()",
    "invalid": null,
    "expected": [],
-   "got": "error(evaluate): FP3007: length can only be used on string values",
-   "status": "error",
-   "reason": "evaluate error: FP3007: length can only be used on string values"
+   "got": [],
+   "status": "pass",
+   "reason": ""
   },
   {
    "id": "testNoValueLengthElement",
@@ -2229,9 +2216,9 @@
    "expression": "Patient.name.given.first().length()",
    "invalid": null,
    "expected": [],
-   "got": "error(evaluate): FP3007: length can only be used on string values",
-   "status": "error",
-   "reason": "evaluate error: FP3007: length can only be used on string values"
+   "got": [],
+   "status": "pass",
+   "reason": ""
   },
   {
    "id": "testValueLength",
@@ -2255,9 +2242,9 @@
    "expression": "Patient.name.given.first().toChars()",
    "invalid": null,
    "expected": [],
-   "got": "error(evaluate): FP3007: toChars can only be used on string values",
-   "status": "error",
-   "reason": "evaluate error: FP3007: toChars can only be used on string values"
+   "got": [],
+   "status": "pass",
+   "reason": ""
   },
   {
    "id": "testNoValueSubstring",
@@ -2266,9 +2253,9 @@
    "expression": "Patient.name.given.first().substring(0, 1)",
    "invalid": null,
    "expected": [],
-   "got": "error(evaluate): FP3007: substring can only be used on string values",
-   "status": "error",
-   "reason": "evaluate error: FP3007: substring can only be used on string values"
+   "got": [],
+   "status": "pass",
+   "reason": ""
   },
   {
    "id": "testNoValueUpper",
@@ -2277,9 +2264,9 @@
    "expression": "Patient.name.given.first().upper()",
    "invalid": null,
    "expected": [],
-   "got": "error(evaluate): FP3007: upper can only be used on string values",
-   "status": "error",
-   "reason": "evaluate error: FP3007: upper can only be used on string values"
+   "got": [],
+   "status": "pass",
+   "reason": ""
   },
   {
    "id": "testNoValueComparison",
@@ -2299,9 +2286,9 @@
    "expression": "Patient.name.given.first().exists() and Patient.name.given.first().length() = 1",
    "invalid": null,
    "expected": [],
-   "got": "error(evaluate): FP3007: length can only be used on string values",
-   "status": "error",
-   "reason": "evaluate error: FP3007: length can only be used on string values"
+   "got": [],
+   "status": "pass",
+   "reason": ""
   },
   {
    "id": "testNoValueInvariantElement",
@@ -2310,9 +2297,9 @@
    "expression": "Patient.name.given.first().exists() and Patient.name.given.first().length() = 1",
    "invalid": null,
    "expected": [],
-   "got": "error(evaluate): FP3007: length can only be used on string values",
-   "status": "error",
-   "reason": "evaluate error: FP3007: length can only be used on string values"
+   "got": [],
+   "status": "pass",
+   "reason": ""
   },
   {
    "id": "isEffectOnLogic1",
@@ -2339,10 +2326,10 @@
     "boolean:false"
    ],
    "got": [
-    "Boolean:true"
+    "Boolean:false"
    ],
-   "status": "fail",
-   "reason": "item 0: Boolean:true != boolean:false"
+   "status": "pass",
+   "reason": ""
   },
   {
    "id": "isEffectOnLogic3",
@@ -2354,10 +2341,10 @@
     "boolean:false"
    ],
    "got": [
-    "Boolean:true"
+    "Boolean:false"
    ],
-   "status": "fail",
-   "reason": "item 0: Boolean:true != boolean:false"
+   "status": "pass",
+   "reason": ""
   },
   {
    "id": "isGuardFnImplies",
@@ -2553,10 +2540,10 @@
     "boolean:true"
    ],
    "got": [
-    "Boolean:false"
+    "Boolean:true"
    ],
-   "status": "fail",
-   "reason": "item 0: Boolean:false != boolean:true"
+   "status": "pass",
+   "reason": ""
   },
   {
    "id": "isGuardAndBad",
@@ -2637,7 +2624,7 @@
    "invalid": "semantic",
    "expected": [],
    "got": [
-    "Boolean:true"
+    "Boolean:false"
    ],
    "status": "fail",
    "reason": "expected a semantic error, got a result"
@@ -2652,10 +2639,10 @@
     "boolean:false"
    ],
    "got": [
-    "Boolean:true"
+    "Boolean:false"
    ],
-   "status": "fail",
-   "reason": "item 0: Boolean:true != boolean:false"
+   "status": "pass",
+   "reason": ""
   },
   {
    "id": "isGuardNotImplies",
@@ -2943,14 +2930,14 @@
   "newInFresh": {
    "tests": 899,
    "names": 897,
-   "pass": 480,
-   "fail": 215,
-   "error": 56,
+   "pass": 494,
+   "fail": 210,
+   "error": 47,
    "skip": 148
   },
   "commonInFresh": {
-   "pass": 949,
-   "fail": 53,
+   "pass": 948,
+   "fail": 54,
    "error": 20,
    "skip": 0
   },
@@ -2992,7 +2979,9 @@
     "freshExpression": "iif('non boolean criteria', 'true-result', 'false-result')",
     "oldExpected": "invalid=semantic",
     "freshExpected": "invalid=semantic",
-    "got": [],
+    "got": [
+     "String:true-result"
+    ],
     "status": "fail",
     "reason": "expected a semantic error, got a result"
    },
@@ -3118,7 +3107,7 @@
     "freshExpression": "(1 | 2 | 3) & 'b' = '1,2,3b'",
     "oldExpected": "invalid=execution",
     "freshExpected": "invalid=semantic",
-    "got": "error(evaluate): FP6005: Invalid operation: & operator requires singleton operands, left operand contains multiple items",
+    "got": "error(evaluate): FP2003: Invalid operation: & operator requires singleton operands, left operand contains multiple items",
     "status": "pass",
     "reason": "error as expected (stage: engine evaluate, suite semantic)"
    },

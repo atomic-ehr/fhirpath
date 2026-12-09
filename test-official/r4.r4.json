@@ -3,9 +3,9 @@
  "model": "r4",
  "tests": 1757,
  "totals": {
-  "pass": 1298,
-  "fail": 257,
-  "error": 60,
+  "pass": 1301,
+  "fail": 255,
+  "error": 59,
   "skip": 142
  },
  "inputIssues": [
@@ -226,7 +226,7 @@
    "expected": [],
    "description": null,
    "got": null,
-   "gotError": "Lexer error at 1:22: Unclosed multi-line comment",
+   "gotError": "FP5003: Lexer error at 1:22: Unclosed multi-line comment",
    "errorStage": "parse",
    "status": "pass",
    "reason": "error as expected (same stage)"
@@ -583,11 +583,13 @@
    "invalid": null,
    "expected": [],
    "description": null,
-   "got": [],
+   "got": [
+    "Boolean:false"
+   ],
    "gotError": null,
    "errorStage": null,
-   "status": "pass",
-   "reason": ""
+   "status": "fail",
+   "reason": "count 1 != 0"
   },
   {
    "id": "testPolymorphismIsB",
@@ -642,7 +644,7 @@
    ],
    "description": null,
    "got": [
-    "Any:lbs"
+    "String:lbs"
    ],
    "gotError": null,
    "errorStage": null,
@@ -1511,7 +1513,7 @@
    "expected": [],
    "description": null,
    "got": null,
-   "gotError": "Lexer error at 1:14: Unexpected character ':' at position 13",
+   "gotError": "FP5003: Lexer error at 1:14: Unexpected character ':' at position 13",
    "errorStage": "parse",
    "status": "pass",
    "reason": "error as expected (stage: engine parse, suite execution)"
@@ -2405,7 +2407,7 @@
    "expected": [],
    "description": null,
    "got": null,
-   "gotError": "not() can only be applied to a single item",
+   "gotError": "FP2003: not() can only be applied to a single item",
    "errorStage": "evaluate",
    "status": "pass",
    "reason": "error as expected (same stage)"
@@ -4891,10 +4893,10 @@
    "expected": [],
    "description": "toDate on more than one item is an error",
    "got": null,
-   "gotError": "FP3006: Cannot apply toDate() to String[]. Function expects Any.",
-   "errorStage": "analyze",
+   "gotError": "FP2003: toDate requires a single item, but collection has 2 items",
+   "errorStage": "evaluate",
    "status": "pass",
-   "reason": "error as expected (stage: engine analyze, suite execution)"
+   "reason": "error as expected (same stage)"
   },
   {
    "id": "testDateToDate",
@@ -5445,7 +5447,7 @@
    "expected": [],
    "description": null,
    "got": null,
-   "gotError": "FP6005: Invalid operation: iif condition must be a single boolean value",
+   "gotError": "FP2003: Invalid operation: iif condition must be a single boolean value",
    "errorStage": "evaluate",
    "status": "pass",
    "reason": "error as expected (stage: engine evaluate, suite semantic)"
@@ -6996,7 +6998,9 @@
    "invalid": "semantic",
    "expected": [],
    "description": null,
-   "got": [],
+   "got": [
+    "String:true-result"
+   ],
    "gotError": null,
    "errorStage": null,
    "status": "fail",
@@ -7055,7 +7059,7 @@
    ],
    "description": null,
    "got": [
-    "?:context"
+    "String:context"
    ],
    "gotError": null,
    "errorStage": null,
@@ -18857,7 +18861,7 @@
    "expected": [],
    "description": null,
    "got": null,
-   "gotError": "FP6005: Invalid operation: & operator requires singleton operands, left operand contains multiple items",
+   "gotError": "FP2003: Invalid operation: & operator requires singleton operands, left operand contains multiple items",
    "errorStage": "evaluate",
    "status": "pass",
    "reason": "error as expected (stage: engine evaluate, suite semantic)"
@@ -23803,7 +23807,7 @@
    "expected": [],
    "description": null,
    "got": null,
-   "gotError": "as() can only be used on single values, not on collections",
+   "gotError": "FP2003: as() can only be used on single values, not on collections",
    "errorStage": "evaluate",
    "status": "pass",
    "reason": "error as expected (same stage)"
@@ -23843,7 +23847,7 @@
    "expected": [],
    "description": null,
    "got": null,
-   "gotError": "Unknown type: string1",
+   "gotError": "FP6005: Unknown type: string1",
    "errorStage": "evaluate",
    "status": "pass",
    "reason": "error as expected (same stage)"
@@ -23898,12 +23902,13 @@
    ],
    "description": null,
    "got": [
+    "Boolean:false",
     "Boolean:true"
    ],
    "gotError": null,
    "errorStage": null,
-   "status": "fail",
-   "reason": "count 1 != 2"
+   "status": "pass",
+   "reason": ""
   },
   {
    "id": "isEffectOnLogic1Base",
@@ -23996,12 +24001,12 @@
    ],
    "description": null,
    "got": [
-    "Boolean:true"
+    "Boolean:false"
    ],
    "gotError": null,
    "errorStage": null,
-   "status": "fail",
-   "reason": "item 0: Boolean:true != boolean:false"
+   "status": "pass",
+   "reason": ""
   },
   {
    "id": "isEffectOnLogic3",
@@ -24016,12 +24021,12 @@
    ],
    "description": null,
    "got": [
-    "Boolean:true"
+    "Boolean:false"
    ],
    "gotError": null,
    "errorStage": null,
-   "status": "fail",
-   "reason": "item 0: Boolean:true != boolean:false"
+   "status": "pass",
+   "reason": ""
   },
   {
    "id": "isGuardFnImplies",
@@ -24290,12 +24295,12 @@
    ],
    "description": null,
    "got": [
-    "Boolean:false"
+    "Boolean:true"
    ],
    "gotError": null,
    "errorStage": null,
-   "status": "fail",
-   "reason": "item 0: Boolean:false != boolean:true"
+   "status": "pass",
+   "reason": ""
   },
   {
    "id": "isGuardAndBad",
@@ -24404,7 +24409,7 @@
    "expected": [],
    "description": null,
    "got": [
-    "Boolean:true"
+    "Boolean:false"
    ],
    "gotError": null,
    "errorStage": null,
@@ -24424,12 +24429,12 @@
    ],
    "description": null,
    "got": [
-    "Boolean:true"
+    "Boolean:false"
    ],
    "gotError": null,
    "errorStage": null,
-   "status": "fail",
-   "reason": "item 0: Boolean:true != boolean:false"
+   "status": "pass",
+   "reason": ""
   },
   {
    "id": "isGuardNotImplies",
@@ -24595,11 +24600,13 @@
     "boolean:true"
    ],
    "description": null,
-   "got": [],
+   "got": [
+    "Boolean:true"
+   ],
    "gotError": null,
    "errorStage": null,
-   "status": "fail",
-   "reason": "count 0 != 1"
+   "status": "pass",
+   "reason": ""
   },
   {
    "id": "isGuardAs",
@@ -24613,11 +24620,13 @@
     "boolean:true"
    ],
    "description": null,
-   "got": null,
-   "gotError": "FP3006: Cannot apply toString() to dateTime. Function expects String or Integer or Decimal or Boolean or Date or DateTime or Time or Quantity.",
-   "errorStage": "analyze",
-   "status": "error",
-   "reason": "analyze error: FP3006: Cannot apply toString() to dateTime. Function expects String or Integer or Decimal or Boolean or Date or DateTime or Time or Quantity."
+   "got": [
+    "Boolean:true"
+   ],
+   "gotError": null,
+   "errorStage": null,
+   "status": "pass",
+   "reason": ""
   },
   {
    "id": "testSection1",
@@ -27498,10 +27507,10 @@
    ],
    "description": null,
    "got": null,
-   "gotError": "as() requires a type name as argument, got Binary",
+   "gotError": "FP5005: as() requires a type name as argument, got Binary",
    "errorStage": "evaluate",
    "status": "error",
-   "reason": "evaluate error: as() requires a type name as argument, got Binary"
+   "reason": "evaluate error: FP5005: as() requires a type name as argument, got Binary"
   },
   {
    "id": "testTypeNames19",
@@ -27536,10 +27545,10 @@
    ],
    "description": null,
    "got": null,
-   "gotError": "as() requires a type name as argument, got Binary",
+   "gotError": "FP5005: as() requires a type name as argument, got Binary",
    "errorStage": "evaluate",
    "status": "error",
-   "reason": "evaluate error: as() requires a type name as argument, got Binary"
+   "reason": "evaluate error: FP5005: as() requires a type name as argument, got Binary"
   },
   {
    "id": "testTypeNames21",
@@ -27888,7 +27897,7 @@
    "expected": [],
    "description": "type names are case sensitive: there's no FHIR type String",
    "got": null,
-   "gotError": "as() requires a type name as argument, got Binary",
+   "gotError": "FP5005: as() requires a type name as argument, got Binary",
    "errorStage": "evaluate",
    "status": "pass",
    "reason": "error as expected (same stage)"
@@ -28576,7 +28585,7 @@
    ],
    "description": null,
    "got": [
-    "Any:lbs"
+    "String:lbs"
    ],
    "gotError": null,
    "errorStage": null,
@@ -30509,11 +30518,13 @@
    "invalid": null,
    "expected": [],
    "description": "empty in, empty out",
-   "got": [],
+   "got": [
+    "Boolean:false"
+   ],
    "gotError": null,
    "errorStage": null,
-   "status": "pass",
-   "reason": ""
+   "status": "fail",
+   "reason": "count 1 != 0"
   },
   {
    "id": "testResultTypes78",
@@ -30525,11 +30536,13 @@
    "invalid": null,
    "expected": [],
    "description": null,
-   "got": [],
+   "got": [
+    "Boolean:false"
+   ],
    "gotError": null,
    "errorStage": null,
-   "status": "pass",
-   "reason": ""
+   "status": "fail",
+   "reason": "count 1 != 0"
   },
   {
    "id": "testResultTypes79",
@@ -30541,11 +30554,13 @@
    "invalid": null,
    "expected": [],
    "description": "division by zero gives nothing",
-   "got": [],
+   "got": [
+    "Boolean:false"
+   ],
    "gotError": null,
    "errorStage": null,
-   "status": "pass",
-   "reason": ""
+   "status": "fail",
+   "reason": "count 1 != 0"
   },
   {
    "id": "testResultTypes80",
@@ -30557,11 +30572,13 @@
    "invalid": null,
    "expected": [],
    "description": null,
-   "got": [],
+   "got": [
+    "Boolean:false"
+   ],
    "gotError": null,
    "errorStage": null,
-   "status": "pass",
-   "reason": ""
+   "status": "fail",
+   "reason": "count 1 != 0"
   },
   {
    "id": "testResultTypes81",
@@ -30671,7 +30688,9 @@
    "invalid": "semantic",
    "expected": [],
    "description": "a date and a number can't be added: it needs a unit",
-   "got": [],
+   "got": [
+    "Boolean:false"
+   ],
    "gotError": null,
    "errorStage": null,
    "status": "fail",
@@ -30834,10 +30853,10 @@
    "expected": [],
    "description": "+ needs a single value on each side",
    "got": null,
-   "gotError": "FP3006: Operator '+' cannot be applied to types Integer[] and Integer",
-   "errorStage": "analyze",
+   "gotError": "FP2003: left operand of '+' requires a single item, but collection has 2 items",
+   "errorStage": "evaluate",
    "status": "pass",
-   "reason": "error as expected (stage: engine analyze, suite execution)"
+   "reason": "error as expected (same stage)"
   },
   {
    "id": "testQuantityArithmetic1",
@@ -31473,11 +31492,13 @@
     "boolean:true"
    ],
    "description": null,
-   "got": [],
+   "got": [
+    "Boolean:false"
+   ],
    "gotError": null,
    "errorStage": null,
    "status": "fail",
-   "reason": "count 0 != 1"
+   "reason": "item 0: Boolean:false != boolean:true"
   },
   {
    "id": "testQuantityArithmetic34",
@@ -32366,10 +32387,10 @@
    "expected": [],
    "description": "+ needs a single value on each side",
    "got": null,
-   "gotError": "FP3006: Operator '+' cannot be applied to types Quantity[] and Quantity",
-   "errorStage": "analyze",
+   "gotError": "FP2003: left operand of '+' requires a single item, but collection has 2 items",
+   "errorStage": "evaluate",
    "status": "pass",
-   "reason": "error as expected (stage: engine analyze, suite execution)"
+   "reason": "error as expected (same stage)"
   },
   {
    "id": "testQuantityArithmetic85",
@@ -32513,11 +32534,13 @@
     "boolean:true"
    ],
    "description": "a FHIR Quantity in, a System Quantity out",
-   "got": [],
+   "got": [
+    "Boolean:false"
+   ],
    "gotError": null,
    "errorStage": null,
    "status": "fail",
-   "reason": "count 0 != 1"
+   "reason": "item 0: Boolean:false != boolean:true"
   },
   {
    "id": "testQuantityArithmetic93",
@@ -32531,11 +32554,13 @@
     "boolean:false"
    ],
    "description": null,
-   "got": [],
+   "got": [
+    "Boolean:false"
+   ],
    "gotError": null,
    "errorStage": null,
-   "status": "fail",
-   "reason": "count 0 != 1"
+   "status": "pass",
+   "reason": ""
   },
   {
    "id": "testQuantityArithmetic94",
@@ -33790,10 +33815,10 @@
    "expected": [],
    "description": "adding a huge number of years to a date",
    "got": null,
-   "gotError": "Year must be between 1 and 9999",
+   "gotError": "FP6002: Year must be between 1 and 9999",
    "errorStage": "evaluate",
    "status": "error",
-   "reason": "evaluate error: Year must be between 1 and 9999"
+   "reason": "evaluate error: FP6002: Year must be between 1 and 9999"
   },
   {
    "id": "testHackerNumberDateAddSeconds",
