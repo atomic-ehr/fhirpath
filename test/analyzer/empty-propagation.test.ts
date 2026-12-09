@@ -217,8 +217,9 @@ describe('Empty Collection Propagation', () => {
       expect(result1).toEqual([]);
       
       // is operator with empty
+      // is: "In all other cases this operator returns false"
       const result2 = await evaluate('{} is String');
-      expect(result2).toEqual([]);
+      expect(result2).toEqual([false]);
       
       // as operator with empty
       const result3 = await evaluate('{} as String');

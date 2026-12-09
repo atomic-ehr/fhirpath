@@ -6,9 +6,9 @@ import { isFHIRDate, isFHIRDateTime, isFHIRTime } from '../complex-types/tempora
 
 export const evaluate: OperationEvaluator = async (input, context, left, right) => {
   // Right operand should be a type identifier
-  // Empty collection returns empty (not false)
+  // "In all other cases this operator returns false" - an empty left operand included (FHIR-25189)
   if (left.length === 0) {
-    return { value: [], context };
+    return { value: [box(false, { type: 'Boolean', singleton: true })], context };
   }
   
   const boxedItem = left[0];

@@ -379,7 +379,7 @@
       "name": "is - empty collection",
       "expression": "(1 | 2).where(false) is String",
       "input": [],
-      "expected": [],
+      "expected": [false],
       "tags": [
         "operator",
         "type",

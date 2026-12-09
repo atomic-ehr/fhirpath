@@ -48,6 +48,12 @@ describe('FHIR primitive types as operator operands', () => {
       expect(await evaluate(expr, { input: { probabilityDecimal: 50 }, modelProvider, inputType })).toEqual([true]);
       expect(await evaluate(expr, { input: { probabilityDecimal: 150 }, modelProvider, inputType })).toEqual([false]);
     });
+    it('no probability -> true: an empty left operand of is gives false, not empty', async () => {
+      const modelProvider = await getInitializedModelProvider();
+      expect(await evaluate(expr, { input: { outcome: { text: 'x' } }, modelProvider, inputType })).toEqual([true]);
+      expect(await evaluate('{} is Decimal')).toEqual([false]);
+      expect(await evaluate('({} is Decimal) implies false')).toEqual([true]);
+    });
     it('a primitive choice value (probabilityDecimal) is FHIR.decimal at run time', async () => {
       const modelProvider = await getInitializedModelProvider();
       const input = { probabilityDecimal: 150 };

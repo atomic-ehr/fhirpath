@@ -84,9 +84,9 @@
         "id": "example",
         "status": "final"
       },
-      "expected": [],
+      "expected": [false],
       "tags": ["type-testing", "instant", "is"],
-      "note": "Returns empty when issued field is not present (actual observation-example.xml has no issued field)",
+      "note": "issued is not present: 'In all other cases this operator returns false' (FHIR-25189); the official testPolymorphismIsA3 still expects empty",
       "fromXML": "testPolymorphismIsA3"
     },
     {

@@ -74,7 +74,8 @@ describe('Type Operations', () => {
 
     it('should handle empty collection', async () => {
       const result = await evaluate('(1 | 2).where(false) is String', { modelProvider });
-      expect(result).toEqual([]);
+      // "In all other cases this operator returns false"
+      expect(result).toEqual([false]);
     });
 
     it('should test resource type', async () => {
