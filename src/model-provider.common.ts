@@ -161,6 +161,9 @@ export class FHIRModelProviderBase implements ModelProvider<FHIRModelContext> {
     
     const hierarchy: FHIRSchema[] = [schema];
     let current = schema;
+    // A registry may answer the name of a type with a schema derived from that type:
+    // `base` then leads back to a schema already in the chain.
+    const seen = new Set<string>([this.schemaIdentity(schema)]);
     
     // Walk up the inheritance chain
     // Include all base types including DomainResource, Resource, and Element
@@ -172,9 +175,14 @@ export class FHIRModelProviderBase implements ModelProvider<FHIRModelContext> {
         baseTypeName = parts[parts.length - 1] || baseTypeName;
       }
       
-      const baseSchema = await this.getSchema(baseTypeName);
-      if (!baseSchema) break;
+      let baseSchema = await this.getSchema(baseTypeName);
+      if (baseSchema && seen.has(this.schemaIdentity(baseSchema)) && baseTypeName !== current.base) {
+        // The short name came back to the chain; the full url may name the real base
+        baseSchema = await this.getSchema(current.base);
+      }
+      if (!baseSchema || seen.has(this.schemaIdentity(baseSchema))) break;
       
+      seen.add(this.schemaIdentity(baseSchema));
       hierarchy.push(baseSchema);
       current = baseSchema;
     }
@@ -183,6 +191,10 @@ export class FHIRModelProviderBase implements ModelProvider<FHIRModelContext> {
     return hierarchy;
   }
   
+  private schemaIdentity(schema: FHIRSchema): string {
+    return schema.url || schema.name;
+  }
+
   private extractTypeName(url: string): string {
     // Extract type name from FHIR structure definition URL
     // e.g., "http://hl7.org/fhir/StructureDefinition/Element" -> "Element"
@@ -198,12 +210,17 @@ export class FHIRModelProviderBase implements ModelProvider<FHIRModelContext> {
     // If not cached, build the hierarchy synchronously from cached schemas
     const hierarchy: FHIRSchema[] = [schema];
     let current = schema;
+    const seen = new Set<string>([this.schemaIdentity(schema)]);
     
     while (current.base) {
       const baseTypeName = this.extractTypeName(current.base);
-      const baseSchema = this.schemaCache.get(baseTypeName);
-      if (!baseSchema) break;
+      let baseSchema = this.schemaCache.get(baseTypeName);
+      if (baseSchema && seen.has(this.schemaIdentity(baseSchema))) {
+        baseSchema = this.schemaCache.get(current.base);
+      }
+      if (!baseSchema || seen.has(this.schemaIdentity(baseSchema))) break;
       
+      seen.add(this.schemaIdentity(baseSchema));
       hierarchy.push(baseSchema);
       current = baseSchema;
     }

@@ -74,6 +74,10 @@ export const evaluate: OperationEvaluator = async (input, context, left, right) 
             }
             // Check recursively up the hierarchy
             let currentBase = baseTypeName;
+            let currentBaseUrl: string = itemSchema.base;
+            // A registry may answer the name of a type with a schema derived from that type:
+            // `base` then leads back to a schema already visited.
+            const seen = new Set<string>([itemSchema.url || itemSchema.name]);
             while (currentBase) {
               if (currentBase === checkType) {
                 return { 
@@ -81,8 +85,14 @@ export const evaluate: OperationEvaluator = async (input, context, left, right) 
                   context 
                 };
               }
-              const baseSchema = await (context.modelProvider as any).getSchema(currentBase);
-              if (!baseSchema || !baseSchema.base) break;
+              let baseSchema = await (context.modelProvider as any).getSchema(currentBase);
+              if (baseSchema && seen.has(baseSchema.url || baseSchema.name) && currentBaseUrl !== currentBase) {
+                // The short name came back to the chain; the full url may name the real base
+                baseSchema = await (context.modelProvider as any).getSchema(currentBaseUrl);
+              }
+              if (!baseSchema || seen.has(baseSchema.url || baseSchema.name) || !baseSchema.base) break;
+              seen.add(baseSchema.url || baseSchema.name);
+              currentBaseUrl = baseSchema.base;
               currentBase = baseSchema.base.split('/').pop();
             }
           }
