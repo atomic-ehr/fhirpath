@@ -27,7 +27,7 @@ import { RuntimeContextManager } from './interpreter/runtime-context';
 import { Analyzer } from './analyzer';
 import { DiagnosticSeverity } from './types';
 import { FHIRPathError, ErrorCodes } from './errors';
-import { toTemporalString } from './complex-types/temporal';
+import { toTemporalString, isFHIRDate, isFHIRDateTime, isFHIRTime } from './complex-types/temporal';
 
 // A FHIR primitive element present only with id/extensions: boxed null with its "_name" element
 function isPrimitiveWithoutValue(v: FHIRPathValue): boolean {
@@ -447,8 +447,11 @@ export class Interpreter {
     for (const boxedItem of input) {
       const item = unbox(boxedItem);
 
-      // 1. Handle extension special case
-      if (name === 'extension') {
+      // 1. Extensions of a primitive live beside it (_field); on a complex value `extension` is an ordinary element
+      // (a parsed date, dateTime or time is an object here, but still a primitive)
+      const isComplexValue = item !== null && typeof item === 'object' && boxedItem.primitiveElement == null &&
+        !isFHIRDate(item) && !isFHIRDateTime(item) && !isFHIRTime(item);
+      if (name === 'extension' && !isComplexValue) {
         results.push(...this.handleExtension(boxedItem, nodeTypeInfo));
         continue;
       }
