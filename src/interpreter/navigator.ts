@@ -48,11 +48,17 @@ async function reboxResource(
   return box(value, resourceTypeInfo);
 }
 
-// Type suffixes allowed for FHIR choice elements (value[x] etc.) across DSTU2-R6.
-const CHOICE_TYPE_SUFFIXES: ReadonlySet<string> = new Set([
+// Primitive type suffixes: only these may appear as "_baseXxx" (id and extensions beside the value).
+const PRIMITIVE_CHOICE_SUFFIXES: readonly string[] = [
   'Base64Binary', 'Boolean', 'Canonical', 'Code', 'Date', 'DateTime', 'Decimal',
   'Id', 'Instant', 'Integer', 'Integer64', 'Markdown', 'Oid', 'PositiveInt',
   'String', 'Time', 'UnsignedInt', 'Uri', 'Url', 'Uuid',
+];
+const PRIMITIVE_CHOICE_SUFFIX_SET: ReadonlySet<string> = new Set(PRIMITIVE_CHOICE_SUFFIXES);
+
+// Type suffixes allowed for FHIR choice elements (value[x] etc.) across DSTU2-R6.
+const CHOICE_TYPE_SUFFIXES: ReadonlySet<string> = new Set([
+  ...PRIMITIVE_CHOICE_SUFFIXES,
   'Address', 'Age', 'Annotation', 'Attachment', 'Availability', 'CodeableConcept',
   'CodeableReference', 'Coding', 'ContactDetail', 'ContactPoint', 'Contributor',
   'Count', 'DataRequirement', 'Distance', 'Dosage', 'Duration', 'ElementDefinition',
@@ -73,20 +79,32 @@ async function detectChoiceValues(
     return [];
   }
   // Detect properties like baseXxx where Xxx is a FHIR type suffix
-  const possible = Object.keys(item).filter(
-    (k) => k.startsWith(base) && CHOICE_TYPE_SUFFIXES.has(k.substring(base.length)),
-  );
-  if (possible.length === 0) {
+  const possible = new Set<string>();
+  for (const k of Object.keys(item)) {
+    if (k.startsWith(base) && CHOICE_TYPE_SUFFIXES.has(k.substring(base.length))) {
+      possible.add(k);
+    } else if (
+      k.startsWith(`_${base}`) && PRIMITIVE_CHOICE_SUFFIX_SET.has(k.substring(base.length + 1))
+    ) {
+      // A primitive may be present only as "_baseXxx" (extensions, no value): it is still an element.
+      possible.add(k.substring(1));
+    }
+  }
+  if (possible.size === 0) {
     return [];
   }
   const hits: ChoiceHit[] = [];
   for (const choiceProp of possible) {
-    const value = (item as any)[choiceProp];
+    const primitiveElement = getPrimitiveElement(item, choiceProp);
+    const hasElement = primitiveElement !== null && typeof primitiveElement === 'object';
+    let value = (item as any)[choiceProp];
     if (value === null || value === undefined) {
-      continue;
+      if (!hasElement) {
+        continue;
+      }
+      value = Array.isArray(primitiveElement) ? primitiveElement.map(() => null) : null;
     }
     const choiceName = choiceProp.substring(base.length);
-    const primitiveElement = getPrimitiveElement(item, choiceProp);
     let choiceType: TypeInfo | undefined;
     if (modelProvider) {
       // The suffix is the FHIR type name with its first letter upper-cased:
@@ -106,8 +124,13 @@ async function detectChoiceValues(
     }
 
     if (Array.isArray(value)) {
-      for (const v of value) {
-        hits.push({ value: v, typeInfo: { ...choiceType, singleton: true }, primitiveElement });
+      for (let i = 0; i < value.length; i++) {
+        // "_valueXxx": [...] runs parallel to "valueXxx": [...]
+        const itemElement = Array.isArray(primitiveElement) ? (primitiveElement[i] ?? undefined) : primitiveElement;
+        if (value[i] === null && itemElement == null) {
+          continue;
+        }
+        hits.push({ value: value[i], typeInfo: { ...choiceType, singleton: true }, primitiveElement: itemElement });
       }
     } else {
       hits.push({ value, typeInfo: choiceType, primitiveElement });
