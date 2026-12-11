@@ -29,11 +29,9 @@ export function compare(a: unknown, b: unknown): ComparisonResult {
     return { kind: 'incomparable', reason: 'null or undefined value' };
   }
   
-  // Early exit: type mismatch for primitives
-  const typeA = typeof a;
-  const typeB = typeof b;
-  if (typeA !== typeB && typeA !== 'object' && typeB !== 'object') {
-    return { kind: 'incomparable', reason: 'type mismatch' };
+  // Values of types that never convert to one another: not equal, and not orderable
+  if (areDifferentTypes(a, b)) {
+    return { kind: 'incomparable', reason: DIFFERENT_TYPES };
   }
 
   // Check if values are temporal types
@@ -65,6 +63,55 @@ export function compare(a: unknown, b: unknown): ComparisonResult {
 
   // Primitive comparison
   return comparePrimitive(a, b);
+}
+
+const DIFFERENT_TYPES = 'type mismatch';
+
+type ValueKind = 'string' | 'number' | 'boolean' | 'temporal' | 'quantity' | 'complex' | 'other';
+
+function valueKind(value: unknown): ValueKind {
+  switch (typeof value) {
+    case 'string':
+      return 'string';
+    case 'number':
+      return 'number';
+    case 'boolean':
+      return 'boolean';
+    case 'object':
+      return isTemporalValue(value) ? 'temporal' : isQuantity(value) ? 'quantity' : 'complex';
+    default:
+      return 'other';
+  }
+}
+
+/**
+ * True when the two values are certainly of different types with no implicit conversion between them
+ * ("they must be of the same type (or be implicitly convertible to the same type)").
+ * Not decided here: a number against a Quantity (Integer and Decimal convert to Quantity), a string
+ * against a date/time value (without a model a FHIR date is read as a string) and a Quantity against
+ * a complex value.
+ */
+function areDifferentTypes(a: unknown, b: unknown): boolean {
+  const kindA = valueKind(a);
+  const kindB = valueKind(b);
+  if (kindA === kindB || kindA === 'other' || kindB === 'other') {
+    return false;
+  }
+  const pair = new Set<ValueKind>([kindA, kindB]);
+  if (pair.has('number') && pair.has('quantity')) {
+    return false;
+  }
+  if (pair.has('string') && pair.has('temporal')) {
+    return false;
+  }
+  // A FHIR Quantity with a value only (no unit, no code) is read as a complex value
+  if (pair.has('complex') && (pair.has('quantity') || pair.has('number'))) {
+    const complex = (kindA === 'complex' ? a : b) as { value?: unknown };
+    if (pair.has('quantity') || typeof complex.value === 'number') {
+      return false;
+    }
+  }
+  return true;
 }
 
 /**
@@ -139,7 +186,7 @@ export function collectionsEqual(left: FHIRPathValue[], right: FHIRPathValue[]):
   const result = compareCollections(left, right);
   if (result.kind === 'incomparable') {
     // Special case: if the reason is "complex types not equal", we know they're not equal
-    if (result.reason === 'complex types not equal') {
+    if (result.reason === 'complex types not equal' || result.reason === DIFFERENT_TYPES) {
       return false;
     }
     // Special case: Date vs Time are definitively not equal
@@ -176,7 +223,7 @@ export function collectionsNotEqual(left: FHIRPathValue[], right: FHIRPathValue[
   const result = compareCollections(left, right);
   if (result.kind === 'incomparable') {
     // Special case: if the reason is "complex types not equal", we know they're not equal
-    if (result.reason === 'complex types not equal') {
+    if (result.reason === 'complex types not equal' || result.reason === DIFFERENT_TYPES) {
       return true;
     }
     // Special case: Date vs Time are definitively not equal
@@ -314,9 +361,9 @@ function comparePrimitive(a: unknown, b: unknown): ComparisonResult {
     return { kind: 'greater' };
   }
 
-  // Type mismatch
+  // Not decided by areDifferentTypes (e.g. a string against a date/time value): the result is empty
   if (typeof a !== typeof b) {
-    return { kind: 'incomparable', reason: 'type mismatch' };
+    return { kind: 'incomparable', reason: 'undecided type mismatch' };
   }
 
   // Fallback to strict equality

@@ -3,6 +3,7 @@ import type { FHIRPathValue } from '../interpreter/boxing';
 import { NodeType, isIdentifierNode } from '../types';
 import { FHIRPathError, ErrorCodes } from '../errors';
 import { evaluate as asOperatorEvaluate } from './as-operator';
+import { typeNameFromArgument } from './type-name';
 
 const asEvaluator: FunctionEvaluator = async (
   input: FHIRPathValue[], 
@@ -29,13 +30,19 @@ const asEvaluator: FunctionEvaluator = async (
   // Extract type name from the argument AST node
   let typeName: string;
   
-  if (isIdentifierNode(typeArg)) {
-    typeName = typeArg.name;
+  const specifier = typeNameFromArgument(typeArg);
+  if (specifier !== undefined) {
+    typeName = specifier;
   } else {
     // For other node types, try to get the name
     throw new FHIRPathError(ErrorCodes.EXPECTED_TYPE_NAME, `as() requires a type name as argument, got ${typeArg.type}`);
   }
   
+  // A qualified name (FHIR.string, System.String) is matched by the as operator with the rules of is
+  if (typeName.includes('.')) {
+    return asOperatorEvaluate(input, context, input, [typeName]);
+  }
+
   // Validate the type name using ModelProvider if available
   if (context.modelProvider) {
     // Try to get the type from the model provider

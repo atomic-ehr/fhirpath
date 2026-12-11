@@ -3,6 +3,8 @@ import { PRECEDENCE } from '../types';
 import type { OperationEvaluator } from '../types';
 import { box, unbox } from '../interpreter/boxing';
 import { isFHIRDate, isFHIRDateTime, isFHIRTime } from '../complex-types/temporal';
+import { evaluate as isOperatorEvaluate } from './is-operator';
+import { assertQualifiedTypeName } from './type-name';
 
 export const evaluate: OperationEvaluator = async (input, context, left, right) => {
   // 'as' operator performs type casting/filtering
@@ -13,13 +15,17 @@ export const evaluate: OperationEvaluator = async (input, context, left, right) 
   
   const results: any[] = [];
   const typeName = right[0] as string; // Should be a type name
+  await assertQualifiedTypeName(typeName, context);
   
   for (const boxedItem of left) {
     const item = unbox(boxedItem);
     let matches = false;
     
-    // Check typeInfo first if available
-    if (boxedItem?.typeInfo) {
+    if (typeName.includes('.')) {
+      // A qualified name (FHIR.string, System.String): the same test as the is operator
+      const verdict = await isOperatorEvaluate([boxedItem], context, [boxedItem], [typeName]);
+      matches = verdict.value[0] !== undefined && unbox(verdict.value[0]) === true;
+    } else if (boxedItem?.typeInfo) {
       // If we have a ModelProvider, use it for accurate type checking (handles subtypes)
       if (context.modelProvider) {
         const matchingType = context.modelProvider.ofType(boxedItem.typeInfo, typeName as any);

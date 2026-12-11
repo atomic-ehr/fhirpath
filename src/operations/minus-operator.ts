@@ -4,7 +4,7 @@ import type { OperationEvaluator } from '../types';
 import { subtractQuantities } from '../complex-types/quantity-value';
 import type { QuantityValue } from '../complex-types/quantity-value';
 import { box, unbox } from '../interpreter/boxing';
-import { normalizeDecimalResult } from '../utils/decimal';
+import { normalizeDecimalResult, numericResultType } from '../utils/decimal';
 
 export const evaluate: OperationEvaluator = async (input, context, left, right) => {
   if (left.length === 0 || right.length === 0) {
@@ -95,10 +95,9 @@ export const evaluate: OperationEvaluator = async (input, context, left, right) 
       result = normalizeDecimalResult(result, l, r);
     }
     
-    const typeInfo = Number.isInteger(result) ? 
-      { type: 'Integer' as const, singleton: true } : 
-      { type: 'Decimal' as const, singleton: true };
-    return { value: [box(result, typeInfo)], context };
+    // "The resulting datatype is the same as the input datatype (after any implicit conversions ...)"
+    const type = numericResultType({ type: boxedl.typeInfo?.type, value: l }, { type: boxedr.typeInfo?.type, value: r });
+    return { value: [box(result, { type, singleton: true })], context };
   }
   
   // For other types, return empty

@@ -529,6 +529,15 @@ export class Interpreter {
         }
       }
 
+      // The same for 'as': (x as FHIR).string is x as FHIR.string
+      if (binary.left.type === NodeType.TypeCast && binary.right.type === NodeType.Identifier) {
+        const cast = binary.left as TypeCastNode;
+        if (cast.targetType === 'FHIR' || cast.targetType === 'System') {
+          const qualified: TypeCastNode = { ...cast, targetType: `${cast.targetType}.${(binary.right as IdentifierNode).name}` };
+          return await this.evaluateTypeCast(qualified, input, context);
+        }
+      }
+
       // Evaluate left with current input/context
       const leftResult = await this.evaluate(binary.left, input, context);
 

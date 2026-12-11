@@ -231,6 +231,15 @@ export class Analyzer {
         return await this.analyzeMembershipTest(correctedNode, context);
       }
 
+      // The same for 'as': (x as FHIR).string is x as FHIR.string
+      if (node.left.type === NodeType.TypeCast && node.right.type === NodeType.Identifier) {
+        const cast = node.left as TypeCastNode;
+        if (cast.targetType === 'FHIR' || cast.targetType === 'System') {
+          const qualified: TypeCastNode = { ...cast, targetType: `${cast.targetType}.${(node.right as IdentifierNode).name}` };
+          return await this.analyzeTypeCast(qualified, context);
+        }
+      }
+
       const leftResult = await this.analyzeNode(node.left, context);
       if (this.stoppedAtCursor) {
         return { type: { type: 'Any', singleton: false }, diagnostics: leftResult.diagnostics };
@@ -734,6 +743,11 @@ export class Analyzer {
         return { type: context.inputType, diagnostics, context };
       }
 
+      // %resource and %rootResource are always defined at run time (the input, unless the caller passes them)
+      if ((varName === '%resource' || varName === '%rootResource') && !context.userVariables.has(varName.substring(1))) {
+        return { type: { type: 'Any', singleton: false }, diagnostics, context };
+      }
+
       // Special handling for FHIR system variables (code system URLs)
       if (varName === '%sct' || varName === '%loinc' || varName === '%ucum' ||
           varName === '%vs-administrative-gender' || varName === '%`vs-administrative-gender`') {
@@ -1048,7 +1062,8 @@ export class Analyzer {
 
     // ModelProvider requirement for non-primitive target types
     const primitiveTypes = ['String', 'Integer', 'Decimal', 'Boolean', 'Date', 'DateTime', 'Time', 'Quantity'];
-    if (!context.modelProvider && !primitiveTypes.includes(node.targetType)) {
+    const systemName = node.targetType.startsWith('System.') ? node.targetType.slice(7) : node.targetType;
+    if (!context.modelProvider && !primitiveTypes.includes(systemName)) {
       diagnostics.push(toDiagnostic(Errors.modelProviderRequired('as', node.range)));
     }
 
@@ -1069,11 +1084,12 @@ export class Analyzer {
     // Type cast changes the type. A FHIR type name (dateTime, code) is resolved by the model
     // provider so that functions requiring a System type accept it (FHIR.dateTime -> DateTime).
     let targetType: TypeInfo = {
-      type: node.targetType as TypeName,
+      type: systemName as TypeName,
       singleton: exprResult.type.singleton
     };
-    if (context.modelProvider && !node.targetType.includes('.')) {
-      const resolved = await context.modelProvider.getType(node.targetType);
+    const fhirName = node.targetType.startsWith('FHIR.') ? node.targetType.slice(5) : node.targetType;
+    if (context.modelProvider && !fhirName.includes('.')) {
+      const resolved = await context.modelProvider.getType(fhirName);
       if (resolved) {
         targetType = { ...resolved, singleton: exprResult.type.singleton };
       }

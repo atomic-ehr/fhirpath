@@ -43,7 +43,8 @@ export const evaluate: OperationEvaluator = async (input, context, left, right) 
     if (r === 0) {
       return { value: [], context };  // Return empty for division by zero
     }
-    return { value: [box(l / r, { type: 'Any', singleton: true })], context };
+    // "The result of a division is always either Decimal (Numeric inputs) or Quantity"
+    return { value: [box(l / r, { type: 'Decimal', singleton: true })], context };
   }
   
   // For other types, return empty

@@ -4,6 +4,7 @@ import type { OperationEvaluator } from '../types';
 import { multiplyQuantities } from '../complex-types/quantity-value';
 import type { QuantityValue } from '../complex-types/quantity-value';
 import { box, unbox } from '../interpreter/boxing';
+import { numericResultType } from '../utils/decimal';
 
 export const evaluate: OperationEvaluator = async (input, context, left, right) => {
   if (left.length === 0 || right.length === 0) {
@@ -38,7 +39,9 @@ export const evaluate: OperationEvaluator = async (input, context, left, right) 
   
   // Handle numeric multiplication
   if (typeof l === 'number' && typeof r === 'number') {
-    return { value: [box(l * r, { type: 'Any', singleton: true })], context };
+    // "the result being the same as the input type (after any implicit conversions ...)"
+    const type = numericResultType({ type: boxedl.typeInfo?.type, value: l }, { type: boxedr.typeInfo?.type, value: r });
+    return { value: [box(l * r, { type, singleton: true })], context };
   }
   
   // For other types, return empty

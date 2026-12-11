@@ -3,6 +3,8 @@ import { Errors } from '../errors';
 import type { FHIRPathValue } from '../interpreter/boxing';
 import { unbox } from '../interpreter/boxing';
 import { isIdentifierNode, isFunctionNode } from '../types';
+import { evaluate as isOperatorEvaluate } from './is-operator';
+import { assertQualifiedTypeName, typeNameFromArgument } from './type-name';
 
 export const ofTypeFunction: FunctionDefinition & { evaluate: FunctionEvaluator } = {
   name: 'ofType',
@@ -35,13 +37,27 @@ export const ofTypeFunction: FunctionDefinition & { evaluate: FunctionEvaluator 
     
     // Extract type name from the argument
     let targetTypeName: string;
-    if (isIdentifierNode(typeArg)) {
-      targetTypeName = typeArg.name;
+    const specifier = typeNameFromArgument(typeArg);
+    if (specifier !== undefined) {
+      targetTypeName = specifier;
     } else if (isFunctionNode(typeArg) && isIdentifierNode(typeArg.name)) {
       // Handle cases like ofType(Patient())
       targetTypeName = typeArg.name.name;
     } else {
       throw Errors.invalidOperation(`ofType() requires a type name as argument, got ${typeArg.type}`);
+    }
+
+    // A qualified name (FHIR.string, System.String) is matched by the rules of the is operator
+    if (targetTypeName.includes('.')) {
+      await assertQualifiedTypeName(targetTypeName, context);
+      const matched: FHIRPathValue[] = [];
+      for (const boxedItem of input) {
+        const verdict = await isOperatorEvaluate([boxedItem], context, [boxedItem], [targetTypeName]);
+        if (verdict.value[0] && unbox(verdict.value[0]) === true) {
+          matched.push(boxedItem);
+        }
+      }
+      return { value: matched, context };
     }
 
     // Validate the type name using ModelProvider if available

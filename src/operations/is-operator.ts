@@ -98,8 +98,8 @@ export const evaluate: OperationEvaluator = async (input, context, left, right) 
           }
         }
         
-        // Also check if asking for a resource type like FHIR.Patient
-        if (boxedItem.typeInfo.type === checkType || boxedItem.typeInfo.name === checkType) {
+        // Type names are case sensitive: FHIR.String is not the type of a FHIR string
+        if (boxedItem.typeInfo.name === checkType || (!boxedItem.typeInfo.name && boxedItem.typeInfo.type === checkType)) {
           return { 
             value: [box(true, { type: 'Boolean', singleton: true })], 
             context 

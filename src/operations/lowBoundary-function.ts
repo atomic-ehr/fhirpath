@@ -82,12 +82,8 @@ export const lowBoundaryEvaluator: FunctionEvaluator = async (input, context, ar
     if (result === null) {
       return { value: [], context };
     }
-    // Determine the result type based on whether it's an integer or decimal
-    const isInteger = Number.isInteger(result);
-    return { 
-      value: [box(result, { type: isInteger ? 'Integer' : 'Decimal', singleton: true })], 
-      context 
-    };
+    // The function is defined for Decimal: an Integer input converts implicitly, the result is a Decimal
+    return { value: [box(result, { type: 'Decimal', singleton: true })], context };
   }
   
   // Handle Quantity type

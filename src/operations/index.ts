@@ -129,6 +129,8 @@ export { convertsToLongFunction } from './convertsToLong-function';
 export { traceFunction } from './trace-function';
 export { resolveFunction } from './resolve-function';
 export { precisionFunction } from './precision-function';
+export { typeFunction } from './type-function';
+export { comparableFunction } from './comparable-function';
 export { dateOfFunction } from './dateOf-function';
 export { timeOfFunction } from './timeOf-function';
 export { yearOfFunction } from './yearOf-function';
