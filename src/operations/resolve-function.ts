@@ -44,6 +44,59 @@ function findContained(root: unknown, ref: string): unknown {
   return contained.find((c) => isObject(c) && c.id === id);
 }
 
+/** Owner of every object under one root, built once per evaluation (the key is the variable's own array). */
+const ownerIndexes = new WeakMap<object, WeakMap<object, unknown>>();
+
+function indexOwners(node: unknown, owner: unknown, index: WeakMap<object, unknown>): void {
+  if (Array.isArray(node)) {
+    for (const child of node) {
+      indexOwners(child, owner, index);
+    }
+    return;
+  }
+  if (!isObject(node)) {
+    return;
+  }
+  index.set(node, owner);
+  for (const [key, child] of Object.entries(node)) {
+    if (key === 'contained' && Array.isArray(child)) {
+      // A contained resource has no contained of its own: its "#id" is looked up in the container
+      for (const c of child) {
+        if (isObject(c)) {
+          index.set(c, owner);
+          for (const v of Object.values(c)) {
+            indexOwners(v, owner, index);
+          }
+        }
+      }
+    } else if (isObject(child) && typeof child.resourceType === 'string') {
+      indexOwners(child, child, index);
+    } else {
+      indexOwners(child, owner, index);
+    }
+  }
+}
+
+/**
+ * The resource an item lies in: the nearest resource above it that is not itself contained
+ * (findContainingResource of the HL7 Java validator). Undefined when the item is not under the root
+ * or is not an object (a string has no identity to find).
+ */
+function containingResource(context: RuntimeContext, name: '%resource' | '%rootResource', item: unknown): unknown {
+  const key = context.variables[name];
+  if (!isObject(item) || key === null || typeof key !== 'object') {
+    return undefined;
+  }
+  let index = ownerIndexes.get(key);
+  if (!index) {
+    index = new WeakMap<object, unknown>();
+    const root = rootOf(context, name);
+    indexOwners(root, root, index);
+    ownerIndexes.set(key, index);
+  }
+  return index.get(item);
+}
+
 function findInBundle(root: unknown, ref: string): unknown {
   if (!isObject(root) || root.resourceType !== 'Bundle' || !Array.isArray(root.entry)) {
     return undefined;
@@ -99,18 +152,20 @@ export const evaluate: FunctionEvaluator = async (input, context) => {
 
     let target: unknown;
     if (reference !== undefined && reference.startsWith('#')) {
-      target = findContained(rootResource, reference);
-    } else {
-      if (reference !== undefined) {
-        target = findInBundle(rootResource, reference);
-      }
-      if (target === undefined && context.resolveReference) {
-        try {
-          target = await context.resolveReference({ reference, identifier, item, resource, rootResource });
-        } catch {
-          // As in the HL7 Java engine: a host failure means the item does not resolve.
-          target = undefined;
-        }
+      // "#id" points into the resource the reference is written in (an entry of a Bundle, not the Bundle)
+      const owner = containingResource(context, '%rootResource', item) ??
+        containingResource(context, '%resource', item) ??
+        rootResource;
+      target = findContained(owner, reference);
+    } else if (reference !== undefined) {
+      target = findInBundle(rootResource, reference);
+    }
+    if (target === undefined && context.resolveReference) {
+      try {
+        target = await context.resolveReference({ reference, identifier, item, resource, rootResource });
+      } catch {
+        // As in the HL7 Java engine: a host failure means the item does not resolve.
+        target = undefined;
       }
     }
     if (isObject(target)) {
@@ -127,8 +182,8 @@ export const resolveFunction: FunctionDefinition & { evaluate: FunctionEvaluator
   doesNotPropagateEmpty: true,
   description:
     'For each Reference or uri/canonical/url string, locates the target resource and adds it to the result; ' +
-    'items that do not resolve are ignored. Resolves "#id" against %rootResource.contained and Bundle entries ' +
-    'itself, anything else through the resolveReference option of evaluate().',
+    'items that do not resolve are ignored. Resolves "#id" in the contained of the resource the reference is ' +
+    'written in and Bundle entries itself, anything else through the resolveReference option of evaluate().',
   examples: ['Patient.managingOrganization.resolve().contact', 'Observation.subject.where(resolve() is Patient)'],
   signatures: [
     {

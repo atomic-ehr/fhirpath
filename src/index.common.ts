@@ -15,9 +15,10 @@ export interface EvaluateOptions {
   inputType?: TypeInfo;
   includeMetadata?: boolean;
   /**
-   * Called by resolve() for a reference the engine cannot resolve itself (anything but
-   * "#id" in %rootResource.contained and entries of a Bundle %rootResource). Return the
-   * target resource, or undefined when it does not resolve. Without it such items are ignored.
+   * Called by resolve() for a reference the engine did not resolve itself. The engine finds
+   * "#id" in the contained of the resource the reference is written in, and entries of a
+   * Bundle %rootResource. Return the target resource, or undefined when it does not resolve.
+   * Without it such items are ignored.
    */
   resolveReference?: ResolveReference;
   /**
