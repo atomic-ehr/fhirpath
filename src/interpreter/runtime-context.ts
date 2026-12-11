@@ -301,6 +301,12 @@ export class RuntimeContextManager {
         const maybeBoxed = modelProvider
           ? await Promise.all(
             values.map(async (v) => {
+              // The same object as an input item (%context passed by the caller): the same typed value,
+              // so the type declared for the input (inputType) is not lost
+              const inputIndex = v !== null && typeof v === 'object' ? inputArray.indexOf(v) : -1;
+              if (inputIndex >= 0) {
+                return boxedInput[inputIndex];
+              }
               if (
                 v &&
                 typeof v === 'object' &&
