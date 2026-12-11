@@ -258,11 +258,11 @@
   {
    "cause": "not-implemented",
    "title": "function or feature not implemented",
-   "count": 123,
+   "count": 124,
    "details": [
     {
      "detail": "execution limits (time, size, depth) for hostile expressions",
-     "count": 37
+     "count": 38
     },
     {
      "detail": "static check: the analyzer does not report the semantic error the suite expects",
@@ -393,6 +393,7 @@
     "testHackerStringEscape",
     "testHackerCollectionSelect",
     "testHackerCollectionCombine",
+    "testHackerCollectionSplit",
     "testHackerCollectionRepeat",
     "testHackerQuadraticDistinct",
     "testHackerQuadraticIsDistinct",
@@ -2930,8 +2931,8 @@
   "newInFresh": {
    "tests": 899,
    "names": 897,
-   "pass": 494,
-   "fail": 210,
+   "pass": 493,
+   "fail": 211,
    "error": 47,
    "skip": 148
   },

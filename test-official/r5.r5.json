@@ -3,8 +3,8 @@
  "model": "r5",
  "tests": 1921,
  "totals": {
-  "pass": 1442,
-  "fail": 264,
+  "pass": 1441,
+  "fail": 265,
   "error": 67,
   "skip": 148
  },
@@ -25532,11 +25532,13 @@
     "Quantity:1.58750000 'm'"
    ],
    "description": null,
-   "got": [],
+   "got": [
+    "Quantity:1.587000005 'm'"
+   ],
    "gotError": null,
    "errorStage": null,
    "status": "fail",
-   "reason": "count 0 != 1"
+   "reason": "item 0: Quantity:1.587000005 'm' != Quantity:1.58750000 'm'"
   },
   {
    "id": "HighBoundaryDateMonth",
@@ -36506,13 +36508,11 @@
    "invalid": "execution",
    "expected": [],
    "description": "split('') of a long string",
-   "got": [
-    "Integer:100000000"
-   ],
-   "gotError": null,
-   "errorStage": null,
-   "status": "pass",
-   "reason": "answered instead of stopping (the hacker group allows it; the answer is not checked)"
+   "got": null,
+   "gotError": "resource exhaustion: timeout, out of memory, stack overflow or string too long",
+   "errorStage": "evaluate",
+   "status": "fail",
+   "reason": "resource exhaustion: timeout, out of memory, stack overflow or string too long; the suite wants the engine to stop on its own limit, quickly, and stay up"
   },
   {
    "id": "testHackerCollectionRepeat",
