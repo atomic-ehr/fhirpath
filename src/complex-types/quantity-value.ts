@@ -377,6 +377,11 @@ export function compareQuantities(left: QuantityValue, right: QuantityValue): nu
   const rightUcum = getUcumQuantity(right);
   
   if (!leftUcum || !rightUcum) {
+    // "Once the units are the same, the values can be compared using simple decimal comparison":
+    // the same unit needs no conversion, also when it is not a UCUM unit (1 'TAB' <= 2 'TAB')
+    if (left.unit === right.unit) {
+      return left.value < right.value ? -1 : left.value > right.value ? 1 : 0;
+    }
     return null;
   }
   
