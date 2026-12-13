@@ -5,6 +5,7 @@ import { divideQuantities } from '../complex-types/quantity-value';
 import type { QuantityValue } from '../complex-types/quantity-value';
 import { box, unbox } from '../interpreter/boxing';
 import { Errors } from '../errors';
+import { cleanDecimal } from '../utils/decimal';
 
 export const evaluate: OperationEvaluator = async (input, context, left, right) => {
   if (left.length === 0 || right.length === 0) {
@@ -44,7 +45,7 @@ export const evaluate: OperationEvaluator = async (input, context, left, right) 
       return { value: [], context };  // Return empty for division by zero
     }
     // "The result of a division is always either Decimal (Numeric inputs) or Quantity"
-    return { value: [box(l / r, { type: 'Decimal', singleton: true })], context };
+    return { value: [box(cleanDecimal(l / r), { type: 'Decimal', singleton: true })], context };
   }
   
   // For other types, return empty

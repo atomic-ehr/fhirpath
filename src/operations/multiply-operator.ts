@@ -4,7 +4,7 @@ import type { OperationEvaluator } from '../types';
 import { multiplyQuantities } from '../complex-types/quantity-value';
 import type { QuantityValue } from '../complex-types/quantity-value';
 import { box, unbox } from '../interpreter/boxing';
-import { numericResultType } from '../utils/decimal';
+import { cleanDecimal, numericResultType } from '../utils/decimal';
 
 export const evaluate: OperationEvaluator = async (input, context, left, right) => {
   if (left.length === 0 || right.length === 0) {
@@ -34,14 +34,14 @@ export const evaluate: OperationEvaluator = async (input, context, left, right) 
   // Handle number * quantity
   if (typeof l === 'number' && r && typeof r === 'object' && 'unit' in r) {
     const q = r as QuantityValue;
-    return { value: [box({ value: l * q.value, unit: q.unit }, { type: 'Quantity', singleton: true })], context };
+    return { value: [box({ value: cleanDecimal(l * q.value), unit: q.unit }, { type: 'Quantity', singleton: true })], context };
   }
   
   // Handle numeric multiplication
   if (typeof l === 'number' && typeof r === 'number') {
     // "the result being the same as the input type (after any implicit conversions ...)"
     const type = numericResultType({ type: boxedl.typeInfo?.type, value: l }, { type: boxedr.typeInfo?.type, value: r });
-    return { value: [box(l * r, { type, singleton: true })], context };
+    return { value: [box(cleanDecimal(l * r), { type, singleton: true })], context };
   }
   
   // For other types, return empty

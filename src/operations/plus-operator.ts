@@ -4,7 +4,7 @@ import type { OperationEvaluator } from '../types';
 import { addQuantities } from '../complex-types/quantity-value';
 import type { QuantityValue } from '../complex-types/quantity-value';
 import { box, unbox } from '../interpreter/boxing';
-import { numericResultType } from '../utils/decimal';
+import { cleanDecimal, numericResultType } from '../utils/decimal';
 
 export const evaluate: OperationEvaluator = async (input, context, left, right) => {
   if (left.length === 0 || right.length === 0) {
@@ -103,7 +103,7 @@ export const evaluate: OperationEvaluator = async (input, context, left, right) 
   }
   
   if (typeof l === 'number' && typeof r === 'number') {
-    const result = l + r;
+    const result = cleanDecimal(l + r);
     // "The resulting datatype is the same as the input datatype (after any implicit conversions ...)"
     const type = numericResultType({ type: boxedL.typeInfo?.type, value: l }, { type: boxedR.typeInfo?.type, value: r });
     return { value: [box(result, { type, singleton: true })], context };

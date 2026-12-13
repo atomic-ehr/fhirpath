@@ -4,7 +4,7 @@ import type { OperationEvaluator } from '../types';
 import { subtractQuantities } from '../complex-types/quantity-value';
 import type { QuantityValue } from '../complex-types/quantity-value';
 import { box, unbox } from '../interpreter/boxing';
-import { normalizeDecimalResult, numericResultType } from '../utils/decimal';
+import { cleanDecimal, normalizeDecimalResult, numericResultType } from '../utils/decimal';
 
 export const evaluate: OperationEvaluator = async (input, context, left, right) => {
   if (left.length === 0 || right.length === 0) {
@@ -88,7 +88,7 @@ export const evaluate: OperationEvaluator = async (input, context, left, right) 
   
   // Handle numeric subtraction
   if (typeof l === 'number' && typeof r === 'number') {
-    let result = l - r;
+    let result = cleanDecimal(l - r);
     
     // Normalize decimal result to handle floating point precision issues
     if (!Number.isInteger(l) || !Number.isInteger(r)) {

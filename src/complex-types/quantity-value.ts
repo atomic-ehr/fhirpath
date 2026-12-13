@@ -1,6 +1,7 @@
 import { ucum } from '@atomic-ehr/ucum';
 import type { Quantity } from '@atomic-ehr/ucum';
 import { FHIRPathError, ErrorCodes } from '../errors';
+import { cleanDecimal } from '../utils/decimal';
 
 /**
  * Wrapper for FHIRPath quantity values with UCUM integration
@@ -99,7 +100,7 @@ export function addQuantities(left: QuantityValue, right: QuantityValue): Quanti
   // Special case: adding calendar durations with the same unit
   if (CALENDAR_DURATION_UNITS.has(left.unit) && left.unit === right.unit) {
     return {
-      value: left.value + right.value,
+      value: cleanDecimal(left.value + right.value),
       unit: left.unit
     };
   }
@@ -119,7 +120,7 @@ export function addQuantities(left: QuantityValue, right: QuantityValue): Quanti
   try {
     const result = ucum.add(leftUcum, rightUcum);
     return {
-      value: result.value,
+      value: cleanDecimal(result.value),
       unit: result.unit
     };
   } catch (e) {
@@ -135,7 +136,7 @@ export function subtractQuantities(left: QuantityValue, right: QuantityValue): Q
   // Special case: subtracting calendar durations with the same unit
   if (CALENDAR_DURATION_UNITS.has(left.unit) && left.unit === right.unit) {
     return {
-      value: left.value - right.value,
+      value: cleanDecimal(left.value - right.value),
       unit: left.unit
     };
   }
@@ -155,7 +156,7 @@ export function subtractQuantities(left: QuantityValue, right: QuantityValue): Q
   try {
     const result = ucum.subtract(leftUcum, rightUcum);
     return {
-      value: result.value,
+      value: cleanDecimal(result.value),
       unit: result.unit
     };
   } catch (e) {
@@ -173,14 +174,14 @@ export function multiplyQuantities(left: QuantityValue, right: QuantityValue): Q
   if (CALENDAR_DURATION_UNITS.has(left.unit) && right.unit === '1') {
     // Calendar duration * number
     return {
-      value: left.value * right.value,
+      value: cleanDecimal(left.value * right.value),
       unit: left.unit
     };
   }
   if (CALENDAR_DURATION_UNITS.has(right.unit) && left.unit === '1') {
     // Number * calendar duration
     return {
-      value: left.value * right.value,
+      value: cleanDecimal(left.value * right.value),
       unit: right.unit
     };
   }
@@ -206,7 +207,7 @@ export function multiplyQuantities(left: QuantityValue, right: QuantityValue): Q
   try {
     const result = ucum.multiply(leftUcum, rightUcum);
     return {
-      value: result.value,
+      value: cleanDecimal(result.value),
       unit: result.unit
     };
   } catch (e) {
@@ -223,7 +224,7 @@ export function divideQuantities(left: QuantityValue, right: QuantityValue): Qua
   if (CALENDAR_DURATION_UNITS.has(left.unit) && right.unit === '1') {
     // Calendar duration / number
     return {
-      value: left.value / right.value,
+      value: cleanDecimal(left.value / right.value),
       unit: left.unit
     };
   }
@@ -245,7 +246,7 @@ export function divideQuantities(left: QuantityValue, right: QuantityValue): Qua
   try {
     const result = ucum.divide(leftUcum, rightUcum);
     return {
-      value: result.value,
+      value: cleanDecimal(result.value),
       unit: result.unit
     };
   } catch (e) {

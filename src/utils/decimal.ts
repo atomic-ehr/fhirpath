@@ -112,3 +112,15 @@ export function numericResultType(
   const types = [typeOf(left), typeOf(right)];
   return types.includes('Decimal') ? 'Decimal' : types.includes('Long') ? 'Long' : 'Integer';
 }
+/**
+ * Removes binary floating-point noise from the result of decimal arithmetic.
+ * The specification defines Decimal with a step size of 10^-8 and decimal (not binary) semantics:
+ * 0.1 + 0.2 is 0.3. A double carries 15-17 significant digits; the last ones are noise of the
+ * binary representation, so the result is rounded to 15 significant digits.
+ */
+export function cleanDecimal(n: number): number {
+  if (!Number.isFinite(n) || Number.isInteger(n)) {
+    return n;
+  }
+  return Number(n.toPrecision(15));
+}
